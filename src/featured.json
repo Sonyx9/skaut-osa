@@ -798,7 +798,6 @@
       "title": "Druhý zákaz",
       "lead": "Skautské oddíly pod jinou hlavičkou, tábory a předávání tradice dalším generacím.",
       "href": "epocha-1970-1989.html",
-      "status": "V procesu",
       "img": "mustang-teepee-1986",
       "hero": {
         "main": "mustang-teepee-1986",
@@ -807,13 +806,17 @@
         ]
       },
       "page_lead": "Po zákazu v roce 1970 přežívá skautská práce v turistických oddílech mládeže pod TJ Dynamo, Lokomotiva a Ještěd a ve vodácké Flotile. Navenek tomíci, uvnitř skauti – až do prosince 1989, kdy se oddíly hlásí zpátky k Junáku.",
-      "status_note": "Na epoše právě pracujeme. Zatím stojí hlavně na diplomové práci, kronikách TOM Mustang (1972–1990) a pamětnících z Paměti národa; chybí kroniky Stopy, Ještědu a Flotily."
+      "status_note": "Epocha je zpracovaná ze všech pramenů dostupných online: diplomové práce, kroniky TOM Mustang (1972–1990), článek o 12. oddílu (1971–2008), kniha Náčelník, weby středisek a Paměť národa (Dománek, Nevrlý, Eliáš, Ševčík, Cvrček). Záznamy z okresních novin Vpřed stojí na úryvcích fulltextu, celé texty jsou jen ve studovně KVK. Na ověření čekají fondy SOkA Liberec (TJ Dynamo, Lokomotiva, Ještěd, OV ČSTV, ODPM) a kroniky Dvojky, Stopy, Flotily a katolického oddílu."
     },
     {
       "from": 1989,
       "to": 1999,
       "title": "Obnova Junáka",
-      "lead": "Obnova skautingu v Liberci po listopadu 1989, návrat starých vůdců a vznik nových středisek."
+      "lead": "Obnova skautingu v Liberci po listopadu 1989, návrat starých vůdců a vznik nových středisek.",
+      "href": "epocha-1989-1999.html",
+      "status": "V procesu",
+      "page_lead": "Po listopadu 1989 se turistické oddíly mládeže hlásí zpátky k Junáku, vznikají střediska Mustang, Šurean, Stopa, Ještěd, Ichtys, Flotila a další a vracejí se staří vůdci. Devadesátá léta přinášejí první svobodné tábory, lesní školy, zahraniční kontakty i hledání vlastního místa.",
+      "status_note": "Na epoše právě pracujeme. Zatím stojí hlavně na záznamech převzatých z předchozích epoch (prosinec 1989 a rok 1990)."
     },
     {
       "from": 2000,
