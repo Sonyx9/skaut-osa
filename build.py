@@ -458,7 +458,7 @@ def build(data, out, robots, production, base="", people_path=None, places_path=
              .replace("{{E_NOTE}}", f'<p class="status-note">{html.escape(er.get("status_note", ""))}</p>' if er.get("status_note") else "")
              .replace("{{E_N}}", str(i)).replace("{{E_YEARS}}", f'{er["from"]}–{er["to"]}')
              .replace("{{E_TITLE}}", html.escape(er["title"])).replace("{{E_LEAD}}", html.escape(er.get("page_lead", er["lead"])))
-             .replace("{{E_COUNT}}", str(len(erows))).replace("{{E_SPAN}}", str(int(er["to"]) - int(er["from"]) + 1))
+             .replace("{{E_COUNT}}", str(len(erows))).replace("{{E_SPAN}}", str((datetime.date.today().year if er["to"] == "dnes" else int(er["to"])) - int(er["from"]) + 1))
              .replace("{{E_OK}}", str(ok)).replace("{{E_NEW}}", str(sum(x["dp"] == "ne" for x in erows)))
              .replace("{{E_S4}}", (f'<div><dt>nových proti DP 2021</dt><dd>{sum(x["dp"] == "ne" for x in erows)}</dd></div>'
                                    if any(x["dp"] == "ne" for x in erows) else

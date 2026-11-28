@@ -347,6 +347,51 @@
       "title": "Návrat k Junáku",
       "date": "1989-12-19",
       "text": "Po 17. listopadu se oddíly TOM hlásí ke skautingu: 8. prosince je obnovena okresní rada Junáka a 19. prosince vedení oddílů Dynama v Rochlici rozhoduje založit středisko Mustang."
+    },
+    {
+      "era": 5,
+      "from": 1990,
+      "to": 1991,
+      "label": "Obnova",
+      "title": "Obnova Junáka a první svobodné tábory",
+      "date": "1990-01-04",
+      "text": "V lednu 1990 se v PKO slavnostně obnovuje liberecký Junák a v Podještědí vzniká jedenáct středisek. V létě 1990 vyráží na třicet táborů a v roce 1991 vyhrává Mustang ústřední kolo Svojsíkova závodu."
+    },
+    {
+      "era": 5,
+      "from": 1992,
+      "to": 1999,
+      "label": "90. léta",
+      "title": "Ustálení středisek",
+      "date": "1995-03-14",
+      "text": "Okres má kolem osmnácti středisek, některá z obnovy brzy zanikají. Od poloviny devadesátých let získávají střediska vlastní právní subjektivitu a vznikají kontakty do zahraničí, třeba setkání Koempoelan v Nizozemsku."
+    },
+    {
+      "era": 6,
+      "from": 2000,
+      "to": 2014,
+      "label": "Kraj",
+      "title": "Pod krajskou radou",
+      "date": "2004-01-12",
+      "text": "Liberecká střediska patří pod Krajskou radu Junáka Libereckého kraje, která v Liberci řeší dotace, kurzy a krajská kola závodů. Mustangové jezdí do Nizozemska na Koempoelan, vodní skauti na Navigamus."
+    },
+    {
+      "era": 6,
+      "from": 2015,
+      "to": 2019,
+      "label": "Obrok",
+      "title": "Obrok a růst",
+      "date": "2015-06-10",
+      "text": "V červnu 2015 hostí Liberec celostátní Obrok – 1 500 roverů a rangers ve Vesci. Junák se přejmenovává na Junák – český skaut, středisko OS Jaroslava Čapka zaniká a počty členů rostou."
+    },
+    {
+      "era": 6,
+      "from": 2020,
+      "to": 2026,
+      "label": "Dnes",
+      "title": "Covid a rekordní počty",
+      "date": "2026",
+      "text": "Covidové roky přerušují závody, v roce 2023 začíná v Liberci Fórum Skautského institutu. V roce 2026 má osm středisek oblasti Liberecko 1 171 členů, o polovinu víc než v roce 2015."
     }
   ],
   "sources": [
@@ -814,15 +859,18 @@
       "title": "Obnova Junáka",
       "lead": "Obnova skautingu v Liberci po listopadu 1989, návrat starých vůdců a vznik nových středisek.",
       "href": "epocha-1989-1999.html",
-      "status": "V procesu",
       "page_lead": "Po listopadu 1989 se turistické oddíly mládeže hlásí zpátky k Junáku, vznikají střediska Mustang, Šurean, Stopa, Ještěd, Ichtys, Flotila a další a vracejí se staří vůdci. Devadesátá léta přinášejí první svobodné tábory, lesní školy, zahraniční kontakty i hledání vlastního místa.",
-      "status_note": "Na epoše právě pracujeme. Zatím stojí na kapitole diplomové práce o období po roce 1990 (zprávy okresní rady Junáka, kroniky, sborník 50 let vodních skautů) a na záznamech převzatých z předchozích epoch."
+      "status_note": "Epocha je zatím uzavřená ze všech pramenů dostupných online: archiv okresní rady Junáka (fotokopie), okresní noviny Vpřed 1990, weby a kroniky středisek, rejstříky a ARES. Ročníky Vpředu a Regionu od roku 1991 jsou jen ve studovně KVK, fond ORJ ve Státním okresním archivu a o zaniklých střediscích (Javor, Liška, Smrk, Tesák, Smědá, Madilis, Vlasta, Ichtys) zatím víme jen z pramenů z roku 1990."
     },
     {
       "from": 2000,
       "to": "dnes",
       "title": "Současnost",
-      "lead": "Liberecká střediska, krajská rada a skauting dnes."
+      "lead": "Liberecká střediska, krajská rada a skauting dnes.",
+      "href": "epocha-2000-dnes.html",
+      "status": "Průlet",
+      "page_lead": "Liberecká střediska po roce 2000: krajská rada, Obrok 2015 ve Vesci, covidové roky a růst – v roce 2026 má osm středisek oblasti Liberecko přes 1 100 členů.",
+      "status_note": "Zatím jen rychlý průlet: počty členů z registrací krajské rady (2015, 2020, 2026) a hlavní milníky ze zápisů krajské rady. Podrobné zpracování epochy teprve čeká."
     }
   ]
 }
