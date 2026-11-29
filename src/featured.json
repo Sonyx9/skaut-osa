@@ -125,6 +125,30 @@
       "w": 2880,
       "h": 1726,
       "credit": "Skupina závodníků libereckých – lehkoatletické závody skautů v Liberci 28. 10. 1924 (Sbor Svazu skautů RČS v Liberci). Výstřižek z dobového časopisu, přefoceno ve sbírce Severočeského muzea v Liberci (archiv L. Kouly, DSC_2375); ❓ titul a číslo časopisu"
+    },
+    "vesela-1946": {
+      "alt": "Černá stránka alba se šestnácti malými černobílými fotografiemi ze stavby stanového tábora s podsadami, uprostřed ručně psaný popisek Budování tábora ve Veselé (1946)",
+      "w": 5344,
+      "h": 3919,
+      "credit": "Budování tábora ve Veselé u Rovenska pod Troskami, léto 1946 – tábor 1. chlapeckého a 1. dívčího oddílu z Liberce. Foto: album ve sbírce Severočeského muzea v Liberci (přefoceno, archiv L. Kouly, DSC_2201)"
+    },
+    "vesela-1946-stany": {
+      "alt": "Řada stanů s podsadami na louce u lesa, vedle stožár",
+      "w": 1032,
+      "h": 732,
+      "credit": "Tábořiště ve Veselé, 1946. Foto: album ve sbírce Severočeského muzea v Liberci (DSC_2201)"
+    },
+    "majak-nalodeni": {
+      "alt": "Černobílá fotografie: na písečném břehu se tlačí desítky vodních skautů v kloboucích u pramic a plachetnic, v popředí sedí skupina u složené lodi",
+      "w": 1383,
+      "h": 945,
+      "credit": "Nalodění vodních skautů přístavu Maják Liberec, 1968–1970 (datace podle DP L. Kouly 2021). Foto: SOA Liberec, nezařazeno (DP L. Kouly, příloha 16)"
+    },
+    "drhleny-1969": {
+      "alt": "Šest skautek v krojích sedí na lavici z kmenů na lesním tábořišti, jedna drží kytaru",
+      "w": 729,
+      "h": 526,
+      "credit": "Tábor 1. dívčího oddílu v Drhlenech, léto 1969 – jedna z družin. Foto: kronika 1. dívčího oddílu, archiv Severočeského muzea v Liberci (DP L. Kouly 2021, příloha 15)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -297,7 +321,7 @@
       "label": "Rozkvět",
       "title": "Svojsíkův rok a vrchol Junáka",
       "date": "1947-05-22",
-      "img": "kamen-1947",
+      "img": "vesela-1946",
       "portrait": true,
       "text": "V dubnu 1946 dostávají junáci Junácký domov na náměstí Práce, na Liberecku je jich kolem 2 500. Vrcholem je oblastní sraz v červnu 1947 s polskými hosty – a Kámen vítězů v Lidových sadech s lilií a letopočtem 1947."
     },
@@ -337,7 +361,7 @@
       "title": "Pražské jaro a obnova Junáka",
       "date": "1968-06-02",
       "text": "Na jaře 1968 svolává Jaroslav Tomsa skauty do kinosálu Botanické zahrady, obnovuje se oblast, okres i oddíly – vodní skauti, Hrádek nad Nisou, Český Dub. K 50. výročí republiky vztyčují junáci vlajku na Liberecké výšině.",
-      "img": "studanka-1968"
+      "img": "majak-nalodeni"
     },
     {
       "era": 3,
@@ -347,7 +371,8 @@
       "title": "Normalizace a konec v roce 1970",
       "date": "1970-08-31",
       "dark": true,
-      "text": "V roce 1969 vzniká přístav Maják a Junák spolupracuje s Pionýrem. Po táborech v létě 1970 končí oddíly 31. srpna – část přechází do Pionýra a turistických oddílů tělovýchovy."
+      "text": "V roce 1969 vzniká přístav Maják a Junák spolupracuje s Pionýrem. Po táborech v létě 1970 končí oddíly 31. srpna – část přechází do Pionýra a turistických oddílů tělovýchovy.",
+      "img": "drhleny-1969"
     },
     {
       "era": 4,
@@ -855,10 +880,12 @@
       "title": "Obnova a první zákaz",
       "lead": "Návrat českých skautů do Liberce po válce, desítky nových oddílů a Kámen vítězů – až po zrušení Junáka a proces s vedoucími v roce 1952.",
       "href": "epocha-1945-1952.html",
-      "img": "kamen-1947",
+      "img": "vesela-1946",
       "hero": {
-        "main": "kamen-1947",
-        "small": []
+        "main": "vesela-1946",
+        "small": [
+          "vesela-1946-stany"
+        ]
       },
       "page_lead": "Obnova Junáka v Liberci po válce, oddíly, smečky a kluby oldskautů, vrchol v roce 1947, přechod pod Svaz mládeže a proces s libereckými vedoucími.",
       "status_note": "Epocha je ověřená v pramenech: Stráž severu 1945–1951, SOČ Jana Mareše (2007), Drbohlavovy Drobečky, sborník 50 let 1. oddílu, diplomová práce Ivy Krupauerové o procesu 1952 a almanach oblastního srazu 1947. Další doplnění už jen z archivů."
@@ -871,10 +898,12 @@
       "href": "epocha-1952-1970.html",
       "page_lead": "Po procesu a vězení vedoucích přežívá skautská práce v Pionýru, turistice a „Modrých kruzích“. Na jaře 1968 se Junák v Liberci obnovuje, vznikají střediska i přístav vodních skautů – a v srpnu 1970 přichází další konec.",
       "status_note": "Epocha je zpracovaná ze všech pramenů dostupných online, z diplomové práce, Paměti národa, knihy Náčelník a dokumentů z muzea. Část záznamů z let 1961–1970 stojí na úryvcích okresních novin Vpřed, které jsou přístupné jen ve studovně KVK – ty čekají na ověření v celém textu, stejně jako fondy SOkA Liberec.",
-      "img": "studanka-1968",
+      "img": "majak-nalodeni",
       "hero": {
-        "main": "studanka-1968",
-        "small": []
+        "main": "majak-nalodeni",
+        "small": [
+          "drhleny-1969"
+        ]
       }
     },
     {
