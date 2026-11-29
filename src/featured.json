@@ -118,7 +118,13 @@
       "alt": "Muž s prošedivělými vlasy v junáckém kroji se šňůrou a šátkem klečí v trávě a ukazuje něco skautům, kteří k němu sedí zády",
       "w": 1896,
       "h": 1256,
-      "credit": "Karel Švehla – Charlie, zakladatel TOM Mustang a první vůdce obnoveného střediska Mustang, v junáckém kroji. Datace odhadem počátek 90. let. Foto: archiv L. Kouly (původ a autor ❓)"
+      "credit": "Karel Švehla – Charlie, zakladatel TOM Mustang a první vůdce obnoveného střediska Mustang, v junáckém kroji. Datace odhadem počátek 90. let. Foto: archiv Severočeského muzea v Liberci, nezařazeno (podle DP L. Kouly 2021, příloha 18)"
+    },
+    "zavody-1924": {
+      "alt": "Dobová skupinová fotografie asi čtyřiceti chlapců a mladých mužů v bílých tričkách s lilií a tmavých trenýrkách, pod ní popisek Skupina závodníků libereckých",
+      "w": 2880,
+      "h": 1726,
+      "credit": "Skupina závodníků libereckých – lehkoatletické závody skautů v Liberci 28. 10. 1924 (Sbor Svazu skautů RČS v Liberci). Výstřižek z dobového časopisu, přefoceno ve sbírce Severočeského muzea v Liberci (archiv L. Kouly, DSC_2375); ❓ titul a číslo časopisu"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -239,7 +245,7 @@
       "label": "sbor",
       "title": "Sbor, oldskauti a dělničtí skauti",
       "date": "1924-05-03",
-      "img": "oldscouts-1924",
+      "img": "zavody-1924",
       "text": "Klub Old-Scouts pořádá v Národním domě kabaret s hudbou, scénkami a tancem – jediná zpráva o prvorepublikových oldskautech v Liberci.",
       "era": 1
     },
@@ -832,9 +838,16 @@
       "title": "Od Pfadfinderů po Mnichov a válku",
       "lead": "Němečtí Pfadfinder a Wandervogel, první čeští junáci a skautky, dělničtí a židovští skauti – až po konec činnosti po Mnichovu.",
       "href": "epocha-1911-1945.html",
-      "img": "rz-1913",
+      "img": "zavody-1924",
       "page_lead": "Od Pfadfinderů barona Liebiega přes první české junáky, skautky z Horního Růžodolu a dělnické skauty až po konec činnosti po Mnichovu. U každého záznamu je zdroj a stav ověření.",
-      "status_note": "Epocha je ověřená v pramenech: dobový tisk v Krameriu KVK (Naše hory, Reichenberger Zeitung a další české i německé listy), časopis Junák, Drbohlavovy Drobečky, kronika družiny Racků z Horního Růžodolu, zápisy I. dívčího oddílu, deník Marie Horáčkové, almanach župního srazu 1933 a SOČ Jana Mareše (2007). Mezery zůstávají v letech, kdy Naše hory nejsou digitalizované, a kolem Mnichova 1938 – doplnit už jen z archivů."
+      "status_note": "Epocha je ověřená v pramenech: dobový tisk v Krameriu KVK (Naše hory, Reichenberger Zeitung a další české i německé listy), časopis Junák, Drbohlavovy Drobečky, kronika družiny Racků z Horního Růžodolu, zápisy I. dívčího oddílu, deník Marie Horáčkové, almanach župního srazu 1933 a SOČ Jana Mareše (2007). Mezery zůstávají v letech, kdy Naše hory nejsou digitalizované, a kolem Mnichova 1938 – doplnit už jen z archivů.",
+      "hero": {
+        "main": "zavody-1924",
+        "small": [
+          "svojsik-portret",
+          "rz-1913"
+        ]
+      }
     },
     {
       "from": 1945,
