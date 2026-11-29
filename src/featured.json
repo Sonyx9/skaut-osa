@@ -113,6 +113,12 @@
       "w": 2592,
       "h": 1944,
       "credit": "Tábor Mustangu na tábořišti Víska, červenec 2012. Foto: archiv střediska Mustang (fotky tábořišť)"
+    },
+    "charlie-90-leta": {
+      "alt": "Muž s prošedivělými vlasy v junáckém kroji se šňůrou a šátkem klečí v trávě a ukazuje něco skautům, kteří k němu sedí zády",
+      "w": 1896,
+      "h": 1256,
+      "credit": "Karel Švehla – Charlie, zakladatel TOM Mustang a první vůdce obnoveného střediska Mustang, v junáckém kroji. Datace odhadem počátek 90. let. Foto: archiv L. Kouly (původ a autor ❓)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -882,10 +888,11 @@
       "href": "epocha-1989-1999.html",
       "page_lead": "Po listopadu 1989 se turistické oddíly mládeže hlásí zpátky k Junáku, vznikají střediska Mustang, Šurean, Stopa, Ještěd, Ichtys, Flotila a další a vracejí se staří vůdci. Devadesátá léta přinášejí první svobodné tábory, lesní školy, zahraniční kontakty i hledání vlastního místa.",
       "status_note": "Epocha je zatím uzavřená ze všech pramenů dostupných online: archiv okresní rady Junáka (fotokopie), okresní noviny Vpřed 1990, weby a kroniky středisek, rejstříky a ARES. Ročníky Vpředu a Regionu od roku 1991 jsou jen ve studovně KVK, fond ORJ ve Státním okresním archivu a o zaniklých střediscích (Javor, Liška, Smrk, Tesák, Smědá, Madilis, Vlasta, Ichtys) zatím víme jen z pramenů z roku 1990.",
-      "img": "mustang-zapis-1990",
+      "img": "charlie-90-leta",
       "hero": {
-        "main": "mustang-zapis-1990",
+        "main": "charlie-90-leta",
         "small": [
+          "mustang-zapis-1990",
           "vapno-1994"
         ]
       }
