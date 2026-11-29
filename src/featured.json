@@ -95,6 +95,24 @@
       "w": 1400,
       "h": 919,
       "credit": "Denní rozkaz z tábora 3. TOM TJ Dynamo Liberec (Mustang) na Farské louce u Raspenavy, 1981 – navenek turistický oddíl, uvnitř skautský tábor. Archiv střediska Mustang"
+    },
+    "mustang-zapis-1990": {
+      "alt": "Dvojstrana kroniky: vlevo oběžník Mustang číslo 1/90 s lilií a trojlístkem, vpravo strojopisný zápis z ustavujícího sněmu střediska s razítkem",
+      "w": 1574,
+      "h": 1092,
+      "credit": "Oběžník Mustang č. 1/1990 a zápis z ustavujícího sněmu junáckého střediska Mustang 26. 1. 1990 v klubovně v Rochlici. Foto: kronika střediska Mustang, díl 2 (archiv střediska Mustang)"
+    },
+    "vapno-1994": {
+      "alt": "Tábořiště na louce v údolí mezi lesy: v dálce řada bílých týpí a hřiště, vpředu vozík",
+      "w": 1454,
+      "h": 1045,
+      "credit": "Tábor Mustangu na tábořišti Vápno (Vyvěračka), 20. 7. 1994. Foto: archiv střediska Mustang (fotky tábořišť)"
+    },
+    "viska-2012": {
+      "alt": "Kruh bílých týpí na posečené louce před lesem",
+      "w": 2592,
+      "h": 1944,
+      "credit": "Tábor Mustangu na tábořišti Víska, červenec 2012. Foto: archiv střediska Mustang (fotky tábořišť)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -860,7 +878,14 @@
       "lead": "Obnova skautingu v Liberci po listopadu 1989, návrat starých vůdců a vznik nových středisek.",
       "href": "epocha-1989-1999.html",
       "page_lead": "Po listopadu 1989 se turistické oddíly mládeže hlásí zpátky k Junáku, vznikají střediska Mustang, Šurean, Stopa, Ještěd, Ichtys, Flotila a další a vracejí se staří vůdci. Devadesátá léta přinášejí první svobodné tábory, lesní školy, zahraniční kontakty i hledání vlastního místa.",
-      "status_note": "Epocha je zatím uzavřená ze všech pramenů dostupných online: archiv okresní rady Junáka (fotokopie), okresní noviny Vpřed 1990, weby a kroniky středisek, rejstříky a ARES. Ročníky Vpředu a Regionu od roku 1991 jsou jen ve studovně KVK, fond ORJ ve Státním okresním archivu a o zaniklých střediscích (Javor, Liška, Smrk, Tesák, Smědá, Madilis, Vlasta, Ichtys) zatím víme jen z pramenů z roku 1990."
+      "status_note": "Epocha je zatím uzavřená ze všech pramenů dostupných online: archiv okresní rady Junáka (fotokopie), okresní noviny Vpřed 1990, weby a kroniky středisek, rejstříky a ARES. Ročníky Vpředu a Regionu od roku 1991 jsou jen ve studovně KVK, fond ORJ ve Státním okresním archivu a o zaniklých střediscích (Javor, Liška, Smrk, Tesák, Smědá, Madilis, Vlasta, Ichtys) zatím víme jen z pramenů z roku 1990.",
+      "img": "mustang-zapis-1990",
+      "hero": {
+        "main": "mustang-zapis-1990",
+        "small": [
+          "vapno-1994"
+        ]
+      }
     },
     {
       "from": 2000,
@@ -870,7 +895,12 @@
       "href": "epocha-2000-dnes.html",
       "status": "Průlet",
       "page_lead": "Liberecká střediska po roce 2000: krajská rada, Obrok 2015 ve Vesci, covidové roky a růst – v roce 2026 má osm středisek oblasti Liberecko přes 1 100 členů.",
-      "status_note": "Zatím jen rychlý průlet: počty členů z registrací krajské rady (2015, 2020, 2026) a hlavní milníky ze zápisů krajské rady. Podrobné zpracování epochy teprve čeká."
+      "status_note": "Zatím jen rychlý průlet: počty členů z registrací krajské rady (2015, 2020, 2026) a hlavní milníky ze zápisů krajské rady. Podrobné zpracování epochy teprve čeká.",
+      "img": "viska-2012",
+      "hero": {
+        "main": "viska-2012",
+        "small": []
+      }
     }
   ]
 }
