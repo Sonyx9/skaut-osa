@@ -209,25 +209,39 @@
         var first = $(".fi:not([hidden])", box);
         if (first) first.closest(".fy").scrollIntoView({ block: "start", behavior: "smooth" });
       });
-      // aktuální rok při posunu stránky
-      var stick = rbox.closest(".osa-ov");
-      var setPad = function () { document.documentElement.style.scrollPaddingTop = (stick.offsetHeight + 8) + "px"; };
-      setPad(); window.addEventListener("resize", setPad);
-      var lastCur = null, ticking = false;
-      var markCur = function () {
-        ticking = false;
-        var lim = stick.getBoundingClientRect().bottom + 12, cur = null;
-        var secs = $$(".oyear.fy", box);
-        for (var i = 0; i < secs.length; i++) {
-          if (secs[i].hidden) continue;
-          if (secs[i].getBoundingClientRect().top <= lim) cur = secs[i].id.slice(1); else break;
-        }
-        if (cur === lastCur) return;
-        if (lastCur) { var o = $('[data-y="' + lastCur + '"]', rbox); if (o) o.classList.remove("cur"); }
-        if (cur) { var n = $('[data-y="' + cur + '"]', rbox); if (n) n.classList.add("cur"); }
-        lastCur = cur;
-      };
-      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(markCur); } }, { passive: true });
+      // lišta roků (sticky): klik skočí na rok, aktuální rok svítí
+      var rail = $("[data-yrail]");
+      if (rail) {
+        rail.addEventListener("click", function (ev) {
+          var t = ev.target.closest("[data-y]");
+          if (!t) return;
+          ev.preventDefault();
+          var y = +t.dataset.y;
+          if (range && (y < range[0] || y > range[1])) { setRange(null); apply(); }
+          jump(y);
+        });
+        var setPad = function () {
+          var h = $(".sh") ? $(".sh").offsetHeight : 0;
+          rail.style.top = h + "px";
+          document.documentElement.style.scrollPaddingTop = (h + rail.offsetHeight + 8) + "px";
+        };
+        setPad(); window.addEventListener("resize", setPad);
+        var lastCur = null, ticking = false;
+        var markCur = function () {
+          ticking = false;
+          var lim = rail.getBoundingClientRect().bottom + 12, cur = null;
+          var secs = $$(".oyear.fy", box);
+          for (var i = 0; i < secs.length; i++) {
+            if (secs[i].hidden) continue;
+            if (secs[i].getBoundingClientRect().top <= lim) cur = secs[i].id.slice(1); else break;
+          }
+          if (cur === lastCur) return;
+          if (lastCur) { var o = $('[data-y="' + lastCur + '"]', rail); if (o) o.classList.remove("cur"); }
+          if (cur) { var n = $('[data-y="' + cur + '"]', rail); if (n) n.classList.add("cur"); }
+          lastCur = cur;
+        };
+        window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(markCur); } }, { passive: true });
+      }
       if (rreset) rreset.addEventListener("click", function () { setRange(null); apply(); });
     }
 

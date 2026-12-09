@@ -722,6 +722,15 @@ class Site:
         bars = "".join(
             f'<span data-y="{y}" class="g" style="height:{max(3, round(self.counts.get(y, 0) / mx * 90)) if self.counts.get(y) else 0}px" title="{y}: {self.counts.get(y, 0)}"></span>'
             for y in range(Y0, y1 + 1))
+        rail = ""
+        for y in range(Y0, y1 + 1):
+            c = self.counts.get(y, 0)
+            lab = f'<i{" class=m" if y in (Y0, 1940, 1970, 2000, y1) else ""}>{y}</i>' if (y % 10 == 0 or y in (Y0, y1)) and not (y1 - y < 5 and y != y1) and not (y - Y0 < 5 and y != Y0) else ""
+            cls = ("b " if is_ban(y) else "") + ("" if c else "z")
+            if c:
+                rail += f'<a href="#r{y}" data-y="{y}" class="{cls.strip()}" title="{y}: {c} {plural(c, "záznam", "záznamy", "záznamů")}">{lab}</a>'
+            else:
+                rail += f'<span data-y="{y}" class="{cls.strip()}" title="{y}: bez záznamu">{lab}</span>'
         chips = "".join(f'<button class="chip" type="button" data-group="l" data-key="{k}" data-l="{k}" aria-pressed="false"><span class="dot" data-l="{k}"></span>{SHORT[k]}</button>' for k in LINES)
         vchips = "".join(f'<button class="chip" type="button" data-group="v" data-key="{k}" aria-pressed="false">{lab}</button>'
                          for k, lab in (("overeno", "Ověřeno"), ("dp", "Odborná práce"), ("neovereno", "K ověření")))
@@ -753,10 +762,11 @@ class Site:
         body = f"""<div class="wrap">
 <section class="osa-top"><div><p class="kicker">{Y0} – dnes · {len(self.rows)} záznamů</p><h1 class="h1" style="margin:0">Časová osa</h1></div>
 <a class="btn btn--o btn--sm" href="epochy.html">Číst po epochách →</a></section>
-<section class="osa-ov" aria-label="Přehled podle let – klikem skočíte na rok">
+<section class="osa-ov" aria-label="Přehled podle let">
 <div class="bars" data-range>{self.bans()}<div class="bars__row">{bars}</div></div>{self.ticks()}
 <p class="osa-ov__note"><span data-range-note>Klik na sloupec skočí na rok · táhnutím vyberete období · šrafovaně zákaz skautingu</span><button type="button" data-range-reset hidden>Zrušit výběr období</button></p>
 </section>
+<nav class="yrail" data-yrail aria-label="Skok na rok"><div class="yrail__in">{rail}</div></nav>
 <div class="osa-tools" data-filter-controls><div class="toolbar">
 <label class="sr" for="q">Hledat v ose</label><input id="q" class="search" type="search" placeholder="Hledat v {len(self.rows)} záznamech…" autocomplete="off">
 <button class="chip" type="button" data-all aria-pressed="true">Vše</button>{chips}
