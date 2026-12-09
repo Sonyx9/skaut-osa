@@ -197,6 +197,24 @@
       "w": 1360,
       "h": 1700,
       "credit": "Vladimír Cvrček – Vezír v klubovně Flotily, 2009. Foto: soubor Vezíroviny, archiv Flotily"
+    },
+    "tomsa-portret": {
+      "alt": "Jaroslav Tomsa – Tom, portrét muže v brýlích s kulatými obroučkami",
+      "w": 675,
+      "h": 840,
+      "credit": "Jaroslav Tomsa jako ředitel SPŠSE v Liberci (1945–1948). Foto: album SPŠSE v Liberci, repro z knihy medailonů libereckých osobností, archiv L. Kouly"
+    },
+    "zapletal-1959": {
+      "alt": "Miloš Zapletal – Zet, mladý muž vesluje na pramici",
+      "w": 1600,
+      "h": 1280,
+      "credit": "Devětadvacetiletý Miloš Zapletal – Zet na Sečské přehradě, 1959. Foto: archiv Miloše Zapletala, repro z rozhovoru J. Šťastné (liberecký časopis 4/2008)"
+    },
+    "nevrly-1954": {
+      "alt": "Miloslav Nevrlý – Náčelník v kapuci s dalekohledem",
+      "w": 1300,
+      "h": 1490,
+      "credit": "Miloslav Nevrlý u rybníka Velký Tisý na jaře 1954. Foto: archiv M. Nevrlého, repro z rozhovoru P. Michala (liberecký časopis 3/2008)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -1430,7 +1448,10 @@
   "people_img": {
     "karel-svehla": "charlie-90-leta",
     "vladimir-cvrcek": "vezir-2009",
-    "ab-svojsik": "svojsik-portret"
+    "ab-svojsik": "svojsik-portret",
+    "jaroslav-tomsa": "tomsa-portret",
+    "milos-zapletal": "zapletal-1959",
+    "miloslav-nevrly": "nevrly-1954"
   },
   "person_featured": {
     "id": "karel-svehla",
