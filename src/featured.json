@@ -647,6 +647,19 @@
           "iso": [
             "Cesta míru: týdeník Krajského výboru KSČ v Liberci. Liberec, 1952–1960. Dostupné také z: https://kramerius.kvkli.cz"
           ]
+        },
+        {
+          "n": "Severočeská Mladá fronta, Čin, Die Wahrheit, Teplitz-Schönauer Anzeiger, Deutsches Volksblatt",
+          "d": "Jednotlivé zprávy o libereckých skautech a Wandervogelu v regionálním, brněnském a vídeňském tisku.",
+          "key": "Severočeská Mladá fronta|Čin \\(Brno\\)|Die Wahrheit|Teplitz-Schönauer|Deutsches Volksblatt",
+          "where": "Česká digitální knihovna, ANNO, Compact Memory",
+          "iso": [
+            "Severočeská Mladá fronta. Liberec, 1946. Dostupné také z: https://www.ceskadigitalniknihovna.cz (DNNT)",
+            "Čin. Brno, 1947. Dostupné také z: https://www.ceskadigitalniknihovna.cz (DNNT)",
+            "Die Wahrheit. Wien, 1923. Dostupné také z: https://sammlungen.ub.uni-frankfurt.de/cm",
+            "Teplitz-Schönauer Anzeiger. Teplitz-Schönau [Teplice], 1917. Dostupné také z: https://anno.onb.ac.at",
+            "Deutsches Volksblatt. Wien, 1915. Dostupné také z: https://anno.onb.ac.at"
+          ]
         }
       ]
     },
@@ -690,6 +703,16 @@
           "iso": [
             "Rozkvět. Dostupné také z: https://ndk.cz"
           ]
+        },
+        {
+          "n": "Kapitánská pošta (1970)",
+          "d": "V. Cvrček – Vezír: Liberecká vodní vlčata, č. 5/1970, s. 9–11.",
+          "key": "Kapitánská pošta",
+          "where": "casopisy.skaut.cz",
+          "url": "https://casopisy.skaut.cz/kp/572",
+          "iso": [
+            "CVRČEK, Vladimír. Liberecká vodní vlčata. Kapitánská pošta. 1970, č. 5, s. 9–11. Dostupné také z: https://casopisy.skaut.cz/kp/572"
+          ]
         }
       ]
     },
@@ -713,6 +736,20 @@
           "key": "Jahres-Bericht|Gebirgsvereines|Heimatkunde|Neuer Führer|Amtsblatt",
           "iso": [
             "Výroční zprávy škol (Jahres-Bericht), ročenky Deutscher Gebirgsverein für das Jeschken- und Isergebirge, vlastivědné sborníky a Amtsblatt. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
+        },
+        {
+          "n": "Neuer Führer von Reichenberg, Heimatkunde des Bezirkes Reichenberg, Mitteilungen des Vereines für Heimatkunde, zpráva DSAP, Sborník Severočeského muzea",
+          "d": "Průvodce, vlastivědy, spolkové a stranické zprávy 1917–1938 a muzejní sborník 1987.",
+          "key": "Neuer Führer|Heimatkunde|Bericht des Parteivorstandes|Sborník Severočeského muzea",
+          "where": "Kramerius KVK Liberec",
+          "url": "https://kramerius.kvkli.cz",
+          "iso": [
+            "Neuer Führer von Reichenberg. Reichenberg [Liberec], 1919. Dostupné také z: https://kramerius.kvkli.cz",
+            "Heimatkunde des Bezirkes Reichenberg. Reichenberg [Liberec], 1938. Dostupné také z: https://kramerius.kvkli.cz",
+            "Mitteilungen des Vereines für Heimatkunde des Jeschken-Isergaues. Reichenberg [Liberec], 1917. Dostupné také z: https://kramerius.kvkli.cz",
+            "Bericht des Parteivorstandes der DSAP 1926–1930. Dostupné také z: https://kramerius.kvkli.cz",
+            "Sborník Severočeského muzea. Přírodní vědy. Liberec: Severočeské muzeum, 1987, č. 16. Dostupné také z: https://kramerius.kvkli.cz"
           ]
         }
       ]
@@ -792,7 +829,7 @@
         {
           "n": "Kronika dívčího oddílu (družina Racků) Horní Růžodol 1930–1937",
           "where": "Severočeské muzeum v Liberci",
-          "key": "Kronika dívčího oddílu",
+          "key": "Kronika dívčího oddílu|^Kronika \\(Severočeské muzeum",
           "iso": [
             "Kronika dívčího oddílu (družina Racků) Horní Růžodol 1930–1937. Rukopis. Uloženo v: Severočeské muzeum v Liberci."
           ]
@@ -858,8 +895,8 @@
         },
         {
           "n": "Sborník 50 let 1. oddílu Junáka v Liberci (1995)",
-          "d": "Vzpomínky K. Hlaváčka ml. – Nibowaky, J. Slezáka – Jindry a dalších.",
-          "key": "ve sborníku 50 let|50 let 1. oddílu",
+          "d": "Vzpomínky K. Hlaváčka ml. – Nibowaky, J. Slezáka – Jindry a dalších. Obsahuje vzpomínky K. Hlaváčka ml. – Nibowaky a J. Slezáka – Jindry (1995).",
+          "key": "ve sborníku 50 let|50 let 1. oddílu|Nibowaka|Slezák – Jindra|Slezák ve sborníku",
           "where": "Severočeské muzeum v Liberci (foto)",
           "iso": [
             "50 let 1. oddílu Junáka v Liberci. Liberec, 1995. Sborník. Uloženo v: Severočeské muzeum v Liberci."
@@ -883,12 +920,17 @@
           ]
         },
         {
-          "n": "Klubovny, tábořiště a rodokmen Mustangů 1972–2012",
-          "d": "Listy o dvanácti klubovnách s komentářem K. Švehly, přehled tábořišť s GPS a táborů po letech a rodokmen oddílů a družin.",
-          "key": "Klubovny Mustangů|Tábory Mustangů|Rodokmen libereckých Mustangů",
+          "n": "Klubovny, tábořiště, rodokmen a kroniky Mustangů 1972–2012",
+          "d": "Přehledy kluboven a táborů, rodokmen, kronika Koltu 1978–79, kroniky oddílů 26, 13, 28 a Neoni, příručka pro rodiče 26. oddílu.",
+          "key": "Klubovny Mustangů|Tábory Mustangů|Rodokmen libereckých Mustangů|Rodokmen|Tábory Mustangů|Kronika Koltu|kroniky oddílů 26|Příručka pro rodiče",
           "where": "archiv střediska Mustang",
           "iso": [
-            "Klubovny, tábořiště a rodokmen Mustangů 1972–2012. Liberec. Uloženo v: archiv střediska Mustang."
+            "Klubovny Mustangů 1972–2012. Liberec. Rukopis. Uloženo v: archiv střediska Mustang.",
+            "Rodokmen libereckých Mustangů 1972–2012. Liberec. Tabulka. Uloženo v: archiv střediska Mustang.",
+            "Tábory Mustangů: přehled tábořišť a táborů po letech. Liberec. Tabulka. Uloženo v: archiv střediska Mustang.",
+            "Kronika Koltu 1978–1979. Liberec. Rukopis. Uloženo v: archiv střediska Mustang.",
+            "Kroniky oddílů 26, 13, 28 a Neoni. Liberec. Rukopis. Uloženo v: archiv střediska Mustang.",
+            "Příručka pro rodiče 26. oddílu Mustang. Liberec. Uloženo v: sdílený disk střediska Mustang."
           ]
         }
       ]
@@ -974,7 +1016,7 @@
             "HURIKÁN, Bob. Dějiny trampingu. 1990.",
             "LHOTOVÁ, Markéta. Stillhaltekommissar Reichenberg a Aufbaufonds Gesellschaft Wien-Reichenberg – reorganizace spolkového života v sudetské župě podle rakouského vzoru. Fontes Nissae. 2012, roč. 13, č. 2. Dostupné také z: https://dspace.tul.cz/handle/15240/157874",
             "STANISLAV, V. Klub českých turistů v Liberci v letech 1900–1948. Liberec, 2000. Diplomová práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/handle/15240/165294",
-            "GOLD, Hugo, ed. Die Juden und Judengemeinden Böhmens in Vergangenheit und Gegenwart. Brünn; Prag: Jüdischer Buch- und Kunstverlag, 1934."
+            "GOLD, Hugo, ed. Die Juden und Judengemeinden Böhmens in Vergangenheit und Gegenwart. Brünn; Prag: Jüdischer Buch- und Kunstverlag, 1934. Anglický překlad kapitoly Reichenberg dostupný z: https://www.jewishgen.org/Yizkor/bohemia/boh554.html"
           ]
         },
         {
@@ -1010,7 +1052,7 @@
         {
           "n": "Historie přístavu Maják Liberec",
           "d": "web přístavu – vodní skauti od 1946, tábory Souš a Jizera",
-          "key": "Maják Liberec",
+          "key": "Maják Liberec|Web přístavu Maják",
           "where": "majak-liberec.cz",
           "url": "https://www.majak-liberec.cz/o-nas/",
           "iso": [
@@ -1020,7 +1062,7 @@
         {
           "n": "Flotila Liberec – Po obnovení Junáka (1968–1976)",
           "d": "web přístavu vodních skautů – kronika 1968–1976",
-          "key": "Flotila Liberec",
+          "key": "Flotila Liberec|Po obnovení Junáka",
           "where": "flotila-liberec.cz",
           "url": "http://www.flotila-liberec.cz/vodni-skauti-liberec/historie-1968-1976",
           "iso": [
@@ -1066,6 +1108,170 @@
           "iso": [
             "KNAPÍK, J. Dětské organizace v českých zemích v letech 1968–1970. Paginae historiae [online]. 2017, roč. 25, č. 2. Dostupné z: https://www.nacr.cz/wp-content/uploads/2024/04/PH_25_2_2017_Knapik.pdf"
           ]
+        },
+        {
+          "n": "M. Groman: Jak se z libereckého deníku Stráž severu stal týdeník Cesta míru (Paměť a dějiny 2022/2)",
+          "d": "Proměna liberecké tiskové krajiny 1945–1952.",
+          "key": "Groman",
+          "where": "ÚSTR (PDF)",
+          "url": "https://www.ustrcr.cz/wp-content/uploads/2022/06/PD_2_22_s55-66.pdf",
+          "iso": [
+            "GROMAN, M. „Vytvořili jsme si pravé soudružské ovzduší“: jak se z libereckého deníku Stráž severu stal týdeník Cesta míru. Paměť a dějiny. 2022, roč. 16, č. 2, s. 55–66. Dostupné také z: https://www.ustrcr.cz/wp-content/uploads/2022/06/PD_2_22_s55-66.pdf"
+          ]
+        },
+        {
+          "n": "Článek o J. Foglarovi a StB (Paměť a dějiny 2024/4)",
+          "d": "Likvidace Junáka 1950 a oznámení ministerstva vnitra.",
+          "key": "Paměť a dějiny 2024",
+          "where": "ÚSTR (PDF)",
+          "url": "https://www.ustrcr.cz/wp-content/uploads/2025/02/PD_04_2024_Foglar.pdf",
+          "iso": [
+            "[Spisovatel Jaroslav Foglar v hledáčku a záznamech Státní bezpečnosti]. Paměť a dějiny. 2024, roč. 18, č. 4, s. 4–17. Dostupné také z: https://www.ustrcr.cz/wp-content/uploads/2025/02/PD_04_2024_Foglar.pdf"
+          ]
+        },
+        {
+          "n": "M. Kopt (ed.): Český skauting v dokumentech KSČ 1945–1948",
+          "d": "Edice stranických dokumentů o Junáku.",
+          "key": "Kopt",
+          "where": "Česká digitální knihovna (DNNT)",
+          "iso": [
+            "KOPT, M., ed. Český skauting v dokumentech KSČ 1945–1948. Praha, 2004. Dostupné také z: https://www.ceskadigitalniknihovna.cz/uuid/uuid:44bf0e70-ae08-11e3-9d7d-005056827e51 (DNNT)"
+          ]
+        },
+        {
+          "n": "Bakalářská práce o školních kronikách českých škol na Liberecku (2009)",
+          "d": "Autorku se zatím nepodařilo dohledat (PDF bez titulní strany).",
+          "key": "školních kronikách",
+          "where": "PDF, archiv L. Kouly",
+          "iso": [
+            "[Školní kroniky českých škol na Liberecku]. 2009. Bakalářská práce. Autor nezjištěn."
+          ]
+        },
+        {
+          "n": "B. Hlaváček: Životy druhých jsou víc než můj (2022)",
+          "d": "Životopis Karla Hlaváčka st.; recenze ve Fontes Nissae 2023/1.",
+          "key": "Životy druhých",
+          "where": "KVK Liberec (studovna)",
+          "iso": [
+            "HLAVÁČEK, Boris. Životy druhých jsou víc než můj: neuvěřitelný život v odboji. Praha: ASA, 2022. ISBN 978-80-87353-16-5.",
+            "[Recenze knihy B. Hlaváčka Životy druhých jsou víc než můj]. Fontes Nissae. 2023, č. 1, s. 88–91."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Archivy a interní dokumenty",
+      "lead": "Fotokopie a soubory z archivů, oddílů a krajské rady. Z registrací přebíráme jen souhrnná čísla.",
+      "items": [
+        {
+          "n": "Archiv ORJ Liberec – fotokopie",
+          "d": "Junácká hlídka, výsledkové listiny, články o střediscích, historie Flotily v Neptun Times (1992).",
+          "key": "Archiv ORJ Liberec",
+          "where": "archiv L. Kouly (foto), Google Disk",
+          "iso": [
+            "Archiv Okresní rady Junáka Liberec. Fotokopie dokumentů 1968–1990s. Uloženo v: archiv L. Kouly."
+          ]
+        },
+        {
+          "n": "Archiv Flotily – soubory předané 7. 12. 2026",
+          "d": "Neptun Times (táborové noviny 1974–1992), album výstřižků Molekula, korespondence, fotografie a videa expedic.",
+          "key": "Archiv Flotily|Neptun Times|Video_Flotila|Primátorky|Historie_Flotila",
+          "where": "archiv přístavu Flotila",
+          "iso": [
+            "Archiv přístavu Flotila Liberec. Soubory předané 7. 12. 2026. Uloženo v: archiv L. Kouly.",
+            "Neptun Times: táborové noviny Flotily. Liberec, 1974–1992. Uloženo v: archiv přístavu Flotila."
+          ]
+        },
+        {
+          "n": "Severočeské muzeum v Liberci – skautské dokumenty (fotografie Muzeum 1–4)",
+          "d": "Výstřižky, kroniky, sborníky a texty k výročím, nafocené při návštěvách muzea.",
+          "key": "Severočeské muzeum – fotokopie|novinový výstřižek|Muzeum 3 DSC",
+          "where": "Severočeské muzeum v Liberci",
+          "iso": [
+            "Severočeské muzeum v Liberci. Sbírka dokumentů ke skautingu. Fotografie L. Kouly."
+          ]
+        },
+        {
+          "n": "Kronika přístavu Maják / Flotila",
+          "d": "Kronika vodních skautů uložená v muzeu.",
+          "key": "Kronika Flotily|Kronika přístavu",
+          "where": "Severočeské muzeum v Liberci (foto)",
+          "iso": [
+            "Kronika přístavu Maják / Flotila. Liberec. Rukopis. Uloženo v: Severočeské muzeum v Liberci."
+          ]
+        },
+        {
+          "n": "SOA Liberec – nezařazené materiály Junáka",
+          "d": "Archivní materiál 1968–1970 citovaný přes diplomovou práci L. Kouly.",
+          "key": "SOA Liberec",
+          "where": "Státní oblastní archiv v Litoměřicích, SOkA Liberec",
+          "iso": [
+            "Státní okresní archiv Liberec. Nezařazené materiály Junáka 1968–1970."
+          ]
+        },
+        {
+          "n": "Krajská rada Junáka Libereckého kraje – sdílený disk",
+          "d": "Zápisy KRJ a středisek, registrace a vývoj počtu členů 2004–2019.",
+          "key": "Disk KRJ|Zápis ze zasedání KRJ",
+          "where": "Google Disk KRJ",
+          "iso": [
+            "Krajská rada Junáka – českého skauta Libereckého kraje. Zápisy a podklady 2004–2019. Uloženo v: sdílený disk KRJ."
+          ]
+        },
+        {
+          "n": "skautIS a ARES",
+          "d": "Souhrnné počty členů a seznam jednotek a pobočných spolků v okrese Liberec (stav 2026).",
+          "key": "skautIS|ARES",
+          "where": "is.skaut.cz, ares.gov.cz",
+          "iso": [
+            "skautIS: informační systém Junáka – českého skauta [online]. Praha: Junák – český skaut. Dostupné z: https://is.skaut.cz",
+            "ARES: administrativní registr ekonomických subjektů [online]. Praha: Ministerstvo financí ČR. Dostupné z: https://ares.gov.cz"
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Weby středisek, oddílů a média",
+      "lead": "Historie na webech dnešních oddílů a novinové články. Uvádíme je, ale ověřujeme proti pramenům.",
+      "items": [
+        {
+          "n": "Weby oddílů a středisek",
+          "d": "22. oddíl (Stopa), Pětka a středisko Šurean, středisko Mustang a 27. oddíl, Iserín Hejnice, Skauti Český Dub, středisko Semily.",
+          "key": "Web střediska Stopa|22\\. oddíl|Pětka|Šurean|Historie střediska Mustang|Historie oddílu|Iserín|Skauti Český Dub|web střediska Semily",
+          "where": "skauting.cz a další",
+          "iso": [
+            "22. oddíl. Středisko Stopa Liberec [online]. Dostupné z: https://stopaliberec.skauting.cz/22oddil/",
+            "O nás. Oddíl Pětka [online]. Dostupné z: https://odd-petka.skauting.cz/index.php/o-gas/",
+            "Skautské středisko Šurean Liberec [online]. Dostupné z: https://surean.skautlib.cz/",
+            "Historie. Středisko Mustang Liberec [online]. Dostupné z: https://mustang-lbc.cz/historie/",
+            "Historie oddílu. 27. oddíl skautů [online]. Dostupné z: https://27skauti.cz/pro-rodice/historie-oddilu/",
+            "Historie oddílu. Oddíl Iserín Hejnice [online]. Dostupné z: https://skaut-hejnice.skauting.cz/oddil/historie-oddilu/",
+            "Historie. Skauti Český Dub [online]. Dostupné z: https://skautidub.webnode.cz/historie/",
+            "Z historie střediska. Skauti Semily [online]. Dostupné z: https://semily.skauting.cz/100-let-skautingu-v-semilech/z-historie-strediska/"
+          ]
+        },
+        {
+          "n": "Flotila a vodní skauti – weby",
+          "d": "Historie Kotorského závodu a nekrolog Vladimíra Cvrčka – Vezíra.",
+          "key": "Kotorský závod|Odešel bratr",
+          "where": "flotila-liberec.cz, vodni.skauting.cz",
+          "iso": [
+            "Historie závodu. Kotorský závod [online]. Flotila Liberec. Dostupné z: https://www.flotila-liberec.cz/kotorak/historie-zavodu",
+            "Odešel bratr Vladimír Cvrček – Vezír. Vodní skauting [online]. Dostupné z: https://vodni.skauting.cz/odesel-bratr-vladimir-cvrcek-vezir/"
+          ]
+        },
+        {
+          "n": "Seznam Zprávy, Jičínský deník a další média",
+          "d": "Akce Jizerka 1949, vzpomínka na skautské mládí v Liberci (2021), historie jičínských skautů (2007), woodcraft za normalizace, tisková zpráva k Obroku 2015.",
+          "key": "Seznam Zprávy|Jičínský deník|Hnutí v době normalizace|Tisková zpráva Obrok",
+          "where": "online",
+          "iso": [
+            "Akce Jizerka 1949: policejní komando dobylo tábor sedmi skautů, dva nepřežili. Seznam Zprávy [online]. Dostupné z: https://www.seznamzpravy.cz/clanek/magazin-akce-jizerka-1949-policejni-komando-dobylo-tabor-sedmi-skautu-dva-neprezili-209623",
+            "Chodili jsme spolu do skautu. Seznam Zprávy [online]. 2021. Dostupné z: https://www.seznamzpravy.cz/clanek/chodili-jsme-spolu-do-skautu-vzpomina-na-kellnerovo-mladi-exprimator-liberce-148838",
+            "Nahlédnutí do historie jičínských skautů. Jičínský deník [online]. 2. 8. 2007. Dostupné z: https://jicinsky.denik.cz/kultura_region/jicin_skautici20070801.html",
+            "1971 – Hnutí v době normalizace. The Woodcraft Wiki [online]. Dostupné z: https://www.thewoodcraft.org/wiki/index.php/1971_Hnut%C3%AD_v_dob%C4%9B_normalizace/en",
+            "Obrok 2015 [tisková zpráva]. Liberec, 11. 6. 2015. Dostupné z: https://dermatologie.liberec.cz/files/tiskove_zpravy/2015/tz-obrok-2015.pdf"
+          ]
         }
       ]
     },
@@ -1074,13 +1280,21 @@
       "lead": "Nahrané a sepsané vzpomínky. Údaje z automatického přepisu nahrávek jsou v ose označené a čekají na ověření poslechem.",
       "items": [
         {
-          "n": "Paměť národa – Vladimír Cvrček – Vezír, Miloslav Dvorský – Vor, Jan Šolc, Miloslav Nevrlý a další",
+          "n": "Paměť národa – V. Cvrček – Vezír, M. Dvorský – Vor, M. Nevrlý, B. Eliáš, L. Ševčík a další",
           "d": "Rozhovory Post Bellum s libereckými skauty a vodními skauty.",
           "key": "Paměť národa",
           "where": "pametnaroda.cz",
           "url": "https://www.pametnaroda.cz",
           "iso": [
-            "Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz"
+            "Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz",
+            "Vladimír Cvrček (1939). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/cvrcek-vladimir-1939",
+            "Miloslav Dvorský (1935). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/dvorsky-miloslav-1935",
+            "Miloslav Nevrlý (1933). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/nevrly-miloslav-1933",
+            "Bohuslav Eliáš (1937). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/elias-bohuslav-1937",
+            "Michael Dománek (1963). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/domanek-michael-1963",
+            "Ladislav Ševčík (1962). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/sevcik-ladislav-1962",
+            "Petr Karmazín (1949). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/karmazin-petr-1949",
+            "Boris Hlaváček (1954). Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz/cs/hlavacek-boris-1954"
           ]
         },
         {

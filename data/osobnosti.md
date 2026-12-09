@@ -247,7 +247,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1945–1952
 - role: člen oblastního velitelství, zkoušející vůdcovských zkoušek
 - hledat: Hlaváček st|Hlaváčka st|ředitel Karel Hlaváček
-- popis: 🤖 Ředitel, člen oblastního velitelství Junáka (1945), zkouší při vůdcovských zkouškách 1946. Po únoru 1948 zatčen, v lednu 1952 znovu; v procesu „Jaroslav Tomsa a spol.“ odsouzen na 18 měsíců, propuštěn po amnestii. Rehabilitován 1968.
+- popis: 🤖 Ředitel, člen oblastního velitelství Junáka (1945), zkouší při vůdcovských zkouškách 1946. Po únoru 1948 zatčen, v lednu 1952 znovu; v procesu „Jaroslav Tomsa a spol.“ odsouzen na 18 měsíců, propuštěn po amnestii. Rehabilitován 1968. Před válkou učitel a ředitel, který prosadil stavbu nové školní budovy; za okupace v odboji, zatčen gestapem a vězněn v Terezíně (tam psal a ilustroval humoristické povídky pro manželku). Po válce v Liberci vedl státní filmový a diapozitivní podnik (název v úryvku neúplný); obvinění ze zrady se zbavil až v září 1948. Kniha: Boris Hlaváček, *Životy druhých jsou víc než můj. Neuvěřitelný život v odboji* (Praha: ASA, 2022, ISBN 978-80-87353-16-5), recenze Fontes Nissae 2023, č. 1, s. 88–91 (KVK, licence studovna – čteno jen z úryvků).
 
 ## Karel Hlaváček ml.
 - id: karel-hlavacek-ml
