@@ -421,7 +421,7 @@ class Site:
         return f"""<footer class="sf">
 <section class="sf__cta"><div class="sf__cta-in">
 <div><h2>Víte víc?</h2><p>Máte fotky, kroniku oddílu, výtisk Neptun Times nebo vzpomínky na liberecký skauting? Každé doplnění projde ověřením a dostane zdroj.</p></div>
-<div class="sf__cta-b"><a class="btn" href="doplnit.html">Doplnit nebo upřesnit</a><div class="sf__mail"><a class="btn btn--o" href="mailto:{EMAIL}">Napsat e-mail</a><span>{EMAIL}</span></div></div>
+<div class="sf__cta-b"><a class="btn" href="doplnit.html">Doplnit nebo upřesnit</a><a class="btn btn--o" href="mailto:{EMAIL}">Napsat e-mail</a></div>
 </div></section>
 <section class="sf__main"><div class="sf__in">
 <div class="sf__grid">
@@ -1040,8 +1040,8 @@ class Site:
 
     # ===== Doplnit =====
     def build_add(self):
-        wip = (f'<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Odesílání spustíme v nejbližších dnech – do té doby prosím pošlete podnět e-mailem na '
-               f'<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+        wip = (f'<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Odesílání spustíme v nejbližších dnech – do té doby prosím '
+               f'<a href="mailto:{EMAIL}">pošlete podnět e-mailem</a>.</p>')
         body = f"""<div class="wrap"><div class="fmain">
 <div><p class="kicker">Víte víc?</p><h1 class="h1">Doplnit nebo upřesnit</h1>
 <p class="lead" style="margin-bottom:36px">Oprava data, chybějící událost, fotka z tábora nebo kronika na půdě – všechno pomůže. Ozveme se, než cokoli zveřejníme.</p>
@@ -1090,7 +1090,7 @@ class Site:
 <label class="fld">Zpráva<textarea name="zprava" rows="6" required></textarea></label>
 <label class="hp" aria-hidden="true">Nevyplňujte<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
 <label class="fcheck"><input name="souhlas" type="checkbox" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na zprávu. <a href="#osobni-udaje">Ochrana osobních údajů</a></label>
-<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Do té doby prosím napište e-mail na <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Do té doby nám prosím <a href="mailto:{EMAIL}">napište e-mail</a>.</p>
 <div class="fsubmit"><button class="btn" type="submit">Odeslat zprávu</button></div>
 <div class="fmsg" data-msg hidden></div>
 </form>

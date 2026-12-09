@@ -274,7 +274,7 @@
       var href = "mailto:" + mail + "?subject=" + encodeURIComponent("Ve jménu lilie – zpráva z webu") + "&body=" + encodeURIComponent(lines.join("\n"));
       var msg = $("[data-msg]", f);
       msg.hidden = false;
-      msg.innerHTML = "Formulář ještě nezvládá odesílat – zprovozňujeme ho. Vaši zprávu jsme připravili do e-mailu: <a href=\"" + href + "\">otevřít e-mail s vyplněným textem</a> (nebo napište na " + mail + ").";
+      msg.innerHTML = "Formulář ještě nezvládá odesílat – zprovozňujeme ho. Vaši zprávu jsme připravili do e-mailu: <a href=\"" + href + "\">otevřít e-mail s vyplněným textem</a>.";
       msg.scrollIntoView({ block: "center", behavior: "smooth" });
     });
   });
