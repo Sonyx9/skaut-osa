@@ -1146,5 +1146,75 @@
       "text": "Navenek turistický oddíl TJ Dynamo, uvnitř skautský zákon, týpí a celoroční hry.",
       "img": "mustang-teepee-1986"
     }
-  ]
+  ],
+  "bio_fix": {
+    "karel-svehla": [
+      [
+        "Podle M. Dománka byl v letech 1968–70 skautským vedoucím v Praze a dokonce v náčelnictvu Junáka;",
+        "Podle Michaela Dománka byl v letech 1968–70 skautským vedoucím v Praze a dokonce v náčelnictvu Junáka – sám Švehla později vzpomínal na Jaroslava Tomsu jako na „kolegu z náčelnictva“ a do Liberce přišel v prosinci 1970."
+      ],
+      [
+        "po infarktu (asi 1988) předal asi na rok vedení Mickymu. Psal paměti. Zemřel.",
+        "Po infarktu (asi 1988) předal asi na rok vedení Mickymu. Psal také paměti."
+      ]
+    ],
+    "vaclav-drbohlav": [
+      [
+        "; na disku máme č. 1–119 (do dubna 2004)",
+        ""
+      ],
+      [
+        " 11. 2026) – zeptat se ve 3. klubu OS.",
+        ""
+      ]
+    ],
+    "miloslav-nevrly": [
+      [
+        "* 1933. ",
+        "Narodil se v roce 1933. "
+      ],
+      [
+        " Přezdívku Náčelník dostal jako skaut.",
+        ""
+      ],
+      [
+        "Podle PN (2017, 2023): Zapletala znal",
+        "Podle jeho vzpomínek pro Paměť národa znal Zapletala"
+      ],
+      [
+        "Medaile Za zásluhy (prezident P. Pavel, 2023).",
+        "V roce 2023 mu prezident Petr Pavel udělil medaili Za zásluhy."
+      ]
+    ],
+    "slava-rehak": [
+      [
+        " Sám Řehák v almanachu 1937 píše, že na jaře 1921 už psal „jako místonáčelník Svazu“ – rok 1922 tedy neplatí, 1919 je možný.",
+        ""
+      ]
+    ],
+    "zdislav-mazacek": [
+      [
+        "potvrzuje i Řehák (1937) citovaný Vlasatou.",
+        "potvrzuje i sám Řehák."
+      ]
+    ],
+    "ernst-tausig": [
+      [
+        " Zdroj: Jüdische Zeitung 1914 a nekrolog v MB (Tel Aviv) 15. 1. 1965, Compact Memory.",
+        ""
+      ]
+    ],
+    "ervin-dlouhy": [
+      [
+        " Dlouhý“ ze slibu 1921 tatáž osoba.",
+        ""
+      ]
+    ],
+    "milos-zapletal": [
+      [
+        " Zemřel 8. 5. 2025 ve věku 95 let. V roce 1968 zakládá s Miloslavem Nevrlým – Náčelníkem 12. skautský oddíl, který za normalizace přežívá jako TOM se znakem francouzských skautů (klubovna v Lidových sadech).",
+        " V roce 1968 zakládá s Miloslavem Nevrlým – Náčelníkem 12. skautský oddíl, který za normalizace přežívá jako TOM se znakem francouzských skautů (klubovna v Lidových sadech). Zemřel 8. 5. 2025 ve věku 95 let."
+      ]
+    ]
+  }
 }

@@ -136,7 +136,7 @@ CITE = re.compile(r"\b(DP|BP|SOČ|PN|Mareš|Zachariáš|Marečková|Krupauerová
 NOTE = re.compile(r"❓|dohledat|^\s*\?\s*$|ověřit")
 
 
-def bio(text):
+def bio(text, fix=None):
     """Medailon jako článek: bez citací a pracovních poznámek v textu, rozdělený do odstavců. Vrací (odstavce, citace)."""
     cites = []
 
@@ -151,9 +151,13 @@ def bio(text):
                     cites.append(c)
             return ""
         return m.group(0)
-    t = EMOJI.sub("", text).strip()
+    t = text.replace("🤖", "").replace("📘", "").strip()
     t = re.sub(r"\s*\(([^()]*)\)", par, t)
     t = re.sub(r"\s*❓[^.]*\.?", "", t)
+    t = re.sub(r"(^|(?<=[.!?]))\s*Zdroj:[^.]*(\.[^.]*?\d{4}[^.]*)*\.?\s*$", "", t)
+    t = EMOJI.sub("", t)
+    for a, b in (fix or []):
+        t = t.replace(a, b)
     t = re.sub(r"\s+([.,;:])", r"\1", t)
     t = re.sub(r"\s{2,}", " ", t).strip()
     sents = re.split(r"(?<=[a-zěščřžýáíéůúňťď\)“\d]{3}[.!?])\s+(?=[A-ZŠČŘŽÝÁÍÉÚĽ0-9„])", t)
@@ -969,7 +973,7 @@ class Site:
         im = self.fe.get("people_img", {}).get(c["id"])
         popis = c.get("popis", "")
         ai = "🤖" in popis
-        paras, cites = bio(popis)
+        paras, cites = bio(popis, self.fe.get("bio_fix", {}).get(c["id"]))
         popis = " ".join(paras)
         era = next((e for e in self.eras if e["y_from"] <= ya <= e["y_to"]), self.eras[0])
         nk = self.nick(c)
