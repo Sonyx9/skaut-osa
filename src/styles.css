@@ -935,3 +935,18 @@ img { height: auto; }
   .os-opts.open { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
   .os-opts .sep { display: none; }
 }
+
+/* zdroje: citace ISO 690 */
+.zitem { border-bottom: 1px solid var(--line-2); }
+.zitem .zrow { border-bottom: 0; }
+.ziso__tog { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: #111; text-decoration: none; cursor: pointer; }
+.ziso__tog:hover { color: #000; text-decoration: underline; text-underline-offset: 3px; }
+.ziso__tog::after { content: "▾"; display: inline-block; transition: transform .15s; }
+.ziso__tog[aria-expanded="true"]::after { transform: rotate(180deg); }
+.ziso { margin: 0 12px 14px; padding: 14px 16px; background: var(--sand); border-left: 3px solid var(--ink); }
+.ziso__h { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ziso ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ziso li { font-size: 14px; line-height: 1.5; color: #1d1d1b; overflow-wrap: anywhere; }
+.ziso li a { color: inherit; }
+.ziso__copy { margin-top: 12px; padding: 8px 14px; border: 2px solid var(--ink); background: transparent; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 40px; }
+.ziso__copy:hover { background: var(--ink); color: #fff; }

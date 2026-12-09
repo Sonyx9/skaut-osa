@@ -1093,6 +1093,8 @@ class Site:
 
     # ===== Zdroje =====
     def build_sources(self):
+        def linkify(t):
+            return re.sub(r'(https?://[^\s<]+)', lambda m: f'<a href="{m[1]}" rel="noopener" target="_blank">{m[1]}</a>', t)
         c = {"overeno": 0, "dp": 0, "neovereno": 0}
         for r in self.rows:
             k = r["vkey"] if r["vkey"] in c else "neovereno"
@@ -1115,8 +1117,15 @@ class Site:
                 name = (f'<a href="{esc(it["url"])}" rel="noopener" target="_blank">{esc(it["n"])}</a>' if it.get("url") else esc(it["n"]))
                 cnt = (f'<a class="zrow__c" href="osa.html?q={quote(q)}" title="Zobrazit záznamy na ose"><i style="width:{max(4, round(n / mx * 60))}px"></i><b>{n}</b></a>'
                        if n else '<span class="zrow__c"><b class="muted">–</b></span>')
-                html_g += (f'<div class="zrow"><span class="zrow__n">{name}<small>{where}</small></span>'
-                           f'<span class="zrow__d">{esc(it.get("d", ""))}</span>{cnt}</div>')
+                iso, tog = "", ""
+                if it.get("iso"):
+                    zid = f"iso-{sum(1 for _ in re.finditer('class=\"ziso\"', html_g))}"
+                    lines = "".join(f'<li data-iso>{linkify(esc(c))}</li>' for c in it["iso"])
+                    iso = (f'<div class="ziso" id="{zid}" hidden><p class="ziso__h">Citace podle ČSN ISO 690</p><ul>{lines}</ul>'
+                           f'<button type="button" class="ziso__copy" data-copy-from="#{zid} ul">Kopírovat citaci</button></div>')
+                    tog = f'<button type="button" class="ziso__tog" aria-expanded="false" aria-controls="{zid}">Citace ISO 690</button>'
+                html_g += (f'<div class="zitem"><div class="zrow"><span class="zrow__n">{name}<small>{where}</small>{tog}</span>'
+                           f'<span class="zrow__d">{esc(it.get("d", ""))}</span>{cnt}</div>{iso}</div>')
         tot = len(self.rows)
         ex = self.find("1974-02-26") or self.rows[0]
         link = f"{SITE_URL}osa.html#{ex['id']}"

@@ -510,94 +510,143 @@
           "d": "Deník Národní fronty v pohraničí, vydávaný v Liberci; pravidelná rubrika „Junák hlásí“. Hlavní pramen k obnově Junáka po roce 1945.",
           "key": "Stráž severu",
           "where": "Kramerius KVK Liberec",
-          "url": "https://kramerius.kvkli.cz/uuid/uuid:2cdf4578-ae6c-410f-8152-7089df24c757"
+          "url": "https://kramerius.kvkli.cz/uuid/uuid:2cdf4578-ae6c-410f-8152-7089df24c757",
+          "iso": [
+            "Stráž severu: deník Národní fronty v pohraničí. Liberec, 1945–1952. Dostupné také z: https://kramerius.kvkli.cz/uuid/uuid:2cdf4578-ae6c-410f-8152-7089df24c757"
+          ]
         },
         {
           "n": "Severák (1945–1946)",
           "d": "Týdeník Krajského výboru SČM v Liberci; junácké rubriky „Junák hlásí“ a „Buď připraven!“ (řídí Aja). Dostupné po přihlášení (DNNT).",
           "key": "Severák",
           "where": "Česká digitální knihovna",
-          "url": "https://www.ceskadigitalniknihovna.cz/uuid/uuid:de924eb0-d68f-11dc-81be-000d606f5dc6"
+          "url": "https://www.ceskadigitalniknihovna.cz/uuid/uuid:de924eb0-d68f-11dc-81be-000d606f5dc6",
+          "iso": [
+            "Severák: týdeník Krajského výboru SČM v Liberci. Liberec, 1945–1946. Dostupné také z: https://www.ceskadigitalniknihovna.cz/uuid/uuid:de924eb0-d68f-11dc-81be-000d606f5dc6"
+          ]
         },
         {
           "n": "Cesta míru (1952)",
           "d": "Týdeník Krajského výboru KSČ v Liberci – oficiální verze procesu se skauty.",
           "key": "Cesta míru",
-          "where": "Česká digitální knihovna (DNNT)"
+          "where": "Česká digitální knihovna (DNNT)",
+          "iso": [
+            "Cesta míru: týdeník Krajského výboru KSČ v Liberci. Liberec, 1952. Dostupné také z: Česká digitální knihovna (DNNT)."
+          ]
         },
         {
           "n": "Naše hory",
           "d": "český týdeník vycházející v Horním Růžodole; rubriky o skautech a junácích",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Naše hory"
+          "key": "Naše hory",
+          "iso": [
+            "Naše hory. Horní Růžodol. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Reichenberger Zeitung",
           "d": "liberecký německý deník; Pfadfinder, Wandervogel, spolkové zprávy",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Reichenberger Zeitung"
+          "key": "Reichenberger Zeitung",
+          "iso": [
+            "Reichenberger Zeitung. Reichenberg [Liberec]. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Reichenberger Tagesbote",
           "d": "německý deník; pohled většinové společnosti na české skauty",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Reichenberger Tagesbote"
+          "key": "Reichenberger Tagesbote",
+          "iso": [
+            "Reichenberger Tagesbote. Reichenberg [Liberec]. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Gablonzer Tagblatt, Friedländer Zeitung, Grenzland-Zeitung a další regionální německé listy",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Gablonzer|Friedländer|Grenzland|Deutsches Volksblatt|Die Wahrheit|Teplitz"
+          "key": "Gablonzer|Friedländer|Grenzland|Deutsches Volksblatt|Die Wahrheit|Teplitz",
+          "iso": [
+            "Gablonzer Tagblatt. Gablonz an der Neiße [Jablonec nad Nisou]. Dostupné také z: https://kramerius.kvkli.cz",
+            "Friedländer Zeitung. Friedland [Frýdlant]. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Pojizerské listy, Hlasy Pojizerské",
           "d": "turnovský a pojizerský tisk",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Pojizersk"
+          "key": "Pojizersk",
+          "iso": [
+            "Pojizerské listy. Turnov. Dostupné také z: https://kramerius.kvkli.cz",
+            "Hlasy Pojizerské. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Národní listy, Národní osvobození, Večerní České slovo, Rudý večerník",
           "where": "Národní digitální knihovna",
           "url": "https://ndk.cz",
-          "key": "Národní listy|Národní osvobození|Večerní České|Rudý večerník"
+          "key": "Národní listy|Národní osvobození|Večerní České|Rudý večerník",
+          "iso": [
+            "Národní listy. Praha. Dostupné také z: https://ndk.cz",
+            "Národní osvobození. Praha. Dostupné také z: https://ndk.cz",
+            "Večerní České slovo. Praha. Dostupné také z: https://ndk.cz",
+            "Rudý večerník. Praha. Dostupné také z: https://ndk.cz"
+          ]
         },
         {
           "n": "Jüdische Zeitung, Jüdische Rundschau",
           "d": "židovský tisk o Blau-Weiß a Makkabi",
           "where": "Compact Memory, UB Frankfurt",
           "url": "https://sammlungen.ub.uni-frankfurt.de/cm",
-          "key": "Jüdische"
+          "key": "Jüdische",
+          "iso": [
+            "Jüdische Zeitung. Dostupné také z: https://sammlungen.ub.uni-frankfurt.de/cm",
+            "Jüdische Rundschau. Berlin. Dostupné také z: https://sammlungen.ub.uni-frankfurt.de/cm"
+          ]
         },
         {
           "n": "Krkonoše – Jizerské hory: J. Marečková, Český skauting na Liberecku (9/2012)",
           "d": "Přehled od počátků po 90. léta; Kámen vítězů, Skautská studánka.",
           "key": "Marečková",
           "where": "web časopisu",
-          "url": "https://krkonose.krnap.cz/apex/f?p=104:4:::NO:RP,4:P4_ID,P4_CP:2012-09-25,2"
+          "url": "https://krkonose.krnap.cz/apex/f?p=104:4:::NO:RP,4:P4_ID,P4_CP:2012-09-25,2",
+          "iso": [
+            "MAREČKOVÁ, J. Český skauting na Liberecku. Krkonoše – Jizerské hory [online]. 2012, č. 9. Dostupné z: https://krkonose.krnap.cz/apex/f?p=104:4:::NO:RP,4:P4_ID,P4_CP:2012-09-25,2"
+          ]
         },
         {
           "n": "Mladá fronta, Pojizerské listy a další regionální a celostátní tisk 1945–1952",
           "d": "Jednotlivé zprávy o libereckých junácích.",
           "key": "Mladá fronta|Pojizerské listy, \\[",
-          "where": "Česká digitální knihovna / Kramerius KVK"
+          "where": "Česká digitální knihovna / Kramerius KVK",
+          "iso": [
+            "Mladá fronta. Praha, 1945–1952.",
+            "Pojizerské listy. Turnov, 1945–1952. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Vpřed – okresní noviny Liberecka (1960–1990)",
           "d": "okresní týdeník KSČ a ONV Liberec; zprávy o obnově Junáka 1968–1970 (v Krameriu KVK jen ve studovně)",
           "key": "Vpřed",
           "where": "Kramerius KVK Liberec",
-          "url": "https://kramerius.kvkli.cz/"
+          "url": "https://kramerius.kvkli.cz/",
+          "iso": [
+            "Vpřed: okresní noviny Liberecka. Liberec, 1960–1990. Dostupné také z: https://kramerius.kvkli.cz (pouze ve studovně)"
+          ]
         },
         {
           "n": "Cesta míru (1952–1960)",
           "d": "krajský týdeník KSČ v Liberci – proces 1952 a kritika skautských prvků v Pionýru",
           "key": "Cesta míru",
           "where": "Kramerius KVK Liberec",
-          "url": "https://kramerius.kvkli.cz/"
+          "url": "https://kramerius.kvkli.cz/",
+          "iso": [
+            "Cesta míru: týdeník Krajského výboru KSČ v Liberci. Liberec, 1952–1960. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         }
       ]
     },
@@ -610,25 +659,37 @@
           "d": "časopis pro skauty a skautky, 1915–1940",
           "where": "MZK (DNNT) a E-knihovna Archivu Junáka",
           "url": "https://www.digitalniknihovna.cz/mzk",
-          "key": "Junák \\(|Junák,|^Junák"
+          "key": "Junák \\(|Junák,|^Junák",
+          "iso": [
+            "Junák: časopis pro skauty a skautky. Praha, 1915–1940. Dostupné také z: https://www.digitalniknihovna.cz/mzk"
+          ]
         },
         {
           "n": "Vůdce / Činovník",
           "d": "činovnický časopis Svazu 1919–1940: jmenování, pocty, zápisy Náčelnictva",
           "where": "E-knihovna Archivu Junáka",
-          "key": "Vůdce"
+          "key": "Vůdce",
+          "iso": [
+            "Vůdce: časopis pro vůdce a činovníky. Praha, 1919–1940. Dostupné také z: E-knihovna Archivu Junáka."
+          ]
         },
         {
           "n": "Oheň",
           "d": "časopis Skautů práce (komunistický skauting) 1922–1925",
           "where": "E-knihovna Archivu Junáka",
-          "key": "Oheň"
+          "key": "Oheň",
+          "iso": [
+            "Oheň: časopis Skautů práce. 1922–1925. Dostupné také z: E-knihovna Archivu Junáka."
+          ]
         },
         {
           "n": "Rozkvět",
           "where": "Národní digitální knihovna",
           "url": "https://ndk.cz",
-          "key": "Rozkvět"
+          "key": "Rozkvět",
+          "iso": [
+            "Rozkvět. Dostupné také z: https://ndk.cz"
+          ]
         }
       ]
     },
@@ -640,13 +701,19 @@
           "d": "liberecké adresáře se spolkovým rejstříkem",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Jahrbuch und Wohnungs"
+          "key": "Jahrbuch und Wohnungs",
+          "iso": [
+            "Jahrbuch und Wohnungs-Anzeiger der Stadt Reichenberg. Reichenberg [Liberec]. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         },
         {
           "n": "Výroční zprávy škol, ročenky Gebirgsvereinu, vlastivědné sborníky, Amtsblatt",
           "where": "Kramerius KVK Liberec",
           "url": "https://kramerius.kvkli.cz",
-          "key": "Jahres-Bericht|Gebirgsvereines|Heimatkunde|Neuer Führer|Amtsblatt"
+          "key": "Jahres-Bericht|Gebirgsvereines|Heimatkunde|Neuer Führer|Amtsblatt",
+          "iso": [
+            "Výroční zprávy škol (Jahres-Bericht), ročenky Deutscher Gebirgsverein für das Jeschken- und Isergebirge, vlastivědné sborníky a Amtsblatt. Dostupné také z: https://kramerius.kvkli.cz"
+          ]
         }
       ]
     },
@@ -658,37 +725,56 @@
           "d": "almanach se statí 13 let skautingu na Liberecku",
           "where": "E-knihovna Archivu Junáka",
           "url": "https://drive.google.com/file/d/1BgE1meyHGTgVwwgXYjLzGMWWXNZ2XfLJ/view",
-          "key": "Župní sraz Riegrovy"
+          "key": "Župní sraz Riegrovy",
+          "iso": [
+            "Župní sraz Riegrovy župy v Liberci 1933. Liberec, 1933. Dostupné také z: https://drive.google.com/file/d/1BgE1meyHGTgVwwgXYjLzGMWWXNZ2XfLJ/view"
+          ]
         },
         {
           "n": "F. Kučera (ed.): Skauting v menšinách, Louny 1931",
           "d": "almanach Župy Přemysla Oráče se statí J. Břeně Skauting na Liberecku",
           "where": "E-knihovna Archivu Junáka",
           "url": "https://drive.google.com/file/d/1J_C_9JNNW3CAEbcArQhlGU9K-tqkdaNJ/view",
-          "key": "Skauting v menšinách|F. Kučera"
+          "key": "Skauting v menšinách|F. Kučera",
+          "iso": [
+            "KUČERA, F., ed. Skauting v menšinách. Louny, 1931. Dostupné také z: https://drive.google.com/file/d/1J_C_9JNNW3CAEbcArQhlGU9K-tqkdaNJ/view"
+          ]
         },
         {
           "n": "Oddíly registrované ve Svazu skautů RČS k 1. květnu 1922",
           "where": "E-knihovna Archivu Junáka",
           "url": "https://drive.google.com/file/d/1QDEabkST1MZBAqDc8g31sM-SCKL-ZHGS/view",
-          "key": "Oddíly registrované"
+          "key": "Oddíly registrované",
+          "iso": [
+            "Oddíly registrované ve Svazu skautů RČS k 1. květnu 1922. Praha: Svaz skautů RČS, 1922. Dostupné také z: https://drive.google.com/file/d/1QDEabkST1MZBAqDc8g31sM-SCKL-ZHGS/view"
+          ]
         },
         {
           "n": "Branný sraz skautské župy Riegrovy v Jičíně 1937",
           "where": "E-knihovna Archivu Junáka",
           "url": "https://drive.google.com/file/d/1_p1RNdv6W5iaptvJXngDLAY0Iroh1QMc/view",
-          "key": "Branný sraz"
+          "key": "Branný sraz",
+          "iso": [
+            "Branný sraz skautské župy Riegrovy v Jičíně 1937. Jičín, 1937. Dostupné také z: https://drive.google.com/file/d/1_p1RNdv6W5iaptvJXngDLAY0Iroh1QMc/view"
+          ]
         },
         {
           "n": "Sraz župy Riegerovy, Mladá Boleslav 1935; Župní sraz Riegrovy župy v Hořicích 1936",
           "where": "E-knihovna Archivu Junáka",
-          "key": "Sraz župy Riegerovy|Hořicích 1936"
+          "key": "Sraz župy Riegerovy|Hořicích 1936",
+          "iso": [
+            "Sraz župy Riegerovy. Mladá Boleslav, 1935.",
+            "Župní sraz Riegrovy župy v Hořicích. Hořice, 1936."
+          ]
         },
         {
           "n": "S. Špindler: Severočeská skautská župa Přemysla Oráče 1919–1938 (2003)",
           "where": "E-knihovna Archivu Junáka",
           "url": "https://drive.google.com/file/d/1BwNn83x3LzMhkYncK88mdBJW1ueUY1WK/view",
-          "key": "Špindler"
+          "key": "Špindler",
+          "iso": [
+            "ŠPINDLER, S. Severočeská skautská župa Přemysla Oráče 1919–1938. 2003. Dostupné také z: https://drive.google.com/file/d/1BwNn83x3LzMhkYncK88mdBJW1ueUY1WK/view"
+          ]
         }
       ]
     },
@@ -698,73 +784,112 @@
         {
           "n": "V. Drbohlav – Rozita: Drobečky z historie skautingu na Liberecku",
           "d": "vzpomínky a výpisy z dobových dokumentů, 1995–1998 (3. klub oldskautů Liberec)",
-          "key": "Drbohlav"
+          "key": "Drbohlav",
+          "iso": [
+            "DRBOHLAV, Vladimír. Drobečky z historie skautingu na Liberecku. Liberec: 3. klub oldskautů Liberec, 1995–1998. Strojopis."
+          ]
         },
         {
           "n": "Kronika dívčího oddílu (družina Racků) Horní Růžodol 1930–1937",
           "where": "Severočeské muzeum v Liberci",
-          "key": "Kronika dívčího oddílu"
+          "key": "Kronika dívčího oddílu",
+          "iso": [
+            "Kronika dívčího oddílu (družina Racků) Horní Růžodol 1930–1937. Rukopis. Uloženo v: Severočeské muzeum v Liberci."
+          ]
         },
         {
           "n": "Zápisy schůzí I. dívčího oddílu 1920–1922 a skautský deník M. Horáčkové 1921–22",
-          "key": "Zápisy schůzí|Horáčkové"
+          "key": "Zápisy schůzí|Horáčkové",
+          "iso": [
+            "Zápisy schůzí I. dívčího oddílu 1920–1922. Rukopis.",
+            "HORÁČKOVÁ, M. Skautský deník 1921–1922. Rukopis."
+          ]
         },
         {
           "n": "Junácká hlídka (Vpřed 1990–91) a strojopisy „Skauting v Liberci včera a dnes“, „Skautská studánka“",
           "d": "historické příspěvky z obnovy Junáka 1990",
           "key": "Junácká hlídka|včera a dnes",
           "where": "archiv Liberec, fotokopie",
-          "url": ""
+          "url": "",
+          "iso": [
+            "Junácká hlídka. Vpřed: okresní noviny Liberecka. Liberec, 1990–1991.",
+            "Skauting v Liberci včera a dnes. Strojopis. Fotokopie.",
+            "Skautská studánka. Strojopis. Fotokopie."
+          ]
         },
         {
           "n": "Dokumenty 1. oddílu Junáka v Liberci 1968–1970",
           "d": "dohoda o klubovně 1968, protokol o předání majetku 1970, výstřižky",
           "key": "DSC_2219|DSC_2179|DSC_2226|Dokumenty 1. oddílu",
           "where": "Severočeské muzeum, fotokopie",
-          "url": ""
+          "url": "",
+          "iso": [
+            "Dokumenty 1. oddílu Junáka v Liberci 1968–1970. Fotokopie. Uloženo v: Severočeské muzeum v Liberci."
+          ]
         },
         {
           "n": "M. Stavinohová: Počátky skautingu v Chrastavě (Chrastavské listy 7/8 2023)",
           "d": "obnova Junáka v Chrastavě 1968–69 podle vyprávění bývalých členů",
           "key": "Chrastav",
           "where": "Chrastavské listy, online",
-          "url": "https://www.chrastava.eu/modules/file_storage/download.php?file=b8484747%7C803&inline=1"
+          "url": "https://www.chrastava.eu/modules/file_storage/download.php?file=b8484747%7C803&inline=1",
+          "iso": [
+            "STAVINOHOVÁ, M. Počátky skautingu v Chrastavě. Chrastavské listy [online]. 2023, č. 7/8. Dostupné z: https://www.chrastava.eu/modules/file_storage/download.php?file=b8484747%7C803&inline=1"
+          ]
         },
         {
           "n": "I. Jandečková-Stehlíková: Vzpomínky na sázení lípy frýdlantskými skauty 28. 10. 1968 (Frýdlantský zpravodaj 10/2023)",
           "d": "frýdlantské středisko 1968–70",
           "key": "frýdlantsk",
           "where": "Frýdlantský zpravodaj, online",
-          "url": "https://www.mesto-frydlant.cz/filemanager/files/3209153.pdf"
+          "url": "https://www.mesto-frydlant.cz/filemanager/files/3209153.pdf",
+          "iso": [
+            "JANDEČKOVÁ-STEHLÍKOVÁ, I. Vzpomínky na sázení lípy frýdlantskými skauty 28. 10. 1968. Frýdlantský zpravodaj [online]. 2023, č. 10. Dostupné z: https://www.mesto-frydlant.cz/filemanager/files/3209153.pdf"
+          ]
         },
         {
           "n": "Kronika TOM Mustang (TJ Dynamo Liberec), díly 1–34, 1972–1990",
           "d": "Oddílová kronika Mustangů Karla Švehly – Charlieho od první schůzky 16. 10. 1972 po založení střediska Junáka v lednu 1990; s výstřižky z Československého sportu, Sedmičky pionýrů, Kultury a sportu Liberecka a Mladého světa.",
           "key": "Kronika TOM Mustang",
-          "where": "archiv střediska Mustang (skeny L. Koula)"
+          "where": "archiv střediska Mustang (skeny L. Koula)",
+          "iso": [
+            "Kronika TOM Mustang (TJ Dynamo Liberec). Díl 1–34. Liberec, 1972–1990. Rukopis. Uloženo v: archiv střediska Mustang."
+          ]
         },
         {
           "n": "Sborník 50 let 1. oddílu Junáka v Liberci (1995)",
           "d": "Vzpomínky K. Hlaváčka ml. – Nibowaky, J. Slezáka – Jindry a dalších.",
           "key": "ve sborníku 50 let|50 let 1. oddílu",
-          "where": "Severočeské muzeum v Liberci (foto)"
+          "where": "Severočeské muzeum v Liberci (foto)",
+          "iso": [
+            "50 let 1. oddílu Junáka v Liberci. Liberec, 1995. Sborník. Uloženo v: Severočeské muzeum v Liberci."
+          ]
         },
         {
           "n": "Rozhovor s Milošem Zapletalem (liberecký časopis, 2008)",
           "key": "Rozhovor s Milošem Zapletalem",
-          "where": "výstřižek, archiv L. Kouly"
+          "where": "výstřižek, archiv L. Kouly",
+          "iso": [
+            "Rozhovor s Milošem Zapletalem. Liberecký časopis. 2008. Výstřižek."
+          ]
         },
         {
           "n": "J. Šťastná: Skautské dobrodružství v Liberci (liberecký časopis 3/2008)",
           "d": "Historie 12. oddílu Zeta a Náčelníka a oddílů TJ Dynamo 1966–1989 s úryvky z deníku putovního tábora 1971: Slovan, Slávie, klubovna v Lidových sadech, SPERHO, Pětka, Odyssea, Kolt.",
           "key": "J. Šťastná: Skautské dobrodružství",
-          "where": "časopis, archiv L. Kouly (foto)"
+          "where": "časopis, archiv L. Kouly (foto)",
+          "iso": [
+            "ŠŤASTNÁ, J. Skautské dobrodružství v Liberci. Liberecký časopis. 2008, č. 3."
+          ]
         },
         {
           "n": "Klubovny, tábořiště a rodokmen Mustangů 1972–2012",
           "d": "Listy o dvanácti klubovnách s komentářem K. Švehly, přehled tábořišť s GPS a táborů po letech a rodokmen oddílů a družin.",
           "key": "Klubovny Mustangů|Tábory Mustangů|Rodokmen libereckých Mustangů",
-          "where": "archiv střediska Mustang"
+          "where": "archiv střediska Mustang",
+          "iso": [
+            "Klubovny, tábořiště a rodokmen Mustangů 1972–2012. Liberec. Uloženo v: archiv střediska Mustang."
+          ]
         }
       ]
     },
@@ -774,112 +899,165 @@
         {
           "n": "L. Koula: Vznik a vývoj skautských organizací v Liberci a okolí od roku 1920 po současnost",
           "d": "diplomová práce, TUL 2021 – výchozí verze, kterou osa rozšiřuje a ověřuje",
-          "key": "DP 2021"
+          "key": "DP 2021",
+          "iso": [
+            "KOULA, Lukáš. Vznik a vývoj skautských organizací v Liberci a okolí od roku 1920 po současnost. Liberec, 2021. Diplomová práce. Technická univerzita v Liberci."
+          ]
         },
         {
           "n": "A. Palán – M. Nevrlý: Náčelník. Rozhovor Aleše Palána s Miloslavem Nevrlým",
           "d": "Knižní rozhovor s Miloslavem Nevrlým – 12. oddíl se Zapletalem 1968–70, TOM pod TJ Dynamo do roku 1989, tábory a puťáky.",
           "key": "Náčelník",
           "where": "Nakladatelství Kazda",
-          "url": "https://www.knihykazda.cz/nacelnik-rozhovor-alese-palana-s-miloslavem-nevrlym/"
+          "url": "https://www.knihykazda.cz/nacelnik-rozhovor-alese-palana-s-miloslavem-nevrlym/",
+          "iso": [
+            "PALÁN, Aleš a Miloslav NEVRLÝ. Náčelník: rozhovor Aleše Palána s Miloslavem Nevrlým. 1. vydání. Brno: Kazda, 2023. ISBN 978-80-7670-120-5."
+          ]
         },
         {
           "n": "J. Mareš: Junák v Liberci 1920–1952",
           "d": "středoškolská odborná práce (Gymnázium Jeronýmova, Liberec), 2007 – nevydaná, online není; čteno z fotografií exempláře v SOkA Liberec. Hlavní souhrn poválečného Junáka po oddílech a pramen, z něhož čerpá DP 2021.",
-          "key": "Mareš"
+          "key": "Mareš",
+          "iso": [
+            "MAREŠ, J. Junák v Liberci 1920–1952. Liberec, 2007. Středoškolská odborná práce. Gymnázium Jeronýmova, Liberec."
+          ]
         },
         {
           "n": "I. Krupauerová: Politické procesy 50. let – kauza Jaroslav Tomsa a spol. (DP TUL 2013)",
           "d": "Proces s libereckými skauty 1952, životopisy obžalovaných, rozhovory s pamětníky, spisy ABS a NA.",
           "key": "Krupauerová",
-          "where": "TUL"
+          "where": "TUL",
+          "iso": [
+            "KRUPAUEROVÁ, I. Politické procesy 50. let – kauza Jaroslav Tomsa a spol. Liberec, 2013. Diplomová práce. Technická univerzita v Liberci."
+          ]
         },
         {
           "n": "J. Zachariáš: Soudní proces s tzv. ilegálním ústředím Junáka aneb Karel Průcha a spol. (1952), ÚDV 2005",
           "d": "Hlavní proces s Mikšovičem a dokumenty StB k liberecké odnoži.",
           "key": "Zachariáš",
           "where": "policie.gov.cz (PDF)",
-          "url": "https://policie.gov.cz/soubor/soudni-proces-s-tzv-ilegalnim-ustredim-junaka-aneb-karel-prucha-a-spol-1952-pdf.aspx"
+          "url": "https://policie.gov.cz/soubor/soudni-proces-s-tzv-ilegalnim-ustredim-junaka-aneb-karel-prucha-a-spol-1952-pdf.aspx",
+          "iso": [
+            "ZACHARIÁŠ, J. Soudní proces s tzv. ilegálním ústředím Junáka aneb Karel Průcha a spol. (1952) [online]. Praha: Úřad dokumentace a vyšetřování zločinů komunismu, 2005. Dostupné z: https://policie.gov.cz/soubor/soudni-proces-s-tzv-ilegalnim-ustredim-junaka-aneb-karel-prucha-a-spol-1952-pdf.aspx"
+          ]
         },
         {
           "n": "J. Vít, M. Vlasatá, Š. Vašátková",
           "d": "bakalářské práce TUL o skautingu, Jičínsku a trampingu",
           "url": "https://dspace.tul.cz",
           "where": "DSpace TUL",
-          "key": "J. Vít|Vlasatá|Vašátková"
+          "key": "J. Vít|Vlasatá|Vašátková",
+          "iso": [
+            "VÍT, J., M. VLASATÁ a Š. VAŠÁTKOVÁ. Bakalářské práce o skautingu, Jičínsku a trampingu. Liberec: Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz"
+          ]
         },
         {
           "n": "J. Jiráň: Skauting v meziválečném období (disertace 2023); H. Černá: YMCA 1919–1951 (DP 2009); T. Jelínek: Výchova v přírodě a německé organizace skautského typu (disertace)",
           "where": "E-knihovna Archivu Junáka",
-          "key": "Jiráň|Černá|Jelínek"
+          "key": "Jiráň|Černá|Jelínek",
+          "iso": [
+            "JIRÁŇ, J. Skauting v meziválečném období. 2023. Disertační práce.",
+            "ČERNÁ, H. YMCA 1919–1951. 2009. Diplomová práce.",
+            "JELÍNEK, T. Výchova v přírodě a německé organizace skautského typu. Disertační práce."
+          ]
         },
         {
           "n": "R. Karpaš a kol.: Kniha o Liberci (2004); P. D. Vinklát; B. Hurikán; M. Lhotová; V. Stanislav; H. Gold",
           "d": "literatura o Liberci, trampingu, turistice a židovské komunitě",
-          "key": "Karpaš|Vinklát|Hurikán|Lhotová|Stanislav|Gold"
+          "key": "Karpaš|Vinklát|Hurikán|Lhotová|Stanislav|Gold",
+          "iso": [
+            "KARPAŠ, Roman a kol. Kniha o Liberci. Liberec: Dialog, 2004."
+          ]
         },
         {
           "n": "Databáze Sochy a města",
           "d": "Kámen vítězů v Lidových sadech (záznam 18984).",
           "key": "Sochy a města",
           "where": "sochyamesta.cz",
-          "url": "https://sochyamesta.cz/zaznam/18984"
+          "url": "https://sochyamesta.cz/zaznam/18984",
+          "iso": [
+            "Kámen vítězů. Sochy a města [online]. Záznam 18984. Dostupné z: https://sochyamesta.cz/zaznam/18984"
+          ]
         },
         {
           "n": "Almanach prvního oblastního srazu 17. oblasti Poještědské v Liberci",
           "d": "oblastní velitelství Junáka, 1947 – struktura oblasti, velitelé okrsků, program srazu 31. 5.–1. 6. 1947",
           "key": "Almanach prvního oblastního",
           "where": "E-knihovna Skautského institutu",
-          "url": "https://drive.google.com/file/d/1PnQjjJvPHcQhSPuBE0i8rgRFXO5Qfz9p/view"
+          "url": "https://drive.google.com/file/d/1PnQjjJvPHcQhSPuBE0i8rgRFXO5Qfz9p/view",
+          "iso": [
+            "Almanach prvního oblastního srazu 17. oblasti Poještědské v Liberci. Liberec, 1947. Dostupné také z: https://drive.google.com/file/d/1PnQjjJvPHcQhSPuBE0i8rgRFXO5Qfz9p/view"
+          ]
         },
         {
           "n": "Historie 11. oddílu skautů WOSA",
           "d": "web oddílu, výpisy z kroniky 1946",
           "key": "WOSA",
           "where": "wosa.skautlib.cz",
-          "url": "https://wosa.skautlib.cz/historie/"
+          "url": "https://wosa.skautlib.cz/historie/",
+          "iso": [
+            "Historie. 11. oddíl skautů WOSA [online]. Dostupné z: https://wosa.skautlib.cz/historie/"
+          ]
         },
         {
           "n": "Historie přístavu Maják Liberec",
           "d": "web přístavu – vodní skauti od 1946, tábory Souš a Jizera",
           "key": "Maják Liberec",
           "where": "majak-liberec.cz",
-          "url": "https://www.majak-liberec.cz/o-nas/"
+          "url": "https://www.majak-liberec.cz/o-nas/",
+          "iso": [
+            "O nás. Přístav Maják Liberec [online]. Dostupné z: https://www.majak-liberec.cz/o-nas/"
+          ]
         },
         {
           "n": "Flotila Liberec – Po obnovení Junáka (1968–1976)",
           "d": "web přístavu vodních skautů – kronika 1968–1976",
           "key": "Flotila Liberec",
           "where": "flotila-liberec.cz",
-          "url": "http://www.flotila-liberec.cz/vodni-skauti-liberec/historie-1968-1976"
+          "url": "http://www.flotila-liberec.cz/vodni-skauti-liberec/historie-1968-1976",
+          "iso": [
+            "Po obnovení Junáka (1968–1976). Flotila Liberec [online]. Dostupné z: http://www.flotila-liberec.cz/vodni-skauti-liberec/historie-1968-1976"
+          ]
         },
         {
           "n": "R. Anděl – J. Janáček: Jaroslav Tomsa",
           "d": "Česká beseda Liberec – životopis Jaroslava Tomsy",
           "key": "Anděl – J. Janáček",
           "where": "vlastní fotokopie",
-          "url": ""
+          "url": "",
+          "iso": [
+            "ANDĚL, R. a J. JANÁČEK. Jaroslav Tomsa. Liberec: Česká beseda Liberec. Fotokopie."
+          ]
         },
         {
           "n": "H. Tomášová: Skauting na Českodubsku – obnovení činnosti v letech 1968–1970 (BP TUL 2013)",
           "d": "rozhovory s vedoucími českodubského střediska",
           "key": "Tomášová",
           "where": "DSpace TUL",
-          "url": "https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e"
+          "url": "https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e",
+          "iso": [
+            "TOMÁŠOVÁ, H. Skauting na Českodubsku – obnovení činnosti v letech 1968–1970. Liberec, 2013. Bakalářská práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e"
+          ]
         },
         {
           "n": "M. Ježková: Vodní skauting jako volnočasová aktivita. Historie a současnost liberecké Flotily (DP TUL)",
           "d": "chronologie vodních skautů, Maják 1968–70",
           "key": "Ježková",
           "where": "DSpace TUL",
-          "url": "https://dspace.tul.cz/items/b7cec0c6-1264-4c19-b395-32c7f42209db"
+          "url": "https://dspace.tul.cz/items/b7cec0c6-1264-4c19-b395-32c7f42209db",
+          "iso": [
+            "JEŽKOVÁ, M. Vodní skauting jako volnočasová aktivita: historie a současnost liberecké Flotily. Liberec. Diplomová práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/items/b7cec0c6-1264-4c19-b395-32c7f42209db"
+          ]
         },
         {
           "n": "J. Knapík: Dětské organizace v českých zemích v letech 1968–1970 (Paginae historiae 2017)",
           "d": "celostátní kontext obnovy a zániku Junáka",
           "key": "Knapík",
           "where": "Národní archiv",
-          "url": "https://www.nacr.cz/wp-content/uploads/2024/04/PH_25_2_2017_Knapik.pdf"
+          "url": "https://www.nacr.cz/wp-content/uploads/2024/04/PH_25_2_2017_Knapik.pdf",
+          "iso": [
+            "KNAPÍK, J. Dětské organizace v českých zemích v letech 1968–1970. Paginae historiae [online]. 2017, roč. 25, č. 2. Dostupné z: https://www.nacr.cz/wp-content/uploads/2024/04/PH_25_2_2017_Knapik.pdf"
+          ]
         }
       ]
     },
@@ -892,14 +1070,20 @@
           "d": "Rozhovory Post Bellum s libereckými skauty a vodními skauty.",
           "key": "Paměť národa",
           "where": "pametnaroda.cz",
-          "url": "https://www.pametnaroda.cz"
+          "url": "https://www.pametnaroda.cz",
+          "iso": [
+            "Paměť národa [online]. Praha: Post Bellum. Dostupné z: https://www.pametnaroda.cz"
+          ]
         },
         {
           "n": "Příběhy našich sousedů – Michael Dománek – Micky",
           "d": "Životopis jednoho ze zakládajících členů Mustangů (1972).",
           "key": "Příběhy našich sousedů",
           "where": "pribehynasichsousedu.cz",
-          "url": "https://www.pribehynasichsousedu.cz/media/ZIVOTOPIS-3.pdf"
+          "url": "https://www.pribehynasichsousedu.cz/media/ZIVOTOPIS-3.pdf",
+          "iso": [
+            "Michael Dománek. Příběhy našich sousedů [online]. Praha: Post Bellum. Dostupné z: https://www.pribehynasichsousedu.cz/media/ZIVOTOPIS-3.pdf"
+          ]
         }
       ]
     }

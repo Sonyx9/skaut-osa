@@ -28,8 +28,12 @@
     var el = ev.target.closest("[data-copy],[data-copy-from]");
     if (!el) return;
     ev.preventDefault();
-    var text = el.dataset.copy || ($(el.dataset.copyFrom) || {}).textContent || "";
-    copy(text.replace(/\s+/g, " ").trim(), el);
+    var src = el.dataset.copy ? null : $(el.dataset.copyFrom);
+    var lis = src ? src.querySelectorAll("li") : [];
+    var text = el.dataset.copy || (lis.length
+      ? Array.prototype.map.call(lis, function (li) { return li.textContent.replace(/\s+/g, " ").trim(); }).join("\n")
+      : ((src || {}).textContent || "").replace(/\s+/g, " ").trim());
+    copy(text, el);
   });
 
   // ---- „zobrazit další“ v epochách ----
@@ -322,5 +326,13 @@ document.querySelectorAll('[data-os-tog]').forEach(b => {
   b.addEventListener('click', () => {
     const o = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', o); box.classList.toggle('open', o);
+  });
+});
+
+document.querySelectorAll('.ziso__tog').forEach(b => {
+  const box = document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click', () => {
+    const o = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', o); box.hidden = !o;
   });
 });
