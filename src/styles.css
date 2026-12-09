@@ -159,8 +159,11 @@ a:hover { color: #000; }
 .sf__band .ban { background: repeating-linear-gradient(135deg, rgba(244,241,234,.22) 0 2px, transparent 2px 7px); position: absolute; top: 0; bottom: 0; }
 .sf__band-row { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid var(--muted); }
 .sf__band-row span { flex: 1 1 0; min-width: 0; background: var(--accent); opacity: .85; }
-.sf__bottom { padding: 20px 0 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; font-size: 14px; color: #a8a191; }
-.sf__bottom > div { display: flex; flex-direction: column; gap: 4px; }
+.sf__bottom { padding: 12px 0 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; color: #a8a191; text-align: center; }
+.sf__bottom .sf__links { justify-content: center; }
+.sf__bottom a, .sf__bottom .sf__links a { color: inherit; text-decoration: none; }
+.sf__bottom a:hover, .sf__bottom .sf__links a:hover { color: #fff; }
+.sf__bottom .sf__links { margin-bottom: 6px; }
 .sf__bottom strong { color: #fff; }
 .sf__links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .sf__links a { color: var(--muted-2); display: inline-flex; align-items: center; min-height: 44px; }
@@ -807,7 +810,7 @@ a.zrow__c:hover b { text-decoration: underline; }
   .sf__in { padding: 32px 16px 0; }
   .sf__grid { grid-template-columns: 1fr; gap: 28px; }
   .sf__band { margin-top: 28px; }
-  .sf__bottom { grid-template-columns: 1fr; gap: 8px; }
+  .sf__links { gap: 4px 20px; }
 }
 @media print {
   .sh, .sf, .toolbar, .efilters, .upr, .more-btn { display: none !important; }
@@ -955,3 +958,29 @@ img { height: auto; }
   .ziso { margin: 0 0 14px; padding: 14px; }
   .ziso__copy { min-height: 44px; width: 100%; }
 }
+
+/* Lišta Memoriae Loci (přepínač projektů) – barvy hlavního webu memoriaeloci.cz */
+.mlbar { background: #020617; color: #cbd5e1; font-size: 13px; line-height: 1; position: relative; z-index: 40; }
+.mlbar__in { max-width: 1320px; margin: 0 auto; padding: 0 40px; height: 36px; display: flex; align-items: center; gap: 24px; }
+.mlbar a { color: #e2e8f0; text-decoration: none; }
+.mlbar a:hover { color: #fff; }
+.mlbar__logo { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+.mlbar__dd { position: relative; }
+.mlbar__dd summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: 8px 0; }
+.mlbar__dd summary::-webkit-details-marker { display: none; }
+.mlbar__dd summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.mlbar__dd[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.mlbar__dd summary:hover { color: #fff; }
+.mlbar__dd ul { position: absolute; top: calc(100% + 4px); left: -12px; min-width: 240px; margin: 0; padding: 6px; list-style: none; background: #0f172a; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+.mlbar__dd li a { display: block; padding: 10px 12px; border-radius: 6px; line-height: 1.3; }
+.mlbar__dd li a:hover { background: rgba(255,255,255,.08); }
+.mlbar__dd li a[aria-current] { color: var(--accent); }
+.mlbar__all { border-top: 1px solid rgba(255,255,255,.12); margin-top: 6px; padding-top: 6px; }
+@media (max-width: 900px) { .mlbar__in { padding: 0 16px; gap: 18px; } }
+
+/* Šipka nahoru (časová osa) – objeví se po odscrollování */
+.totop { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #111; border: 2px solid var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,.18); opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s, background-color .2s; }
+.totop.is-on { opacity: 1; transform: none; }
+.totop:hover { background: #fff; color: #000; }
+@media (max-width: 900px) { .totop { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .totop { transition: none; } }

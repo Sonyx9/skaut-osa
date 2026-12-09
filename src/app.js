@@ -316,10 +316,10 @@
     if (z && /^e[\d-]+$/.test(z)) {
       var p = z.slice(1).split("-");
       var d = p.length >= 3 ? +p[2] + ". " + +p[1] + ". " + p[0] : p.join("/");
-      t.innerHTML = "záznam z " + d + " – <a href=\"osa.html#" + z + "\">zobrazit na časové ose</a>";
+      t.innerHTML = "záznam z " + d + " – <a href=\"" + pg("osa") + "#" + z + "\">zobrazit na časové ose</a>";
       hid.value = z; ref.hidden = false;
     } else if (o && /^[a-z0-9-]+$/.test(o)) {
-      t.innerHTML = "medailon osobnosti – <a href=\"osobnost-" + o + ".html\">zobrazit</a>";
+      t.innerHTML = "medailon osobnosti – <a href=\"" + pg("osobnost-" + o) + "\">zobrazit</a>";
       hid.value = "osobnost:" + o; ref.hidden = false;
       var r2 = $("input[name=typ][value=vzpominka]"); if (r2) r2.checked = true;
     } else if (ep && /^\d$/.test(ep)) {
@@ -347,3 +347,39 @@ document.querySelectorAll('.ziso__tog').forEach(b => {
     b.setAttribute('aria-expanded', o); box.hidden = !o;
   });
 });
+
+/* Odkaz na stránku webu – v podsložce memoriaeloci.cz bez .html (data-base na <html>) */
+function pg(n) {
+  var b = document.documentElement.getAttribute("data-base");
+  return b ? b + n + "/" : n + ".html";
+}
+
+/* Lišta Memoriae Loci: přepínač projektů zavřít kliknutím mimo nebo Escapem */
+(function () {
+  var dd = document.querySelector(".mlbar__dd");
+  if (!dd) return;
+  document.addEventListener("click", function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dd.open) { dd.open = false; dd.querySelector("summary").focus(); } });
+})();
+
+/* Šipka nahoru na dlouhé stránce (časová osa) */
+(function () {
+  var b = document.querySelector(".totop");
+  if (!b) return;
+  b.hidden = false;
+  var on = false;
+  function upd() {
+    var v = window.scrollY > 900;
+    if (v !== on) { on = v; b.classList.toggle("is-on", v); b.tabIndex = v ? 0 : -1; b.setAttribute("aria-hidden", v ? "false" : "true"); }
+  }
+  window.addEventListener("scroll", upd, { passive: true });
+  upd();
+  b.addEventListener("click", function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    var m = document.getElementById("obsah");
+    if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  });
+})();

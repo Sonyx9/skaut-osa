@@ -22,10 +22,21 @@ Formuláře (Doplnit, Kontakt) posílají na `FORM_ACTION` v `build.py` – zat�
 
 ## Nasazení
 
-Push do `main` spustí GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages. Výchozí build je staging s `noindex, nofollow` a `robots.txt Disallow: /`.
+Push do `main` spustí GitHub Actions (`.github/workflows/pages.yml`) → GitHub Pages (náhled na sonyx9.github.io/skaut-osa). Výchozí build je staging s `noindex, nofollow` a `robots.txt Disallow: /`.
+
+**Ostrý web je na memoriaeloci.cz/ve-jmenu-lilie/.** Sestavuje ho workflow repa `memoriae-loci`: stáhne toto repo a spustí
+
+```bash
+SITE_URL=https://memoriaeloci.cz/ve-jmenu-lilie/ CLEAN_URLS=1 HEAD_SNIPPET=…/lilie-head.html python3 build.py --out dist/ve-jmenu-lilie
+```
+
+- `CLEAN_URLS=1` – stránky jako `osa/index.html`, odkazy od kořene webu, bez `robots.txt` a `404.html` (platí ty hlavního webu).
+- `HEAD_SNIPPET` – HTML do `<head>` (GTM, cookie lišta, Ahrefs) – soubor drží repo `memoriae-loci`.
+- Nahoře je lišta Memoriae Loci s přepínačem projektů (`ML_PROJECTS` v `build.py` – držet ve shodě se `src/lib/projects.ts` v `memoriae-loci`).
+- Po pushi sem je potřeba znovu spustit deploy `memoriae-loci` (workflow_dispatch), jinak se změny na memoriaeloci.cz neprojeví.
 
 Jednorázově v repu: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Licence a atribuce
 
-Ikony: [Lucide](https://lucide.dev) (ISC). Písmo: Barlow a Barlow Condensed (SIL OFL 1.1, `src/fonts/OFL-Barlow.txt`). Kresby a strany kronik: Kronika dívčí družiny Racků, Horní Růžodol – Severočeské muzeum v Liberci (zveřejnění ověřit u muzea).
+Ikony: [Lucide](https://lucide.dev) (ISC). Písmo: Barlow a Barlow Condensed (SIL OFL 1.1, `src/fonts/OFL-Barlow.txt`). Kresby a strany kronik: Kronika dívčí družiny Racků, Horní Růžodol – Severočeské muzeum v Liberci (zveřejnění povoleno).

@@ -15,11 +15,27 @@ import os
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent
 SITE_URL = os.environ.get("SITE_URL", "https://sonyx9.github.io/skaut-osa/").rstrip("/") + "/"
 EMAIL = "lukas.koula@skaut.cz"
+# Režim podsložky na memoriaeloci.cz: CLEAN_URLS=1 → stránky jako osa/index.html, odkazy od kořene webu (BASE_PATH)
+BASE_PATH = urlparse(SITE_URL).path or "/"
+CLEAN = os.environ.get("CLEAN_URLS") == "1"
+# HTML vložené do <head> (měření a cookie lišta ML) – soubor dodává repo memoriae-loci
+HEAD_SNIPPET = Path(os.environ["HEAD_SNIPPET"]).read_text(encoding="utf-8") if os.environ.get("HEAD_SNIPPET") else ""
+# HTML vložené na konec <body> (cookie lišta ML) – soubor dodává repo memoriae-loci
+BODY_SNIPPET = Path(os.environ["BODY_SNIPPET"]).read_text(encoding="utf-8") if os.environ.get("BODY_SNIPPET") else ""
+# V podsložce memoriaeloci.cz stačí odkazy od kořene (funguje i v lokálním náhledu)
+ML_URL = "/" if CLEAN else "https://memoriaeloci.cz/"
+# Přepínač projektů v liště ML – držet ve shodě se src/lib/projects.ts v repu memoriae-loci
+ML_PROJECTS = [
+    ("Kameny zmizelých", ML_URL + "projekty/kameny-zmizelych/"),
+    ("Ve jménu lilie", None),
+    ("Liberecké příběhy", ML_URL + "projekty/liberecke-pribehy/"),
+    ("Zapomenutá místa", ML_URL + "projekty/zapomenuta-mista-liberec/"),
+]
 FORM_ACTION = "https://script.google.com/macros/s/[APPS_SCRIPT_ID]/exec"
 
 LINES = {
@@ -276,6 +292,51 @@ def is_ban(y):
 
 # ---------- stavba ----------
 
+def _clean(u):
+    """osa.html#x → osa/#x, index.html → '' (jen v režimu CLEAN_URLS)."""
+    m = re.match(r"([^?#]*)(.*)", u, re.S)
+    p, rest = m.group(1), m.group(2)
+    if p == "index.html":
+        p = ""
+    elif re.fullmatch(r"[\w-]+\.html", p):
+        p = p[:-5] + "/"
+    return p + rest
+
+
+def _rel(u):
+    return bool(u) and not re.match(r"(?:[a-z][a-z0-9+.-]*:|/|#|\?)", u, re.I)
+
+
+def fix_links(doc):
+    """V režimu CLEAN_URLS přepíše relativní odkazy na cesty od kořene (BASE_PATH) a .html na složky."""
+    if not CLEAN:
+        return doc
+
+    def attr(m):
+        k, u = m.group(1), m.group(2)
+        if u.startswith(SITE_URL):
+            return f'{k}="{SITE_URL}{_clean(u[len(SITE_URL):])}"'
+        if _rel(u):
+            return f'{k}="{BASE_PATH}{_clean(u)}"'
+        return m.group(0)
+
+    doc = re.sub(r'(?<![\w-])(href|src|action|data-copy)="([^"]*)"', attr, doc)
+    doc = re.sub(r'(?<![\w-])srcset="([^"]*)"',
+                 lambda m: 'srcset="' + ", ".join(BASE_PATH + x if _rel(x) else x for x in m.group(1).split(", ")) + '"', doc)
+    return re.sub(re.escape(SITE_URL) + r"([\w-]+)\.html", lambda m: SITE_URL + ("" if m.group(1) == "index" else m.group(1) + "/"), doc)
+
+
+def mlbar():
+    """Tenká lišta Memoriae Loci nad hlavičkou: logo a přepínač projektů."""
+    items = "".join(
+        f'<li><a href="{SITE_URL}" aria-current="page">{esc(n)}</a></li>' if u is None else f'<li><a href="{u}">{esc(n)}</a></li>'
+        for n, u in ML_PROJECTS)
+    return f"""<div class="mlbar"><div class="mlbar__in">
+<a class="mlbar__logo" href="{ML_URL}">Memoriae Loci</a>
+<details class="mlbar__dd"><summary>Projekty</summary><ul>{items}<li class="mlbar__all"><a href="{ML_URL}projekty/">Všechny projekty</a></li></ul></details>
+</div></div>
+"""
+
 class Site:
     def __init__(self, data, people_path, places_path, production):
         self.rows = parse(data)
@@ -436,8 +497,9 @@ class Site:
                 graph[2]["mainEntity"] = {"@id": node["@id"]}
         jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
         self.sitemap.append(url)
+        base_attr = f' data-base="{BASE_PATH}"' if CLEAN else ""
         doc = f"""<!DOCTYPE html>
-<html lang="cs">
+<html lang="cs"{base_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -462,7 +524,7 @@ class Site:
 <link rel="icon" href="img/memoriae-loci.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
 <link rel="stylesheet" href="styles.css?v={self.ver}">
-{head}<script>document.documentElement.className+=" js"</script>
+{HEAD_SNIPPET}{head}<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -472,19 +534,24 @@ class Site:
 </main>
 {self.footer()}
 <script src="app.js?v={self.ver}"></script>
-{script}</body>
+{script}{BODY_SNIPPET}</body>
 </html>
 """
         if "{{" in doc:
             raise SystemExit(f"{name}: zůstal nenahrazený zástupný text.")
-        (self.out / name).write_text(doc, encoding="utf-8")
+        doc = re.sub(r"(\d{4})(\s?)–(\s?)dnes\b", lambda m: f"{m.group(1)}{m.group(2)}–{m.group(3)}{self.y1}", fix_links(doc))
+        target = self.out / name
+        if CLEAN and name not in ("index.html", "404.html"):
+            target = self.out / name[:-5] / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(doc, encoding="utf-8")
         self.pages.append(name)
 
     def header(self, cur):
         items = [("osa", "Časová osa", "osa.html"), ("epochy", "Epochy", "epochy.html"), ("pribehy", "Příběhy", "pribehy.html"),
                  ("osobnosti", "Osobnosti", "osobnosti.html"), ("mapa", "Mapa míst", "mapa.html"), ("zdroje", "Zdroje", "zdroje.html")]
         nav = "".join(f'<a href="{h}"{" aria-current=page" if k == cur else ""}>{t}</a>' for k, t, h in items)
-        return f"""<header class="sh">
+        return mlbar() + f"""<header class="sh">
 <div class="sh__in">
 <a class="brand" href="index.html"><img src="img/memoriae-loci.svg" alt="Memoriae Loci" width="40" height="42"><span class="brand__t"><span class="brand__n">Ve jménu lilie</span><span class="brand__s">Skauting v Liberci od roku {Y0} do roku {self.y1}</span></span></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -493,6 +560,8 @@ class Site:
 </header>"""
 
     def footer(self):
+        # Právní odkazy jsou společné pro všechny projekty – vedou na stránky hlavního webu Memoriae Loci
+        cookie_links = f'<a href="{ML_URL}zasady-cookies/">Zásady cookies</a><a href="#" data-cc-open>Nastavení cookies</a>' if BODY_SNIPPET else f'<a href="{ML_URL}zasady-cookies/">Zásady cookies</a>'
         eps = "".join(f'<li><a href="{e["href"]}"><b>{e["from"]}–{e["to"]}</b><span>{esc(e.get("short", e["title"]))}</span></a></li>' for e in self.eras)
         mx = max(self.counts.values())
         band = "".join(f'<span style="height:{max(2, round(self.counts.get(y, 0) / mx * 40)) if self.counts.get(y) else 0}px"></span>'
@@ -521,10 +590,9 @@ class Site:
 </div>
 <div class="sf__band" aria-hidden="true">{bans}<div class="sf__band-row">{band}</div></div>
 <div class="sf__bottom">
-<div><span style="color:#e3dfd4"><strong>Provozovatel:</strong> Memoriae Loci, z. ú. · Mlýnská 602/31, 460 01 Liberec · IČO 21168415</span>
-<span>Zapsáno v rejstříku ústavů u Krajského soudu v Ústí nad Labem, sp. zn. U 257</span>
-<span>© {self.today.year} Memoriae Loci, z. ú. · Web vytvořil <a href="https://lukaskoula.com/liberec/" rel="noopener">Lukáš Koula</a> · {len(self.rows)} událostí · sestaveno {self.today.day}. {self.today.month}. {self.today.year}</span></div>
-<span class="sf__links"><a href="kontakt.html">Kontakt</a><a href="kontakt.html#osobni-udaje">Ochrana osobních údajů</a><a href="#obsah">Nahoru ↑</a></span>
+<span class="sf__links"><a href="kontakt.html">Kontakt</a><a href="{ML_URL}">Memoriae Loci</a><a href="{ML_URL}zasady-ochrany-osobnich-udaju/">Zásady ochrany osobních údajů</a>{cookie_links}<a href="#obsah">Nahoru ↑</a></span>
+<span style="color:#e3dfd4"><strong>Provozovatel:</strong> Memoriae Loci, z. ú. · Mlýnská 602/31, 460 01 Liberec · IČO 21168415 · zapsáno v rejstříku ústavů u Krajského soudu v Ústí nad Labem, sp. zn. U 257</span>
+<span>Web vytvořil <a href="https://lukaskoula.com/liberec/" rel="noopener">Lukáš Koula</a> © {self.today.year} <a href="{ML_URL}">Memoriae Loci, z. ú.</a> · {len(self.rows)} událostí · sestaveno {self.today.day}. {self.today.month}. {self.today.year}</span>
 </div>
 </div></section>
 </footer>"""
@@ -536,7 +604,7 @@ class Site:
         stats = (f'<dl class="stats"><div><dt>událostí</dt><dd>{len(self.rows)}</dd></div><div><dt>epoch</dt><dd>{len(self.eras)}</dd></div>'
                  f'<div><dt>zákazy</dt><dd>{len(BANS)}</dd></div><div><dt>proudy skautingu</dt><dd>4</dd></div></dl>')
         hero = f"""<div class="wrap wrap--n"><section class="hero">
-<div><p class="kicker">{Y0} – dnes</p><h1>Historie skautingu<br>v Liberci</h1>
+<div><p class="kicker">od roku {Y0} do roku {y1}</p><h1>Historie skautingu<br>v Liberci</h1>
 <p class="hero__lead">{y1 - Y0 + 1 - 1} let libereckého skautingu – od Pfadfinderů barona Liebiega přes tři zákazy až po dnešní střediska. Každý záznam má dohledatelný zdroj.</p>{stats}</div>
 <div class="hero__pics"><figure class="hero__main">{self.img(h["hero"], "(min-width: 900px) 560px, 100vw", lazy=False)}</figure>
 {self.img(h["small"][0], "200px", "hero__s1")}{self.img(h["small"][1], "200px", "hero__s2")}
@@ -636,11 +704,11 @@ class Site:
             arts += f"""<article class="ep" id="ep{e["n"]}">
 <div class="ep__img"><a href="{e["href"]}">{self.img(e["img"], "(min-width: 900px) 360px, 100vw")}</a></div>
 <div><div class="ep__y">{e["label"]}</div><h2><a href="{e["href"]}">{esc(e["title"])}</a></h2><p class="ep__t">{esc(e["lead"])}</p><ol class="ep__ch">{ch}</ol></div>
-<div class="ep__box"><div><div class="ep__bars" aria-hidden="true">{bars}</div><div class="ep__yy"><span>{e["from"]}</span><span>{e["to"]}</span></div></div>
+<div class="ep__box"><div><div class="ep__bars" aria-hidden="true">{bars}</div><div class="ep__yy"><span>{e["from"]}</span><span>{self.y1 if e["to"] == "dnes" else e["to"]}</span></div></div>
 <div class="ep__n"><b>{len(e["rows"])}</b><span>záznamů · {len(e["periods"])} {plural(len(e["periods"]), "kapitola", "kapitoly", "kapitol")}</span></div>
 <div class="ep__btns"><a class="btn" href="{e["href"]}">Projít epochu <span class="arr">→</span></a><a class="btn btn--o btn--sm" href="doplnit.html?ep={e["n"]}">Doplnit k epoše</a></div></div>
 </article>"""
-        body = f"""<div class="wrap"><section class="page-head"><p class="kicker">{Y0} – dnes</p><h1 class="h1">Šest epoch</h1>
+        body = f"""<div class="wrap"><section class="page-head"><p class="kicker">od roku {Y0} do roku {self.y1}</p><h1 class="h1">Šest epoch</h1>
 <p class="lead" style="margin-bottom:32px">Hranice epoch dělají zákazy a obnovy. Každá epocha má kapitoly – kratší úseky, ve kterých se dá číst jako v knize.</p>
 <nav class="ep-strip" aria-label="Skok na epochu">{strip}</nav></section>
 <div style="padding-bottom:80px">{arts}</div></div>"""
@@ -775,7 +843,7 @@ class Site:
         span = e["y_to"] - e["y_from"] + 1
         nexta = (f'<a class="next-ep" href="{nxt["href"]}"><span><small>Další epocha</small><b>{nxt["label"]} · {esc(nxt["title"])}</b></span><span>→</span></a>'
                  if nxt else '<a class="next-ep" href="epochy.html"><span><small>Zpět</small><b>Všechny epochy</b></span><span>→</span></a>')
-        body = f"""<div class="mini"><div class="mini__in"><span class="mini__l">Celá osa <br>{Y0} – dnes</span>{self.mini(e["y_from"], e["y_to"])}</div></div>
+        body = f"""<div class="mini"><div class="mini__in"><span class="mini__l">Celá osa <br>{Y0}–{self.y1}</span>{self.mini(e["y_from"], e["y_to"])}</div></div>
 <section class="ehero"><div class="wrap"><div class="ehero__in">
 <div><nav class="ehero__nav" aria-label="Sousední epochy">{navp}</nav>
 <p class="kicker">Epocha {e["n"]} ze {len(self.eras)}</p><h1>{e["from"]} – {e["to"]}</h1><p class="ehero__t">{esc(e["title"])}</p>
@@ -844,7 +912,7 @@ class Site:
             out.append(f'<section class="oyear fy{" oyear--ban" if ban else ""}" id="r{y}"><div class="oyear__h"><h2>{y}</h2><span>{note}</span>'
                        + (f'<span class="oyear__ch">{esc(ch["title"])}</span>' if ch else "") + f'</div>{"".join(rows_html)}</section>')
         body = f"""<div class="wrap">
-<section class="osa-top"><div><p class="kicker">{Y0} – dnes · {len(self.rows)} záznamů</p><h1 class="h1" style="margin:0">Časová osa</h1></div>
+<section class="osa-top"><div><p class="kicker">od roku {Y0} do roku {self.y1} · {len(self.rows)} záznamů</p><h1 class="h1" style="margin:0">Časová osa</h1></div>
 <a class="btn btn--o btn--sm" href="epochy.html">Číst po epochách →</a></section>
 <section class="osa-ov" aria-label="Přehled podle let">
 <div class="bars" data-range>{self.bans()}<div class="bars__row">{bars}</div></div>{self.ticks()}
@@ -862,6 +930,8 @@ class Site:
 <p class="osa-empty" data-empty hidden>Tomu filtru nic neodpovídá. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
 <div class="osa-foot"><span>Kliknutím na záznam zobrazíte celý zdroj, ověření a souvislosti.</span><a href="zdroje.html#citace">Jak citovat záznam</a></div>
 </div></div>"""
+        body += ('<a class="totop" href="#obsah" aria-label="Zpět na začátek stránky" hidden>'
+                 '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>')
         self.page("osa.html", f"Časová osa skautingu v Liberci {Y0}–{self.y1}", f"Časová osa skautingu v Liberci od roku {Y0}: {len(self.rows)} záznamů se zdrojem a stavem ověření.", body, "osa", crumbs=[("Časová osa", "osa.html")], ptype="CollectionPage")
 
     # ===== Příběhy =====
@@ -924,7 +994,7 @@ class Site:
 
     def build_people(self):
         groups = [("1911 – 1945 · Od Pfadfinderů po Mnichov", 0, 1945), ("1945 – 1970 · Obnova, zákaz a Pražské jaro", 1945, 1970),
-                  ("1970 – dnes · Pod hlavičkou TOM a po obnově", 1970, 9999)]
+                  (f"1970–{self.y1} · Pod hlavičkou TOM a po obnově", 1970, 9999)]
         pf = self.fe.get("person_featured")
         feat = ""
         if pf:
@@ -934,7 +1004,7 @@ class Site:
                 feat = (f'<a class="os-feat" href="osobnost-{c["id"]}.html">{self.img(im, "120px")}<span class="os-feat__b"><span class="os-feat__k">Představujeme</span>'
                         f'<span class="os-feat__n">{esc(c["name"])}{" – " + esc(self.nick(c)) if self.nick(c) else ""}</span><span class="os-feat__p">{esc(pf["text"])}</span>'
                         f'<span class="os-feat__go">Celý medailon →</span></span></a>')
-        ticks = "".join(f'<span style="left:{pct(y, self.y1):.2f}%">{"dnes" if y == self.y1 else y}</span>' for y in (Y0, 1940, 1970, 1989, self.y1))
+        ticks = "".join(f'<span style="left:{pct(y, self.y1):.2f}%">{y}</span>' for y in (Y0, 1940, 1970, 1989, self.y1))
         rows = ""
         for t, a, b in groups:
             ps = [c for c in self.people if a <= self.person_years(c)[0] < b]
@@ -1009,7 +1079,7 @@ class Site:
 <p class="ph__k" style="color:var(--l-{l})"><span class="dot" data-l="{l}"></span>{esc(SHORT[l])}{" · " + esc(c.get("role", "")) if c.get("role") else ""}</p>
 <h1>{esc(c["name"])}</h1>{f'<p class="ph__nick">„{esc(nk)}“</p>' if nk else '<div style="height:20px"></div>'}
 <dl><div><dt>Na ose</dt><dd>{ya}{" – " + str(yb) if yb != ya else ""}</dd></div><div><dt>Záznamů</dt><dd>{n}</dd></div><div><dt>Proud</dt><dd>{esc(SHORT[l])}</dd></div></dl></div></div>
-<div class="ph__life">{self.lifeline(c, "ban")}<div class="ph__ticks"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>dnes</span></div></div>
+<div class="ph__life">{self.lifeline(c, "ban")}<div class="ph__ticks"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>{self.y1}</span></div></div>
 </div></section>
 <div class="wrap"><div class="pmain">
 <article><h2>Kdo to byl</h2><div class="prose">{"".join(f"<p>{inline_md(x)}</p>" for x in paras) if paras else "<p>Medailon zatím nemáme.</p>"}</div>
@@ -1129,7 +1199,7 @@ class Site:
         tot = len(self.rows)
         ex = self.find("1974-02-26") or self.rows[0]
         link = f"{SITE_URL}osa.html#{ex['id']}"
-        cite = (f'Ve jménu lilie. Skauting v Liberci {Y0} – dnes [online]. Memoriae Loci, z. ú. Záznam {date_short(ex)}. '
+        cite = (f'Ve jménu lilie. Skauting v Liberci od roku {Y0} do roku {self.y1} [online]. Memoriae Loci, z. ú. Záznam {date_short(ex)}. '
                 f'Dostupné z: {link} [cit.&nbsp;{self.today.day}.&nbsp;{self.today.month}.&nbsp;{self.today.year}].')
         body = f"""<div class="wrap">
 <section class="zhead"><div><p class="kicker">Odkud to víme</p><h1 class="h1">Zdroje a metodika</h1>
@@ -1175,7 +1245,7 @@ class Site:
 <div class="fgrid"><label class="fld">Vaše jméno<input name="jmeno" type="text" autocomplete="name"></label><label class="fld">E-mail pro odpověď<input name="email" type="email" autocomplete="email" required></label></div>
 <label class="hp" aria-hidden="true">Nevyplňujte<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
 <label class="fcheck"><input type="checkbox" name="uvest" value="ano">Chci být uveden/a jako zdroj u záznamu (jinak zůstanete anonymní).</label>
-<label class="fcheck"><input type="checkbox" name="souhlas" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na tento podnět. <a href="kontakt.html#osobni-udaje">Ochrana osobních údajů</a></label>
+<label class="fcheck"><input type="checkbox" name="souhlas" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na tento podnět. <a href="{ML_URL}zasady-ochrany-osobnich-udaju/">Zásady ochrany osobních údajů</a></label>
 {wip}
 <div class="fsubmit"><button class="btn btn--y" type="submit">Odeslat</button></div>
 <div class="fmsg" data-msg hidden></div>
@@ -1204,7 +1274,7 @@ class Site:
 <label class="fld">Téma<select name="tema"><option>Dotaz k časové ose</option><option>Oprava nebo doplnění</option><option>Spolupráce (archiv, muzeum, oddíl)</option><option>Média</option><option>Jiné</option></select></label>
 <label class="fld">Zpráva<textarea name="zprava" rows="6" required></textarea></label>
 <label class="hp" aria-hidden="true">Nevyplňujte<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
-<label class="fcheck"><input name="souhlas" type="checkbox" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na zprávu. <a href="#osobni-udaje">Ochrana osobních údajů</a></label>
+<label class="fcheck"><input name="souhlas" type="checkbox" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na zprávu. <a href="{ML_URL}zasady-ochrany-osobnich-udaju/">Zásady ochrany osobních údajů</a></label>
 <p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Do té doby nám prosím <a href="mailto:{EMAIL}">napište e-mail</a>.</p>
 <div class="fsubmit"><button class="btn" type="submit">Odeslat zprávu</button></div>
 <div class="fmsg" data-msg hidden></div>
@@ -1212,7 +1282,7 @@ class Site:
 <div class="kfill"><p class="ksmall">Za podpory</p><h2>Krajská rada Junáka Libereckého kraje</h2><p>Časová osa vzniká ve spolupráci s krajskou radou Junáka – českého skauta.</p></div>
 <div class="kfill"><p class="ksmall">Archivy a muzea</p><h2>Spolupráce na pramenech</h2><p>Máte ve sbírce skautské kroniky nebo fotografie z Liberecka? Rádi je zpracujeme a uvedeme zdroj.</p></div>
 <div class="kfill kdark span2" id="osobni-udaje"><p class="ksmall">Osobní údaje</p><h2>Ochrana osobních údajů</h2>
-<p>Jména v časové ose uvádíme jen u dospělých ve veřejných rolích, děti z kronik a seznamů nejmenujeme. Údaje z formulářů použijeme jen k odpovědi na vaši zprávu. Úplné zásady zpracování osobních údajů připravujeme spolu se spuštěním formulářů.</p></div>
+<p>Jména v časové ose uvádíme jen u dospělých ve veřejných rolích, děti z kronik a seznamů nejmenujeme. Údaje z formulářů použijeme jen k odpovědi na vaši zprávu. Zpracování osobních údajů se řídí <a href="{ML_URL}zasady-ochrany-osobnich-udaju/">zásadami ochrany osobních údajů Memoriae Loci</a>, které platí pro všechny naše projekty.</p></div>
 </div></div>"""
         self.page("kontakt.html", "Kontakt – historie skautingu v Liberci", "Kontakt na autora časové osy skautingu v Liberci a údaje o provozovateli Memoriae Loci, z. ú.", body, crumbs=[("Kontakt", "kontakt.html")], ptype="ContactPage")
 
@@ -1255,9 +1325,13 @@ class Site:
         for d in ("img", "fonts"):
             shutil.copytree(ROOT / "src" / d, self.out / d, dirs_exist_ok=True)
         shutil.copy(ROOT / "src" / "favicon.ico", self.out / "favicon.ico")
-        self.build_404()
-        urls = "".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in self.sitemap)
+        if not CLEAN:  # v podsložce platí 404 hlavního webu
+            self.build_404()
+        urls = "".join(f"<url><loc>{esc(fix_links(u))}</loc></url>\n" for u in self.sitemap)
         (self.out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
+        if CLEAN:  # v podsložce rozhoduje robots.txt hlavního webu
+            print(f"OK – {len(self.rows)} událostí, {len(self.pages)} stránek, {'produkce' if self.production else 'staging (noindex)'}, podsložka {BASE_PATH} -> {self.out}")
+            return
         (self.out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n" if self.production else "User-agent: *\nDisallow: /\n", encoding="utf-8")
         mode = "produkce" if self.production else "staging (noindex)"
         print(f"OK – {len(self.rows)} událostí, {len(self.pages)} stránek, {mode} -> {self.out}")
