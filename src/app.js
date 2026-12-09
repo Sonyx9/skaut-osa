@@ -21,8 +21,19 @@
       el.textContent = "Zkopírováno ✓";
       setTimeout(function () { el.textContent = t; }, 1600);
     };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Zkopírujte:", text); });
-    else prompt("Zkopírujte:", text);
+    var legacy = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else prompt("Zkopírujte:", text);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, legacy);
+    else legacy();
   }
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest("[data-copy],[data-copy-from]");

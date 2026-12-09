@@ -950,3 +950,8 @@ img { height: auto; }
 .ziso li a { color: inherit; }
 .ziso__copy { margin-top: 12px; padding: 8px 14px; border: 2px solid var(--ink); background: transparent; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; min-height: 40px; }
 .ziso__copy:hover { background: var(--ink); color: #fff; }
+@media (max-width: 900px) {
+  .ziso__tog { min-height: 44px; font-size: 15px; }
+  .ziso { margin: 0 0 14px; padding: 14px; }
+  .ziso__copy { min-height: 44px; width: 100%; }
+}

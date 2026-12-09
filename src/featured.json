@@ -923,13 +923,14 @@
           ]
         },
         {
-          "n": "I. Krupauerová: Politické procesy 50. let – kauza Jaroslav Tomsa a spol. (DP TUL 2013)",
+          "n": "I. Krupauerová: Politické procesy 50. let 20. století v Československu – kauza Jaroslav Tomsa a spol. (DP TUL 2013)",
           "d": "Proces s libereckými skauty 1952, životopisy obžalovaných, rozhovory s pamětníky, spisy ABS a NA.",
           "key": "Krupauerová",
           "where": "TUL",
           "iso": [
-            "KRUPAUEROVÁ, I. Politické procesy 50. let – kauza Jaroslav Tomsa a spol. Liberec, 2013. Diplomová práce. Technická univerzita v Liberci."
-          ]
+            "KRUPAUEROVÁ, Iva. Politické procesy 50. let 20. století v Československu – kauza Jaroslav Tomsa a spol. Liberec, 2013. Diplomová práce. Technická univerzita v Liberci, Fakulta přírodovědně-humanitní a pedagogická. Dostupné také z: https://dspace.tul.cz/handle/15240/14034"
+          ],
+          "url": "https://dspace.tul.cz/handle/15240/14034"
         },
         {
           "n": "J. Zachariáš: Soudní proces s tzv. ilegálním ústředím Junáka aneb Karel Průcha a spol. (1952), ÚDV 2005",
@@ -943,12 +944,14 @@
         },
         {
           "n": "J. Vít, M. Vlasatá, Š. Vašátková",
-          "d": "bakalářské práce TUL o skautingu, Jičínsku a trampingu",
-          "url": "https://dspace.tul.cz",
-          "where": "DSpace TUL",
+          "d": "bakalářské práce o Liberecku 1938–1939, skautingu v Jičíně a trampingu na Liberecku",
+          "url": "https://theses.cz",
+          "where": "theses.cz, DSpace TUL",
           "key": "J. Vít|Vlasatá|Vašátková",
           "iso": [
-            "VÍT, J., M. VLASATÁ a Š. VAŠÁTKOVÁ. Bakalářské práce o skautingu, Jičínsku a trampingu. Liberec: Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz"
+            "VÍT, Jakub. Okres Reichenberg (Liberec) v rámci říšské župy Sudety 1938–1939. Hradec Králové, 2022. Bakalářská práce. Univerzita Hradec Králové, Pedagogická fakulta. Dostupné také z: https://theses.cz/id/m3gmuy/",
+            "VLASATÁ, M. Sto let skautingu v Jičíně. Liberec, 2013. Bakalářská práce. Technická univerzita v Liberci. Dostupné také z: https://theses.cz/id/w94n0u/",
+            "VAŠÁTKOVÁ, Šárka. Trampské hnutí na Liberecku. Liberec, 2013. Bakalářská práce. Technická univerzita v Liberci, Fakulta přírodovědně-humanitní a pedagogická. Dostupné také z: https://dspace.tul.cz/handle/15240/14295"
           ]
         },
         {
@@ -956,9 +959,9 @@
           "where": "E-knihovna Archivu Junáka",
           "key": "Jiráň|Černá|Jelínek",
           "iso": [
-            "JIRÁŇ, J. Skauting v meziválečném období. 2023. Disertační práce.",
-            "ČERNÁ, H. YMCA 1919–1951. 2009. Diplomová práce.",
-            "JELÍNEK, T. Výchova v přírodě a německé organizace skautského typu. Disertační práce."
+            "JIRÁŇ, Jan. „Hej, holalá, skaut má nahá kolena“ aneb skauting v meziválečném období. Praha, 2023. Disertační práce. Univerzita Karlova, Filozofická fakulta, Ústav českých dějin. Dostupné také z: http://hdl.handle.net/20.500.11956/180017",
+            "ČERNÁ, H. YMCA jako středisko výchovy mládeže v Československu 1919–1951. České Budějovice, 2009. Diplomová práce. Jihočeská univerzita v Českých Budějovicích.",
+            "JELÍNEK, Tomáš. „Výchova v přírodě“ a německé mládežnické organizace skautského typu v českých zemích. Praha, 2013. Disertační práce. Univerzita Karlova, Fakulta tělesné výchovy a sportu. Dostupné také z: http://hdl.handle.net/20.500.11956/53228"
           ]
         },
         {
@@ -966,7 +969,12 @@
           "d": "literatura o Liberci, trampingu, turistice a židovské komunitě",
           "key": "Karpaš|Vinklát|Hurikán|Lhotová|Stanislav|Gold",
           "iso": [
-            "KARPAŠ, Roman a kol. Kniha o Liberci. Liberec: Dialog, 2004."
+            "KARPAŠ, Roman a kol. Kniha o Liberci. Liberec: Dialog, 2004. Dostupné také z: https://www.digitalniknihovna.cz/mzk/uuid/uuid:a8c960d0-6c66-11e2-bb2a-005056827e51",
+            "VINKLÁT, Pavel D. Kronika trampingu v Jizerských horách 1934–2004. 2004. Dostupné také z: https://www.digitalniknihovna.cz/mzk/uuid/uuid:fd3b7120-dbdf-11e6-8010-005056827e51",
+            "HURIKÁN, Bob. Dějiny trampingu. 1990.",
+            "LHOTOVÁ, Markéta. Stillhaltekommissar Reichenberg a Aufbaufonds Gesellschaft Wien-Reichenberg – reorganizace spolkového života v sudetské župě podle rakouského vzoru. Fontes Nissae. 2012, roč. 13, č. 2. Dostupné také z: https://dspace.tul.cz/handle/15240/157874",
+            "STANISLAV, V. Klub českých turistů v Liberci v letech 1900–1948. Liberec, 2000. Diplomová práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/handle/15240/165294",
+            "GOLD, Hugo, ed. Die Juden und Judengemeinden Böhmens in Vergangenheit und Gegenwart. Brünn; Prag: Jüdischer Buch- und Kunstverlag, 1934."
           ]
         },
         {
@@ -1026,7 +1034,7 @@
           "where": "vlastní fotokopie",
           "url": "",
           "iso": [
-            "ANDĚL, R. a J. JANÁČEK. Jaroslav Tomsa. Liberec: Česká beseda Liberec. Fotokopie."
+            "ANDĚL, Rudolf a Jiří JANÁČEK. Jaroslav Tomsa. Liberec: Česká beseda Liberec. Fotokopie."
           ]
         },
         {
@@ -1036,17 +1044,17 @@
           "where": "DSpace TUL",
           "url": "https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e",
           "iso": [
-            "TOMÁŠOVÁ, H. Skauting na Českodubsku – obnovení činnosti v letech 1968–1970. Liberec, 2013. Bakalářská práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e"
+            "TOMÁŠOVÁ, Hana. Skauting na Českodubsku – obnovení činnosti v letech 1968–1970 a činnost po roce 1990. Liberec, 2013. Bakalářská práce. Technická univerzita v Liberci, Fakulta přírodovědně-humanitní a pedagogická. Dostupné také z: https://dspace.tul.cz/items/950d1d7e-6e63-4e07-a01b-8ef8110c2a9e"
           ]
         },
         {
-          "n": "M. Ježková: Vodní skauting jako volnočasová aktivita. Historie a současnost liberecké Flotily (DP TUL)",
+          "n": "M. Ježková: Vodní skauting jako volnočasová aktivita. Historie a současnost Liberecké Flotily (BP TUL 2016)",
           "d": "chronologie vodních skautů, Maják 1968–70",
           "key": "Ježková",
           "where": "DSpace TUL",
-          "url": "https://dspace.tul.cz/items/b7cec0c6-1264-4c19-b395-32c7f42209db",
+          "url": "https://dspace.tul.cz/handle/15240/60553",
           "iso": [
-            "JEŽKOVÁ, M. Vodní skauting jako volnočasová aktivita: historie a současnost liberecké Flotily. Liberec. Diplomová práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/items/b7cec0c6-1264-4c19-b395-32c7f42209db"
+            "JEŽKOVÁ, Marta. Vodní skauting jako volnočasová aktivita: historie a současnost Liberecké Flotily. Liberec, 2016. Bakalářská práce. Technická univerzita v Liberci. Dostupné také z: https://dspace.tul.cz/handle/15240/60553"
           ]
         },
         {
