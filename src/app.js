@@ -41,6 +41,10 @@
     });
   });
 
+  // ---- načíst další příběhy ----
+  var ms = $("[data-more-stories]");
+  if (ms) ms.addEventListener("click", function () { $("[data-stories]").classList.add("all"); ms.parentNode.hidden = true; });
+
   // ---- skok na záznam (#id) ----
   function openTarget() {
     if (!location.hash || location.hash.length < 2) return;
@@ -174,28 +178,56 @@
       if (rreset) rreset.hidden = !r;
     }
     if (rbox) {
-      var start = null;
+      var start = null, dragged = false;
       var yearAt = function (ev) {
-        var t = ev.target.closest("[data-y]");
-        if (t) return +t.dataset.y;
         var spans = $$("[data-y]", rbox), rect = rbox.getBoundingClientRect();
         var i = Math.floor((ev.clientX - rect.left) / rect.width * spans.length);
         i = Math.max(0, Math.min(spans.length - 1, i));
         return +spans[i].dataset.y;
       };
-      rbox.addEventListener("pointerdown", function (ev) { start = yearAt(ev); setRange([start, start]); ev.preventDefault(); });
+      var jump = function (y) {
+        var secs = $$(".oyear.fy", box).filter(function (s) { return !s.hidden; });
+        var t = secs.filter(function (s) { return +s.id.slice(1) >= y; })[0] || secs[secs.length - 1];
+        if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+      };
+      rbox.addEventListener("pointerdown", function (ev) { start = yearAt(ev); dragged = false; ev.preventDefault(); });
       rbox.addEventListener("pointermove", function (ev) {
         if (start === null) return;
         var y = yearAt(ev);
-        setRange([Math.min(start, y), Math.max(start, y)]);
+        if (y !== start) dragged = true;
+        if (dragged) setRange([Math.min(start, y), Math.max(start, y)]);
       });
-      document.addEventListener("pointerup", function () {
+      document.addEventListener("pointerup", function (ev) {
         if (start === null) return;
-        start = null;
+        var y0 = start; start = null;
+        if (!dragged) {
+          if (range && (y0 < range[0] || y0 > range[1])) { setRange(null); apply(); }
+          jump(y0);
+          return;
+        }
         apply();
         var first = $(".fi:not([hidden])", box);
         if (first) first.closest(".fy").scrollIntoView({ block: "start", behavior: "smooth" });
       });
+      // aktuální rok při posunu stránky
+      var stick = rbox.closest(".osa-ov");
+      var setPad = function () { document.documentElement.style.scrollPaddingTop = (stick.offsetHeight + 8) + "px"; };
+      setPad(); window.addEventListener("resize", setPad);
+      var lastCur = null, ticking = false;
+      var markCur = function () {
+        ticking = false;
+        var lim = stick.getBoundingClientRect().bottom + 12, cur = null;
+        var secs = $$(".oyear.fy", box);
+        for (var i = 0; i < secs.length; i++) {
+          if (secs[i].hidden) continue;
+          if (secs[i].getBoundingClientRect().top <= lim) cur = secs[i].id.slice(1); else break;
+        }
+        if (cur === lastCur) return;
+        if (lastCur) { var o = $('[data-y="' + lastCur + '"]', rbox); if (o) o.classList.remove("cur"); }
+        if (cur) { var n = $('[data-y="' + cur + '"]', rbox); if (n) n.classList.add("cur"); }
+        lastCur = cur;
+      };
+      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(markCur); } }, { passive: true });
       if (rreset) rreset.addEventListener("click", function () { setRange(null); apply(); });
     }
 

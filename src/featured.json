@@ -155,6 +155,42 @@
       "w": 1030,
       "h": 705,
       "credit": "Budování tábora ve Veselé u Rovenska pod Troskami, léto 1946. Foto: album ve sbírce Severočeského muzea v Liberci (přefoceno, archiv L. Kouly, DSC_2201)"
+    },
+    "sobenov-1978-typi": {
+      "alt": "Skaut šplhá po rozestavěné kostře týpí z dřevěných tyčí",
+      "w": 1053,
+      "h": 840,
+      "credit": "Stavba týpí na tábořišti Soběnov, 1978 – tábor oddílu TOM Mustang. Foto: archiv střediska Mustang (fotky tábořišť)"
+    },
+    "heyerdahl-1977": {
+      "alt": "Rukopisný pozdrav Thora Heyerdahla „to the young boys of Watermann's division in Liberec“, Qurna 16. 11. 1977",
+      "w": 746,
+      "h": 972,
+      "credit": "Pozdrav Thora Heyerdahla Flotile, Qurna 16. 11. 1977. Archiv Flotily"
+    },
+    "nt-1974": {
+      "alt": "Ručně psaná a kreslená titulní strana táborových novin Neptun Times č. 1 z roku 1974",
+      "w": 816,
+      "h": 1166,
+      "credit": "Neptun Times č. 1, 10. 7. 1974 – tábor ve Freestu. Archiv Flotily"
+    },
+    "nt-1984": {
+      "alt": "Titulní strana Neptun Times z Expedice Delta 1984",
+      "w": 1214,
+      "h": 1741,
+      "credit": "Neptun Times č. 1, 5. 7. 1984 – Expedice Delta. Archiv Flotily"
+    },
+    "overijssel-1992": {
+      "alt": "Pramice vodních skautů na řece před městem s kostelní věží",
+      "w": 732,
+      "h": 510,
+      "credit": "Expedice Overijssel, Nizozemsko 1992. Foto: archiv V. Cvrčka – Vezíra (Flotila)"
+    },
+    "neptun-krest": {
+      "alt": "Kreslený Neptun s trojzubcem na křtěcím listu vodních skautů",
+      "w": 1400,
+      "h": 2026,
+      "credit": "Neptunův křtěcí list Flotily. Archiv Flotily"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -972,8 +1008,8 @@
     }
   ],
   "home": {
-    "hero": "vesela-stavba-1946",
-    "hero_tag": "1946 · stavba tábora ve Veselé",
+    "hero": "sobenov-1978-typi",
+    "hero_tag": "1978 · stavba týpí na tábořišti Soběnov",
     "small": [
       "charlie-90-leta",
       "majak-nalodeni"
@@ -1004,7 +1040,8 @@
       "title": "Heyerdahl píše libereckým klukům",
       "text": "Dva světoví mořeplavci posílají pozdravy oddílu, který se navenek jmenoval pionýrský.",
       "home": true,
-      "cat": "vodni"
+      "cat": "vodni",
+      "img": "heyerdahl-1977"
     },
     {
       "date": "1984",
@@ -1014,7 +1051,8 @@
       "text": "Trasa měla vést do SSSR, pak k Černému moři. Skončila v deltě Dunaje – s šedesáti účastníky.",
       "home": true,
       "cat": "vodni",
-      "match": "Expedice Delta"
+      "match": "Expedice Delta",
+      "img": "nt-1984"
     },
     {
       "date": "1974-02-26",
@@ -1022,7 +1060,8 @@
       "meta": "Flotila",
       "title": "Pionýrský slib vodních skautů",
       "text": "Nováčci Flotily skládají pionýrský slib na besedě s milicionáři – paradox normalizace.",
-      "cat": "vodni"
+      "cat": "vodni",
+      "img": "nt-1974"
     },
     {
       "date": "1996",
@@ -1031,14 +1070,16 @@
       "title": "Z Liberce až do moře",
       "text": "Flotila doplula po Nise a Odře až do Baltu – necelých 400 km za tři týdny.",
       "cat": "vodni",
-      "match": "Expedice Nisa"
+      "match": "Expedice Nisa",
+      "img": "neptun-krest"
     },
     {
       "date": "1938-09-23",
       "years": "1938",
       "meta": "mobilizace",
       "title": "„Nenechte nikdy zaniknout skautskou myšlenku!“",
-      "text": "Vzkaz vůdce 1. oddílu Jana Poštolky na útržku z notesu, když rukoval."
+      "text": "Vzkaz vůdce 1. oddílu Jana Poštolky na útržku z notesu, když rukoval.",
+      "img": "lilie-1936"
     },
     {
       "date": "1992-07-16",
@@ -1046,7 +1087,64 @@
       "meta": "expedice",
       "title": "Vodní skauti v Nizozemsku",
       "text": "Expedice Overijssel: 44 vodních skautů Flotily pluje pramicemi po nizozemských řekách a kanálech.",
-      "cat": "vodni"
+      "cat": "vodni",
+      "img": "overijssel-1992"
+    },
+    {
+      "date": "1913-06-01",
+      "years": "1913",
+      "meta": "Pfadfinder",
+      "title": "Baron Liebieg zakládá Pfadfindery",
+      "text": "Průmyslník Theodor von Liebieg a učitel Karl Weyde stojí u zrodu prvních skautů v Liberci.",
+      "img": "rz-1913"
+    },
+    {
+      "date": "1922-05-20",
+      "years": "1922",
+      "meta": "návštěva",
+      "title": "Náčelník Svojsík v Liberci",
+      "text": "Skautský večer v Národním domě s orchestrem, sborem a vlčaty – a dopis k rozvinutí praporu.",
+      "img": "svojsik-portret"
+    },
+    {
+      "date": "1931-06-28",
+      "years": "1931",
+      "meta": "skautky",
+      "title": "Skautky z Růžodolu na jamboree",
+      "text": "Družina z Horního Růžodolu jde v průvodu Všeslovanského jamboree na Pražský hrad.",
+      "img": "jamboree-1931"
+    },
+    {
+      "date": "1946-07",
+      "years": "1946",
+      "meta": "tábor",
+      "title": "Tábor ve Veselé",
+      "text": "První poválečný tábor libereckých junáků a junaček pod Troskami – postavený vlastníma rukama.",
+      "img": "vesela-1946-stany"
+    },
+    {
+      "date": "1947-05-22",
+      "years": "1947 – 1990",
+      "meta": "pomník",
+      "title": "Kámen vítězů",
+      "text": "Žulový kámen s lilií v Lidových sadech přečkal dva zákazy a v roce 1990 ho skauti znovu odhalili.",
+      "img": "kamen-1947"
+    },
+    {
+      "date": "1968-06-02",
+      "years": "1968",
+      "meta": "Pražské jaro",
+      "title": "Skautská studánka za jediný den",
+      "text": "Ruprechtičtí skauti obnovují lesní studánku nad Libercem – dodnes stojí.",
+      "img": "studanka-1968"
+    },
+    {
+      "date": "1972-10-16",
+      "years": "1972 – 1989",
+      "meta": "TOM Mustang",
+      "title": "Mustangové pod hlavičkou TOM",
+      "text": "Navenek turistický oddíl TJ Dynamo, uvnitř skautský zákon, týpí a celoroční hry.",
+      "img": "mustang-teepee-1986"
     }
   ]
 }

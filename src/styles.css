@@ -827,3 +827,54 @@ a.zrow__c:hover b { text-decoration: underline; }
 .ethumbs a:hover { border-color: var(--accent); }
 .ethumbs img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
 .ethumbs a:hover img { filter: none; }
+/* lepicí přehled na časové ose */
+.osa-ov { position: sticky; top: 0; z-index: 15; box-shadow: 0 6px 12px -10px rgba(29,29,27,.35); }
+.osa-ov .bars { cursor: pointer; }
+.bars__row .cur { background: var(--accent) !important; }
+.bars__row [data-y]:hover { background: var(--ink); }
+.bars__row .on:hover { background: #24542f; }
+@media (max-width: 900px) {
+  .osa-ov { padding: 8px 10px 6px; margin: 0 -16px; border-left: 0; border-right: 0; }
+  .osa-ov .bars { height: 44px; }
+  .osa-ov .ticks { height: 18px; }
+  .osa-ov__note { margin-top: 2px; font-size: 12px; }
+}
+/* příběhy – karty s fotkou vlevo */
+.st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+.st-card { flex-direction: row; gap: 0; border-top: 0; padding-top: 0; background: var(--sand); min-height: 220px; }
+.st-card.is-more { display: none; }
+.st-grid.all .st-card.is-more, html:not(.js) .st-card.is-more { display: flex; }
+.st-card__img { position: relative; flex: 0 0 220px; overflow: hidden; background: var(--ink); }
+.st-card__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transition: filter .2s; }
+.st-card:hover .st-card__img img { filter: none; }
+.st-card__img .st-card__y { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--accent); font-size: 30px; padding: 8px 12px; }
+.st-card__img--y { display: flex; }
+.st-card__b { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; min-width: 0; flex: 1 1 auto; }
+.st-card__t { font-family: var(--cd); font-weight: 800; font-size: 26px; line-height: 1.05; color: #111; }
+.st-card__p { font-size: 15px; line-height: 1.5; }
+.st-card:hover .st-card__t { box-shadow: inset 0 -3px 0 var(--accent); align-self: flex-start; }
+.st-card .go { margin-top: auto; min-height: 40px; padding: 0 14px; font-size: 15px; }
+.st-small__img { position: relative; overflow: hidden; background: #33332f; }
+.st-small__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); }
+.st-small { grid-template-columns: 200px minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .st-grid { grid-template-columns: 1fr; gap: 16px; }
+  .st-card { min-height: 0; }
+  .st-card__img { flex-basis: 112px; }
+  .st-card__img .st-card__y { font-size: 22px; padding: 4px 8px; }
+  .st-card__b { padding: 14px 16px; }
+  .st-card__t { font-size: 22px; }
+  .st-card__p { font-size: 14px; }
+  .st-small { grid-template-columns: 112px minmax(0, 1fr); }
+}
+/* mapa: seznam míst jen do výšky mapy, uvnitř rolování */
+.maside { position: relative; min-height: 420px; }
+.maside__in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; }
+.mscroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-bottom: 2px solid var(--ink); scrollbar-width: thin; }
+.mscroll .mlist { border-top: 0; }
+.mscroll::before { content: ""; display: block; border-top: 2px solid var(--ink); position: sticky; top: 0; z-index: 1; }
+@media (max-width: 900px) {
+  .maside { min-height: 0; }
+  .maside__in { position: static; }
+  .mscroll { max-height: 60vh; }
+}

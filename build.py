@@ -132,6 +132,48 @@ def summary_text(t, n=280):
     return inline_md(main), cut
 
 
+CITE = re.compile(r"\b(DP|BP|SOČ|PN|Mareš|Zachariáš|Marečková|Krupauerová|Vít,|Vpřed|Stráž severu|Severák|[Kk]ronika|Drobečky|Paměť národa|web|archiv|DSC_|Muzeum|E-knihovna|Kultura a sport|nekrolog|rozhovor|Publikace|sborník|deník 20|protokol|Náčelník –|Náčelník, chronologie|OCR|KVK)|\.cz\b|\b(19|20)\d\d, s\. \d")
+NOTE = re.compile(r"❓|dohledat|^\s*\?\s*$|ověřit")
+
+
+def bio(text):
+    """Medailon jako článek: bez citací a pracovních poznámek v textu, rozdělený do odstavců. Vrací (odstavce, citace)."""
+    cites = []
+
+    def par(m):
+        inner = m.group(1).strip()
+        if NOTE.search(inner):
+            return ""
+        if CITE.search(inner):
+            for c in re.split(r";\s*", inner):
+                c = re.sub(r"^(podle|viz)\s+", "", c.strip(), flags=re.I)
+                if c and c not in cites:
+                    cites.append(c)
+            return ""
+        return m.group(0)
+    t = EMOJI.sub("", text).strip()
+    t = re.sub(r"\s*\(([^()]*)\)", par, t)
+    t = re.sub(r"\s*❓[^.]*\.?", "", t)
+    t = re.sub(r"\s+([.,;:])", r"\1", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    sents = re.split(r"(?<=[a-zěščřžýáíéůúňťď\)“\d]{3}[.!?])\s+(?=[A-ZŠČŘŽÝÁÍÉÚĽ0-9„])", t)
+    paras, cur = [], ""
+    for x in sents:
+        x = x.strip()
+        if not x:
+            continue
+        cur = (cur + " " + x).strip()
+        if len(cur) >= 320:
+            paras.append(cur)
+            cur = ""
+    if cur:
+        if paras and len(cur) < 120:
+            paras[-1] += " " + cur
+        else:
+            paras.append(cur)
+    return paras, cites
+
+
 def date_short(r):
     p = r["date"].split("-")
     if len(p) == 3:
@@ -489,8 +531,9 @@ class Site:
         smalls = ""
         for s in side:
             r = self.find(s["date"], s.get("match"))
-            smalls += (f'<a class="st-small" href="osa.html#{r["id"]}"><span class="st-small__y">{s["date"][:4]}</span><span class="st-small__b">'
-                       f'<span class="st-small__m"><b>Připravujeme</b> · {esc(s["meta"])}</span><span class="st-small__t">{esc(s["title"])}</span>'
+            pic = (f'<span class="st-small__img">{self.img(s["img"], "220px")}</span>' if s.get("img") else f'<span class="st-small__y">{s["date"][:4]}</span>')
+            smalls += (f'<a class="st-small" href="osa.html#{r["id"]}">{pic}<span class="st-small__b">'
+                       f'<span class="st-small__m"><b>Připravujeme</b> · {s["years"]} · {esc(s["meta"])}</span><span class="st-small__t">{esc(s["title"])}</span>'
                        f'<span class="st-small__p">{esc(s["text"])}</span><span class="st-go">Záznam na ose →</span></span></a>')
         stories = f"""<section class="stories-home"><div class="wrap wrap--n">
 <div class="sec-head"><h2 class="h2">Příběhy</h2><a class="btn btn--y" href="pribehy.html">Projít všechny příběhy →</a></div>
@@ -710,9 +753,9 @@ class Site:
         body = f"""<div class="wrap">
 <section class="osa-top"><div><p class="kicker">{Y0} – dnes · {len(self.rows)} záznamů</p><h1 class="h1" style="margin:0">Časová osa</h1></div>
 <a class="btn btn--o btn--sm" href="epochy.html">Číst po epochách →</a></section>
-<section class="osa-ov" aria-label="Přehled podle let">
+<section class="osa-ov" aria-label="Přehled podle let – klikem skočíte na rok">
 <div class="bars" data-range>{self.bans()}<div class="bars__row">{bars}</div></div>{self.ticks()}
-<p class="osa-ov__note"><span data-range-note>Kliknutím nebo táhnutím přes sloupce vyberete období · šrafovaně zákaz skautingu</span><button type="button" data-range-reset hidden>Zrušit výběr období</button></p>
+<p class="osa-ov__note"><span data-range-note>Klik na sloupec skočí na rok · táhnutím vyberete období · šrafovaně zákaz skautingu</span><button type="button" data-range-reset hidden>Zrušit výběr období</button></p>
 </section>
 <div class="osa-tools" data-filter-controls><div class="toolbar">
 <label class="sr" for="q">Hledat v ose</label><input id="q" class="search" type="search" placeholder="Hledat v {len(self.rows)} záznamech…" autocomplete="off">
@@ -735,20 +778,24 @@ class Site:
         feat = (f'<a class="st-feat" href="osa.html#{pr["id"]}">{self.img(pin["img"], "(min-width: 900px) 760px, 100vw")}<div class="st-feat__b">'
                 f'<span class="st-k">Vybrali jsme · {pin["years"]} · {esc(pin["meta"])}</span><h2>{esc(pin["title"])}</h2><p>{esc(pin["text"])}</p>'
                 f'<span><span class="prep">Příběh připravujeme</span></span><span class="st-go">Záznam na ose →</span></div></a>')
-        cards = ""
+        cards_l = []
         for s in st:
             if s is pin:
                 continue
             r = self.find(s["date"], s.get("match"))
             e = self.era_of.get(r["id"]) if r else None
-            cards += (f'<a class="st-card fi" href="osa.html#{r["id"]}" data-era="{e["n"] if e else ""}" data-cat="{s.get("cat", "")}">'
-                      f'<span class="st-card__y">{s["date"][:4]}</span><span class="st-card__m">{s["years"]} · {esc(s["meta"])} <span class="prep">připravujeme</span></span>'
-                      f'<h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p><span class="go">Záznam na ose →</span></a>')
+            k = len(cards_l)
+            img = (f'<span class="st-card__img">{self.img(s["img"], "(min-width: 900px) 240px, 40vw")}<span class="st-card__y">{s["date"][:4]}</span></span>'
+                   if s.get("img") else f'<span class="st-card__img st-card__img--y"><span class="st-card__y">{s["date"][:4]}</span></span>')
+            cards_l.append(f'<a class="st-card{" is-more" if k >= 9 else ""}" href="osa.html#{r["id"]}" data-era="{e["n"] if e else ""}">{img}<span class="st-card__b">'
+                           f'<span class="st-card__m">{s["years"]} · {esc(s["meta"])} <span class="prep">připravujeme</span></span>'
+                           f'<span class="st-card__t">{esc(s["title"])}</span><span class="st-card__p">{esc(s["text"])}</span><span class="go">Záznam na ose →</span></span></a>')
         body = f"""<div class="wrap">
 <section class="page-head"><p class="kicker">Za záznamy z osy</p><h1 class="h1">Příběhy</h1>
 <p class="lead">Delší čtení o lidech, výpravách a věcech, které se do jednoho řádku osy nevejdou. Každý příběh bude odkazovat na své záznamy a zdroje. První příběhy právě píšeme – zatím vedou na záznamy na časové ose.</p></section>
 {feat}
-<div class="st-grid">{cards}</div>
+<div class="st-grid" data-stories>{"".join(cards_l)}</div>
+{f'<div style="text-align:center;margin-top:32px"><button class="btn btn--o" type="button" data-more-stories>Načíst další příběhy ({len(cards_l) - 9})</button></div>' if len(cards_l) > 9 else ""}
 <div class="st-note"><div><h2>Znáte příběh, který by sem patřil?</h2><p>Výprava, oddíl, kronika nebo člověk, o kterém se v osе píše jen jedním řádkem – napište nám.</p></div><a class="btn" href="doplnit.html">Navrhnout příběh</a></div>
 <div style="height:80px"></div></div>"""
         self.page("pribehy.html", "Příběhy", "Příběhy z historie libereckého skautingu – delší čtení za záznamy časové osy.", body, "pribehy")
@@ -832,7 +879,8 @@ class Site:
         im = self.fe.get("people_img", {}).get(c["id"])
         popis = c.get("popis", "")
         ai = "🤖" in popis
-        popis = EMOJI.sub("", popis).strip()
+        paras, cites = bio(popis)
+        popis = " ".join(paras)
         era = next((e for e in self.eras if e["y_from"] <= ya <= e["y_to"]), self.eras[0])
         nk = self.nick(c)
         fig = (f'<figure>{self.img(im, "300px", lazy=False)}<figcaption>{esc(self.credit(im))}</figcaption></figure>' if im
@@ -852,7 +900,7 @@ class Site:
         rel = "".join(f'<li><a href="osobnost-{p["id"]}.html">{esc(p["name"])}{" – " + esc(self.nick(p)) if self.nick(p) else ""}</a></li>'
                       for p, n in sorted(pe.values(), key=lambda x: -x[1])[:6])
         rel += f'<li><a href="{era["href"]}">Epocha {era["label"]} · {esc(era["title"])}</a></li>'
-        srcs = []
+        srcs = list(cites)
         for r in ev:
             s = short_src(r["source"], 50)
             s = re.sub(r"<[^>]+>", "", s)
@@ -868,7 +916,7 @@ class Site:
 <div class="ph__life">{self.lifeline(c, "ban")}<div class="ph__ticks"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>dnes</span></div></div>
 </div></section>
 <div class="wrap"><div class="pmain">
-<article><h2>Kdo to byl</h2><div class="prose"><p>{inline_md(popis) if popis else "Medailon zatím nemáme."}</p></div>
+<article><h2>Kdo to byl</h2><div class="prose">{"".join(f"<p>{inline_md(x)}</p>" for x in paras) if paras else "<p>Medailon zatím nemáme.</p>"}</div>
 {'<p class="ai-note">Text sepsal Claude ze záznamů časové osy, čeká na kontrolu.</p>' if ai else ""}
 <h2 style="margin-top:48px;margin-bottom:8px">Co jsme dohledali</h2><p class="muted" style="margin:0 0 16px">{n} {plural(n, "záznam", "záznamy", "záznamů")} na časové ose, ve kterých se objevuje.</p>
 {f'<ol class="plist">{recs}</ol>' if recs else '<p>V časové ose zatím žádný záznam.</p>'}
@@ -876,8 +924,8 @@ class Site:
 <aside class="aside">
 {f'<div class="abox"><h2>Místa</h2><ul>{places}</ul></div>' if places else ""}
 <div class="abox"><h2>Souvisí</h2><ul>{rel}</ul></div>
-{f'<div class="sbox"><p style="font-weight:700;color:#111">Zdroje medailonu</p><p>{" · ".join(esc(s) for s in srcs[:8])}</p></div>' if srcs else ""}
-<div class="ybox"><p class="ybox__h">Znali jste {esc(c["name"].split()[0] if len(c["name"].split()) > 1 else c["name"])}?</p><p>Vzpomínky, fotky a dokumenty pomohou medailon doplnit.</p><a class="btn btn--plain" href="doplnit.html?o={c["id"]}">Doplnit medailon</a></div>
+{f'<div class="sbox"><p style="font-weight:700;color:#111">Zdroje medailonu</p><p>{" · ".join(esc(s) for s in srcs[:10])}</p></div>' if srcs else ""}
+<div class="ybox"><p class="ybox__h">Víte o této osobnosti víc?</p><p>Vzpomínky, fotky a dokumenty pomohou medailon doplnit.</p><a class="btn btn--plain" href="doplnit.html?o={c["id"]}">Doplnit medailon</a></div>
 </aside></div></div>"""
         desc = short_text(popis or c.get("role", ""), 150)
         self.page(f"osobnost-{c['id']}.html", c["name"] + (f" – {nk}" if nk else ""), desc or c["name"], body, "osobnosti")
@@ -918,18 +966,18 @@ class Site:
         n_approx = sum(1 for c in self.places if c.get("přesnost", "").startswith(("přibližně", "neurčeno")) or not c.get("souřadnice"))
         body = f"""<div class="wrap">
 <section class="mtop"><p class="kicker">{len(self.places)} míst · {len(mapped)} na mapě</p><h1 class="h1">Mapa míst</h1><p class="lead">Heimy, klubovny, tábořiště a srazy ze záznamů časové osy.</p></section>
-<div class="mmain" data-filter-controls>
+<div class="mmain" data-filter-controls style="align-items:stretch">
 <div><div class="mrange"><label for="obdobi">Místa do roku<output id="obdobi-v" for="obdobi">{Y0} – {self.y1}</output></label>
 <div><input id="obdobi" type="range" min="{Y0}" max="{self.y1}" value="{self.y1}" step="1"><div class="mrange__t"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>{self.y1}</span></div></div></div>
 <div id="map" class="map" role="region" aria-label="Mapa míst"></div>
 <p class="map__note">Mapové podklady © přispěvatelé OpenStreetMap (ODbL). Knihovna Leaflet (BSD-2).</p></div>
-<aside style="display:flex;flex-direction:column;gap:14px">
+<aside class="maside"><div class="maside__in">
 <div class="mtypes"><button class="chip" type="button" data-type="" aria-pressed="true">Vše · {len(self.places)}</button>{tchips}</div>
 <p style="margin:0;font-size:13px;color:#625d4f">Plný bod = přesné místo nebo obec · kroužek = přibližná poloha · <span data-count></span></p>
-<ol class="mlist" data-filter>{lst}</ol>
-{f'<h2 class="mlist-h">Zatím bez polohy ({len(unmapped)})</h2><ol class="mlist">{lst2}</ol>' if unmapped else ""}
+<div class="mscroll"><ol class="mlist" data-filter>{lst}</ol>
+{f'<h2 class="mlist-h">Zatím bez polohy ({len(unmapped)})</h2><ol class="mlist">{lst2}</ol>' if unmapped else ""}</div>
 <div class="sbox" style="font-size:14px"><p><strong>Neznáte přesné místo?</strong> U {n_approx} míst polohu jen odhadujeme nebo ji neznáme. <a href="doplnit.html" style="font-weight:600">Pomozte nám ji upřesnit.</a></p></div>
-</aside></div></div>"""
+</div></aside></div></div>"""
         leaflet_css = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.css").read_text(encoding="utf-8")
         leaflet_js = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
         map_js = (ROOT / "src" / "map.js").read_text(encoding="utf-8")
