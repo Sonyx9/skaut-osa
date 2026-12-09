@@ -1,99 +1,272 @@
-// Filtrování časové osy. Bez JavaScriptu zůstanou vidět všechny záznamy.
+// Ve jménu lilie – chování stránek. Bez JavaScriptu zůstane vidět všechno.
 (function () {
   "use strict";
-  var panel = document.getElementById("filters");
-  if (!panel) return;
-  panel.hidden = false;
-  var more = document.getElementById("more");
-  var moreBtn = document.getElementById("more-btn");
-  var allBtn = document.getElementById("all");
-  moreBtn.addEventListener("click", function () {
-    var open = more.hidden;
-    more.hidden = !open;
-    moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var params = new URLSearchParams(location.search);
+
+  // ---- menu na mobilu ----
+  var sh = $(".sh"), mb = $(".menu-btn");
+  if (sh && mb) {
+    mb.addEventListener("click", function () {
+      var open = sh.classList.toggle("open");
+      mb.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  // ---- kopírování ----
+  function copy(text, el) {
+    var done = function () {
+      var t = el.textContent;
+      el.textContent = "Zkopírováno ✓";
+      setTimeout(function () { el.textContent = t; }, 1600);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Zkopírujte:", text); });
+    else prompt("Zkopírujte:", text);
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-copy],[data-copy-from]");
+    if (!el) return;
+    ev.preventDefault();
+    var text = el.dataset.copy || ($(el.dataset.copyFrom) || {}).textContent || "";
+    copy(text.replace(/\s+/g, " ").trim(), el);
   });
 
-  var events = Array.prototype.slice.call(document.querySelectorAll(".ev"));
-  var years = Array.prototype.slice.call(document.querySelectorAll(".year"));
-  var navItems = Array.prototype.slice.call(document.querySelectorAll(".years-nav li[data-y]"));
-  var buttons = Array.prototype.slice.call(panel.querySelectorAll(".fbtn[data-group]"));
-  var q = document.getElementById("q");
-  var onlyNew = document.getElementById("only-new");
-  var count = document.getElementById("count");
-  var empty = document.getElementById("empty");
-  var timer;
-
-  function active(group) {
-    return buttons.filter(function (b) {
-      return b.dataset.group === group && b.getAttribute("aria-pressed") === "true";
-    }).map(function (b) { return b.dataset.key; });
-  }
-
-  function apply() {
-    var lines = active("l");
-    var allLines = lines.length === 0;
-    allBtn.setAttribute("aria-pressed", allLines ? "true" : "false");
-    var verify = active("v");
-    var needle = q.value.trim().toLowerCase();
-    var newOnly = onlyNew.getAttribute("aria-pressed") === "true";
-    var shown = 0;
-
-    events.forEach(function (ev) {
-      var v = ev.dataset.v === "otevrene" || ev.dataset.v === "pametnik" ? "neovereno" : ev.dataset.v;
-      var ok = (allLines || lines.indexOf(ev.dataset.l) !== -1) &&
-        verify.indexOf(v) !== -1 &&
-        (!newOnly || ev.dataset.dp === "ne") &&
-        (!needle || ev.dataset.s.indexOf(needle) !== -1);
-      ev.hidden = !ok;
-      if (ok) shown++;
-    });
-
-    var visible = {};
-    years.forEach(function (section) {
-      var any = section.querySelector(".ev:not([hidden])") !== null;
-      section.hidden = !any;
-      if (any) visible[section.id.slice(1)] = true;
-    });
-    navItems.forEach(function (li) { li.hidden = !visible[li.dataset.y]; });
-
-    empty.hidden = shown !== 0;
-    count.textContent = shown === events.length
-      ? "Zobrazeny všechny záznamy (" + shown + ")."
-      : "Zobrazeno " + shown + " z " + events.length + " záznamů.";
-  }
-
-  buttons.concat(onlyNew).forEach(function (b) {
+  // ---- „zobrazit další“ v epochách ----
+  $$(".more-btn[data-more]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var on = b.getAttribute("aria-pressed") === "true";
-      if (b.dataset.group === "l") {
-        buttons.forEach(function (o) { if (o.dataset.group === "l") o.setAttribute("aria-pressed", "false"); });
-        if (!on) b.setAttribute("aria-pressed", "true");
-      } else {
-        b.setAttribute("aria-pressed", on ? "false" : "true");
+      var y = b.closest(".eyear");
+      y.classList.add("show-all");
+      b.hidden = true;
+    });
+  });
+
+  // ---- skok na záznam (#id) ----
+  function openTarget() {
+    if (!location.hash || location.hash.length < 2) return;
+    var el;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!el) return;
+    var y = el.closest(".eyear");
+    if (y) { y.classList.add("show-all"); var b = $(".more-btn", y); if (b) b.hidden = true; }
+    if (el.tagName === "DETAILS") el.open = true;
+    var d = $("details", el);
+    if (el.tagName === "LI" && d) d.open = true;
+    $$(".hit").forEach(function (x) { x.classList.remove("hit"); });
+    el.classList.add("hit");
+    setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 30);
+  }
+  window.addEventListener("hashchange", openTarget);
+
+  // ---- filtrování ----
+  var box = $("[data-filter]");
+  var ctl = $("[data-filter-controls]");
+  if (box && ctl) {
+    var items = $$(".fi", box);
+    var q = $("#q", ctl);
+    var chips = $$(".chip[data-group]", ctl);
+    var all = $(".chip[data-all]", ctl);
+    var only = $(".chip[data-only]", ctl);
+    var count = $("[data-count]");
+    var empty = $("[data-empty]", box);
+    var range = null; // [od, do]
+    var typeSel = "";
+    var timer;
+
+    var pressed = function (group) {
+      return chips.filter(function (b) { return b.dataset.group === group && b.getAttribute("aria-pressed") === "true"; })
+        .map(function (b) { return b.dataset.key; });
+    };
+
+    var apply = function () {
+      var lines = pressed("l"), ver = pressed("v");
+      var needle = q ? q.value.trim().toLowerCase() : "";
+      var onlyOk = only && only.getAttribute("aria-pressed") === "true";
+      var active = !!(needle || lines.length || ver.length || onlyOk || range || typeSel);
+      if (all) all.setAttribute("aria-pressed", lines.length ? "false" : "true");
+      box.classList.toggle("filtering", active);
+      var shown = 0;
+      items.forEach(function (it) {
+        var d = it.dataset;
+        var v = d.v === "otevrene" || d.v === "pametnik" ? "neovereno" : d.v;
+        var y = +d.y;
+        var ok = (!lines.length || lines.indexOf(d.l) !== -1) &&
+          (!ver.length || ver.indexOf(v) !== -1) &&
+          (!onlyOk || d.v === "overeno") &&
+          (!range || (y >= range[0] && y <= range[1])) &&
+          (!typeSel || d.type === typeSel) &&
+          (!needle || (d.s || it._s || (it._s = it.textContent.toLowerCase())).indexOf(needle) !== -1);
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      $$(".fy", box).forEach(function (sec) {
+        sec.hidden = !$(".fi:not([hidden])", sec);
+      });
+      $$(".oyear--ban:not(.fy)", box).forEach(function (sec) { sec.hidden = active; });
+      $$(".chap", box).forEach(function (sec) { sec.hidden = active; });
+      if (box.dataset.people !== undefined) {
+        $$(".pgroup", box).forEach(function (h) {
+          var n = h.nextElementSibling, any = false;
+          while (n && !n.classList.contains("pgroup")) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+          h.hidden = !any;
+        });
       }
+      if (empty) empty.hidden = shown !== 0;
+      if (count) count.innerHTML = shown === items.length
+        ? "Zobrazeno všech <strong>" + shown + "</strong>"
+        : "Nalezeno <strong>" + shown + "</strong> z " + items.length;
+      if (window.__mapFilter) window.__mapFilter();
+    };
+
+    if (q) {
+      q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(apply, 150); });
+      if (params.get("q")) q.value = params.get("q");
+    }
+    chips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("aria-pressed") === "true";
+        if (b.dataset.group === "l") chips.forEach(function (o) { if (o.dataset.group === "l") o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+        apply();
+      });
+    });
+    if (all) all.addEventListener("click", function () {
+      chips.forEach(function (o) { if (o.dataset.group === "l") o.setAttribute("aria-pressed", "false"); });
       apply();
     });
-  });
-  allBtn.addEventListener("click", function () {
-    buttons.forEach(function (o) { if (o.dataset.group === "l") o.setAttribute("aria-pressed", "false"); });
-    apply();
+    if (only) only.addEventListener("click", function () {
+      only.setAttribute("aria-pressed", only.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+    $$("[data-reset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (q) q.value = "";
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        if (only) only.setAttribute("aria-pressed", "false");
+        setRange(null);
+        apply();
+      });
+    });
+
+    // typy míst na mapě
+    var tbtns = $$(".chip[data-type]");
+    tbtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        typeSel = b.dataset.type;
+        tbtns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        apply();
+      });
+    });
+    window.__setYearMax = function (y) { range = y ? [0, y] : null; apply(); };
+
+    // výběr období v přehledu osy
+    var rbox = $("[data-range]");
+    var rnote = $("[data-range-note]"), rreset = $("[data-range-reset]");
+    var rnoteTxt = rnote ? rnote.textContent : "";
+    function setRange(r) {
+      range = r;
+      if (!rbox) return;
+      $$("[data-y]", rbox).forEach(function (s) {
+        var y = +s.dataset.y;
+        s.className = r && y >= r[0] && y <= r[1] ? "on" : "g";
+      });
+      if (rnote) rnote.innerHTML = r ? "<strong>Zeleně</strong> vybrané období " + r[0] + (r[1] !== r[0] ? " – " + r[1] : "") + " · šrafovaně zákaz skautingu" : rnoteTxt;
+      if (rreset) rreset.hidden = !r;
+    }
+    if (rbox) {
+      var start = null;
+      var yearAt = function (ev) {
+        var t = ev.target.closest("[data-y]");
+        if (t) return +t.dataset.y;
+        var spans = $$("[data-y]", rbox), rect = rbox.getBoundingClientRect();
+        var i = Math.floor((ev.clientX - rect.left) / rect.width * spans.length);
+        i = Math.max(0, Math.min(spans.length - 1, i));
+        return +spans[i].dataset.y;
+      };
+      rbox.addEventListener("pointerdown", function (ev) { start = yearAt(ev); setRange([start, start]); ev.preventDefault(); });
+      rbox.addEventListener("pointermove", function (ev) {
+        if (start === null) return;
+        var y = yearAt(ev);
+        setRange([Math.min(start, y), Math.max(start, y)]);
+      });
+      document.addEventListener("pointerup", function () {
+        if (start === null) return;
+        start = null;
+        apply();
+        var first = $(".fi:not([hidden])", box);
+        if (first) first.closest(".fy").scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+      if (rreset) rreset.addEventListener("click", function () { setRange(null); apply(); });
+    }
+
+    // řazení osobností
+    var list = $("[data-list]", box);
+    $$(".chip[data-sort]", ctl).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".chip[data-sort]", ctl).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        var mode = b.dataset.sort;
+        var heads = $$(".pgroup", list);
+        if (mode === "doba") {
+          if (list._orig) { list.innerHTML = ""; list._orig.forEach(function (n) { list.appendChild(n); }); }
+        } else {
+          if (!list._orig) list._orig = Array.prototype.slice.call(list.children);
+          var rows = $$(".prow", list);
+          rows.sort(function (a, c) {
+            return mode === "abc" ? a.dataset.name.localeCompare(c.dataset.name, "cs") : (+c.dataset.n - +a.dataset.n);
+          });
+          heads.forEach(function (h) { h.remove(); });
+          rows.forEach(function (r) { list.appendChild(r); });
+        }
+        apply();
+      });
+    });
+
+    if (q && q.value) apply(); else if (count) apply();
+  }
+
+  // ---- formuláře, které ještě nemají Apps Script ----
+  $$("form[data-wip]").forEach(function (f) {
+    f.addEventListener("submit", function (ev) {
+      if (f.action.indexOf("APPS_SCRIPT_ID") === -1 && f.action.indexOf("%5BAPPS_SCRIPT_ID%5D") === -1) return;
+      ev.preventDefault();
+      var lines = [];
+      $$("input,textarea,select", f).forEach(function (el) {
+        if (!el.name || el.name === "web" || el.name === "souhlas") return;
+        if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+        if (!el.value) return;
+        var lab = el.closest("label");
+        var name = lab ? lab.childNodes[0].textContent.trim() : el.name;
+        lines.push(name + ": " + el.value);
+      });
+      var mail = "lukas.koula@skaut.cz";
+      var href = "mailto:" + mail + "?subject=" + encodeURIComponent("Ve jménu lilie – zpráva z webu") + "&body=" + encodeURIComponent(lines.join("\n"));
+      var msg = $("[data-msg]", f);
+      msg.hidden = false;
+      msg.innerHTML = "Formulář ještě nezvládá odesílat – zprovozňujeme ho. Vaši zprávu jsme připravili do e-mailu: <a href=\"" + href + "\">otevřít e-mail s vyplněným textem</a> (nebo napište na " + mail + ").";
+      msg.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
   });
 
-  q.addEventListener("input", function () {
-    clearTimeout(timer);
-    timer = setTimeout(apply, 150);
-  });
+  // ---- doplnit: odkud uživatel přišel ----
+  var ref = $("[data-ref]");
+  if (ref) {
+    var z = params.get("z"), o = params.get("o"), ep = params.get("ep");
+    var t = $("[data-ref-t]"), hid = $("input[name=zaznam]");
+    if (z && /^e[\d-]+$/.test(z)) {
+      var p = z.slice(1).split("-");
+      var d = p.length >= 3 ? +p[2] + ". " + +p[1] + ". " + p[0] : p.join("/");
+      t.innerHTML = "záznam z " + d + " – <a href=\"osa.html#" + z + "\">zobrazit na časové ose</a>";
+      hid.value = z; ref.hidden = false;
+    } else if (o && /^[a-z0-9-]+$/.test(o)) {
+      t.innerHTML = "medailon osobnosti – <a href=\"osobnost-" + o + ".html\">zobrazit</a>";
+      hid.value = "osobnost:" + o; ref.hidden = false;
+      var r2 = $("input[name=typ][value=vzpominka]"); if (r2) r2.checked = true;
+    } else if (ep && /^\d$/.test(ep)) {
+      t.textContent = "doplnění k epoše č. " + ep;
+      hid.value = "epocha:" + ep; ref.hidden = false;
+      var r3 = $("input[name=typ][value=udalost]"); if (r3) r3.checked = true;
+    }
+  }
 
-  document.getElementById("reset").addEventListener("click", function () {
-    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.group === "l" ? "false" : "true"); });
-    onlyNew.setAttribute("aria-pressed", "false");
-    q.value = "";
-    apply();
-  });
-
-  var params = new URLSearchParams(location.search);
-  if (params.get("q")) { q.value = params.get("q"); more.hidden = false; moreBtn.setAttribute("aria-expanded", "true"); }
-  var pr = params.get("proud");
-  if (pr) buttons.forEach(function (b) { if (b.dataset.group === "l" && b.dataset.key === pr) b.setAttribute("aria-pressed", "true"); });
-  apply();
+  openTarget();
 })();

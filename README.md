@@ -1,6 +1,6 @@
 # Skauting v Liberci – časová osa
 
-Pracovní časová osa skautingu v Liberci a okolí (1913–1939). Statický web bez frameworku: Python skript sestaví z tabulky v Markdownu jeden HTML soubor.
+Časová osa skautingu v Liberci a okolí od roku 1911 do dneška – web „Ve jménu lilie“. Statický web bez frameworku: Python skript sestaví stránky z tabulky v Markdownu.
 
 ## Data
 
@@ -10,14 +10,15 @@ Pracovní časová osa skautingu v Liberci a okolí (1913–1939). Statický web
 ## Sestavení
 
 ```bash
-python3 build.py                 # staging: dist/index.html + robots.txt (noindex)
-PRODUCTION=1 python3 build.py    # produkce: bez noindex
-python3 build.py --data "Časová osa – události.md" --out "Časová osa.html" --no-robots   # lokální náhled v trezoru
+python3 build.py                 # staging do dist/ (noindex + robots.txt Disallow)
+PRODUCTION=1 python3 build.py    # produkce bez noindex
 ```
 
-Zdrojáky jsou v `src/` (`home.html` úvod s obdobími, `osa.html` celá osa, `styles.css`, `app.js`); build je vloží do jednoho souboru a vedle něj zkopíruje `src/img/` (WebP 700 a 1400 px) a `src/fonts/` (Barlow, self-hosted). Období na úvodu (`periods`), milníky s velkým blokem, obrázky a kapitoly se nastavují v `src/featured.json` – klíčem je datum řádku z tabulky.
+Build vygeneruje celý web do `dist/`: úvod (`index.html`), časovou osu (`osa.html`), rozcestník a stránky epoch (`epochy.html`, `epocha-*.html`), příběhy, osobnosti s vlastní stránkou pro každou osobu (`osobnost-*.html`), mapu, zdroje, formulář Doplnit a Kontakt. Vzhled je podle návrhu z 12/2026 (Design canvas „Ve jménu lilie – návrh webu“).
 
-Náhled v trezoru bez kopírování obrázků: `--asset-base https://sonyx9.github.io/skaut-osa/`. Všechny události jsou ve statickém HTML, JavaScript jen filtruje.
+Zdrojáky jsou v `src/`: `styles.css` (celý vzhled včetně mobilu), `app.js` (filtry, rozbalování záznamů, kopírování odkazů, formuláře), `map.js` (Leaflet). Epochy, kapitoly (`periods`), milníky, obrázky, příběhy a fotky osobností se nastavují v `src/featured.json` – klíčem je datum řádku z tabulky. Všechny záznamy jsou ve statickém HTML, JavaScript jen filtruje.
+
+Formuláře (Doplnit, Kontakt) posílají na `FORM_ACTION` v `build.py` – zatím zástupná adresa Google Apps Scriptu; dokud tam je `[APPS_SCRIPT_ID]`, formulář místo odeslání nabídne předvyplněný e-mail.
 
 ## Nasazení
 

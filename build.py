@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Sestaví časovou osu z tabulky v Markdownu do jednoho statického HTML souboru.
+"""Sestaví web „Ve jménu lilie“ z tabulky v Markdownu (data/casova-osa.md) a karet osob a míst.
 
 Použití:
-    python3 build.py                                  # data/casova-osa.md -> dist/index.html (+ robots.txt)
-    python3 build.py --data "Časová osa – události.md" --out "Časová osa.html" --no-robots
+    python3 build.py                 # staging do dist/ (noindex + robots.txt Disallow)
+    PRODUCTION=1 python3 build.py    # produkce bez noindex
 
-Staging je výchozí (noindex + robots.txt Disallow). Produkční build: PRODUCTION=1.
-Všechny události jsou ve statickém HTML; JavaScript jen filtruje.
+Všechny záznamy jsou ve statickém HTML; JavaScript jen filtruje, rozbaluje a kopíruje.
 """
 import argparse
-import json
-import shutil
 import datetime
 import html
+import json
 import os
 import re
+import shutil
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
+SITE_URL = "https://sonyx9.github.io/skaut-osa/"
+EMAIL = "lukas.koula@skaut.cz"
+FORM_ACTION = "https://script.google.com/macros/s/[APPS_SCRIPT_ID]/exec"
 
 LINES = {
     "cz-svaz": "Svaz junáků-skautů",
@@ -26,24 +29,32 @@ LINES = {
     "zid": "Židovští skauti",
     "kontext": "Kontext",
 }
-SHORT = {"cz-svaz": "Junáci (Svaz)", "cz-soc": "Dělničtí skauti", "de": "Pfadfinder",
-         "zid": "Židovští skauti", "kontext": "Kontext"}
-# značky z trezoru -> (klíč, text štítku)
+SHORT = {"cz-svaz": "Junák", "de": "Pfadfinder", "cz-soc": "Dělničtí", "zid": "Židovští", "kontext": "Kontext"}
+LANE_NAMES = {"cz-svaz": "Junák (Svaz)", "de": "Pfadfinder", "cz-soc": "Dělničtí skauti", "zid": "Židovští skauti"}
 VERIFY = {
-    "✅": ("overeno", "Ověřeno v prameni"),
-    "📘": ("dp", "Převzato z DP 2021"),
-    "🤖": ("neovereno", "Neověřeno"),
-    "❓": ("otevrene", "Otevřená otázka"),
-    "🗣️": ("pametnik", "Ústní zdroj"),
-    "🗣": ("pametnik", "Ústní zdroj"),
+    "✅": ("overeno", "ověřeno", "přečteno v originále pramene"),
+    "📘": ("dp", "odborná práce", "převzato z diplomové či odborné práce"),
+    "🤖": ("neovereno", "k ověření", "strojově vytěženo, čeká na kontrolu v prameni"),
+    "❓": ("otevrene", "otevřené", "otevřená otázka, prameny si odporují nebo chybí"),
+    "🗣️": ("pametnik", "vzpomínka", "ústní zdroj – vzpomínka pamětníka"),
+    "🗣": ("pametnik", "vzpomínka", "ústní zdroj – vzpomínka pamětníka"),
 }
-DP = {"ne": "Nové proti DP", "rozpor": "Rozpor s DP"}
-MONTHS_GEN = ["", "ledna", "února", "března", "dubna", "května", "června", "července",
-              "srpna", "září", "října", "listopadu", "prosince"]
+DP = {"ne": "nové proti DP 2021", "rozpor": "rozpor s DP 2021"}
+PREC = {"událost": "událost", "tisk": "dobový tisk", "rok": "rok"}
 MONTHS_NOM = ["", "leden", "únor", "březen", "duben", "květen", "červen", "červenec",
               "srpen", "září", "říjen", "listopad", "prosinec"]
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]️?")
+Y0 = 1911
+BANS = [(1940, 1945), (1950, 1968), (1970, 1989)]  # [od, do) – Junák zakázán
+RENEW = [1945, 1968, 1989]
+CHAP_COLORS = [("#7a5230", "#f1e6d9"), ("#2a5a85", "#e1e9f2"), ("#8a6a10", "#f8eecd"),
+               ("#2f6b3f", "#e3efe6"), ("#765a14", "#f3ead2"), ("#9c3b26", "#f6e3dd")]
+PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>'
+INFO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#625d4f" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
+esc = lambda s: html.escape(str(s), quote=True)
 
+
+# ---------- data ----------
 
 def parse(path):
     rows = []
@@ -57,42 +68,17 @@ def parse(path):
         if line_key not in LINES:
             raise SystemExit(f"Neznámá linka „{line_key}“: {line[:80]}")
         rows.append(dict(date=date, precision=precision, line=line_key, text=text,
-                         source=source, verify=verify, dp=dp))
+                         source=source, verify=verify, dp=dp, y=int(date[:4])))
     rows.sort(key=lambda r: (r["date"] + "-00-00")[:10])
     return rows
 
 
-def inline_md(s):
-    """Escapuje text, převede [text](url) na odkaz a ❓ na štítek otevřené otázky."""
-    s = html.escape(s, quote=False)
-    s = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\((https?://[^)\s]+)\)",
-               r'<a href="\2" rel="noopener" target="_blank">\1</a>', s)
-    s = s.replace("❓", '<strong class="q">Otevřené:</strong>')
-    return EMOJI.sub("", s).strip()
-
-
-def human_date(r):
-    p = r["date"].split("-")
-    if len(p) == 3:
-        out = f"{int(p[2])}. {MONTHS_GEN[int(p[1])]} {p[0]}"
-    elif len(p) == 2:
-        out = f"{MONTHS_NOM[int(p[1])]} {p[0]}"
-    else:
-        out = p[0]
-    return out
-
-
-def iso(r):
-    return r["date"]
-
-
 def parse_cards(path):
     """Karty osob/míst: sekce '## Název' s odrážkami '- klíč: hodnota'."""
-    cards = []
+    cards, cur = [], None
     p = Path(path)
     if not p.exists():
         return cards
-    cur = None
     for line in p.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             cur = {"name": line[3:].strip()}
@@ -109,466 +95,996 @@ def parse_cards(path):
     return cards
 
 
+def strip_links(t):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
+
+
 def link_cards(rows, people, places):
     seen = {}
     for r in rows:
         k = seen[r["date"]] = seen.get(r["date"], 0) + 1
         r["id"] = f"e{r['date']}" + (f"-{k}" if k > 1 else "")
-        plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", r["text"])
+        plain = strip_links(r["text"])
         r["people"] = [c for c in people if c["re"].search(plain)]
         r["places"] = [c for c in places if c["re"].search(plain)]
         for c in r["people"] + r["places"]:
             c["events"].append(r)
+        r["vkey"], r["vlabel"], r["vnote"] = VERIFY.get(r["verify"], VERIFY["🤖"])
 
 
-def chips(r):
-    out = []
-    if r.get("people"):
-        out.append('<span class="ev__rel-k">Osoby:</span> ' + ", ".join(
-            f'<a href="osobnosti.html#{c["id"]}">{html.escape(c["name"])}</a>' for c in r["people"]))
-    if r.get("places"):
-        out.append('<span class="ev__rel-k">Místa:</span> ' + ", ".join(
-            f'<a href="mapa.html#{c["id"]}">{html.escape(c["name"])}</a>' for c in r["places"]))
-    return f'<p class="ev__rel">{" · ".join(out)}</p>' if out else ""
+def inline_md(s):
+    """Escapuje text, převede [text](url) na odkaz a ❓ na štítek otevřené otázky."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\((https?://[^)\s]+)\)",
+               r'<a href="\2" rel="noopener" target="_blank">\1</a>', s)
+    s = s.replace("❓", '<strong class="q">Otevřené:</strong>')
+    return EMOJI.sub("", s).strip()
 
 
-def event_list(c):
-    lis = []
-    for r in c["events"]:
-        txt = inline_md(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", r["text"]))
-        lis.append(f'<li><a href="osa.html#{r["id"]}"><time datetime="{iso(r)}">{human_date(r)}</time></a> {txt}</li>')
-    n = len(lis)
-    if not n:
-        return '<p class="card__none">V časové ose zatím žádný záznam.</p>'
-    word = "záznam" if n == 1 else "záznamy" if n < 5 else "záznamů"
-    return f'<details class="card__events"><summary>V časové ose: {n} {word}</summary><ol>{"".join(lis)}</ol></details>'
+def summary_text(t, n=280):
+    """Text do řádku: bez otevřených otázek, zkrácený. Vrací (html, zkráceno?)."""
+    main = t.split("❓")[0].strip().rstrip("(").strip()
+    cut = main != t.strip()
+    plain = strip_links(main)
+    if len(plain) > n:
+        plain = plain[:n].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
+        return html.escape(EMOJI.sub("", plain).strip(), quote=False), True
+    return inline_md(main), cut
 
 
-def card_html(c, kind):
-    line = c.get("proud", "kontext")
-    meta = []
-    if c.get("přezdívka"):
-        meta.append(f'„{html.escape(c["přezdívka"])}“')
-    if c.get("období"):
-        meta.append(html.escape(c["období"]))
-    if kind == "place" and c.get("přesnost"):
-        meta.append("poloha: " + html.escape(c["přesnost"]))
-    role = c.get("role") or c.get("typ", "")
-    return (f'<article class="card" id="{c["id"]}" data-l="{line}">'
-            f'<p class="card__kicker"><span class="dot" data-l="{line}" aria-hidden="true"></span>{LINES.get(line, line)}'
-            f'{" · " + html.escape(role) if role else ""}</p>'
-            f'<h2 class="card__name">{html.escape(c["name"])}</h2>'
-            f'<p class="card__meta">{" · ".join(meta)}</p>'
-            f'<p class="card__desc">{inline_md(c.get("popis", ""))}</p>{event_list(c)}</article>')
-
-
-def render_page(tpl, header, css, robots_meta, base, title, desc, lead, main, foot, script="", extra=""):
-    return (tpl.replace("{{ROBOTS}}", robots_meta).replace("{{TITLE}}", html.escape(title))
-            .replace("{{DESC}}", html.escape(desc)).replace("{{LEAD}}", lead)
-            .replace("{{EXTRA_HEAD}}", extra).replace("{{CSS}}", css).replace("{{HEADER}}", header)
-            .replace("{{MAIN}}", main).replace("{{FOOT}}", foot).replace("{{SCRIPT}}", script)
-            .replace("{{BASE}}", base).replace("{{DATE}}", datetime.date.today().strftime("%-d. %-m. %Y")))
-
-
-def picture(fe, name, sizes, cls="", lazy=True, base=""):
-    im = fe["images"][name]
-    load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return (f'<img class="{cls}" src="{base}img/{name}-1400.webp" '
-            f'srcset="{base}img/{name}-700.webp 700w, {base}img/{name}-1400.webp 1400w" sizes="{sizes}" '
-            f'width="{im["w"]}" height="{im["h"]}" alt="{html.escape(im["alt"])}"{load}>')
-
-
-def extras(f):
-    out = ""
-    if f.get("program"):
-        items = "".join(f"<li>{html.escape(i)}</li>" for i in f["program"])
-        out += (f'<div class="feat__prog"><p class="feat__prog-h">{html.escape(f.get("program_title", "Program"))}</p>'
-                f'<ol>{items}</ol></div>')
-    if f.get("quote"):
-        out += (f'<blockquote class="feat__quote"><p>„{html.escape(f["quote"])}“</p>'
-                f'<footer>{html.escape(f.get("quote_src", ""))}</footer></blockquote>')
-    return out
+def date_short(r):
+    p = r["date"].split("-")
+    if len(p) == 3:
+        return f"{int(p[2])}. {int(p[1])}. {p[0]}"
+    if len(p) == 2:
+        return f"{MONTHS_NOM[int(p[1])]} {p[0]}"
+    return p[0]
 
 
 def short_text(t, n=190):
-    t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
-    t = re.sub(r"❓.*$", "", t).strip()
+    t = re.sub(r"❓.*$", "", strip_links(t)).strip()
+    t = EMOJI.sub("", t).strip()
     if len(t) <= n:
         return t
-    cut = t[:n].rsplit(" ", 1)[0].rstrip(",;:–- ")
-    return cut + "…"
+    return t[:n].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
 
 
-def short_src(source):
+def short_src(source, n=60):
     m = re.search(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", source)
-    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", source)
-    name = re.split(r"[,(·]", plain)[0].strip()
-    if len(name) > 40:
-        name = name[:38].rsplit(" ", 1)[0] + "…"
+    plain = EMOJI.sub("", strip_links(source)).strip()
+    name = plain if len(plain) <= n else plain[:n].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
     if m:
-        return f'<a href="{html.escape(m.group(2))}" rel="noopener" target="_blank">{html.escape(name)}</a>'
-    return html.escape(name)
+        return f'<a href="{esc(m.group(2))}" rel="noopener" target="_blank">{esc(name)}</a>'
+    return esc(name)
 
 
-def feature_for(r, fe):
-    f = fe["features"].get(r["date"])
-    if f and (not f.get("match") or f["match"] in r["text"]):
-        return f
-    return None
-
-
-PREC = {"událost": "událost", "tisk": "zpráva v tisku", "rok": "rok"}
-
-
-def src_button(source):
+def src_url(source):
     m = re.search(r"\]\((https?://[^)\s]+)\)", source)
     if not m:
-        return ""
+        return None, None
     url = m.group(1)
     if "kramerius" in url or "ceskadigitalniknihovna" in url:
-        label = "Zdroj v Krameriu"
+        label = "Otevřít v Krameriu"
     elif "ndk.cz" in url:
-        label = "Zdroj v NDK"
+        label = "Otevřít v NDK"
     elif "mzk.cz" in url:
-        label = "Zdroj v MZK"
+        label = "Otevřít v MZK"
     else:
         label = "Otevřít zdroj"
-    return f'<a class="btn-src" href="{html.escape(url)}" rel="noopener" target="_blank">{label}</a>'
+    return url, label
 
 
-def render_event(r, fe, side, base):
-    vkey, vlabel = VERIFY.get(r["verify"], ("neovereno", "Neověřeno"))
-    tags = [f'<span class="tag tag--{vkey}"><svg aria-hidden="true"><use href="#i-{vkey}"/></svg>{vlabel}</span>']
-    if r["dp"] in DP:
-        tags.append(f'<span class="tag tag--dp-{r["dp"]}">{DP[r["dp"]]}</span>')
-    when = human_date(r)
-    if r["precision"] == "tisk":
-        when_note = '<span class="when-note">datum zprávy v tisku</span>'
-    elif r["precision"] == "rok":
-        when_note = '<span class="when-note">přesné datum neznámé</span>'
-    else:
-        when_note = ""
-    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", f'{when} {r["text"]} {r["source"]}')
-    search = html.escape(EMOJI.sub("", plain).lower(), quote=True)
-    attrs = (f'data-l="{r["line"]}" data-v="{vkey}" data-dp="{html.escape(r["dp"])}" data-s="{search}"')
-    dot = f'<span class="dot" data-l="{r["line"]}" aria-hidden="true"></span>'
-    f = feature_for(r, fe)
-    if f:
-        fig = ""
-        if f.get("img"):
-            fig = (f'<figure class="feat__fig">{picture(fe, f["img"], "(min-width: 900px) 540px, 100vw", base=base)}'
-                   f'<figcaption>{html.escape(fe["images"][f["img"]].get("credit", fe["credit"]))}</figcaption></figure>')
-        cls = "feat" + (" feat--img" if fig else " feat--text") + (" feat--rev" if side else "")
-        return (f'<li id="{r["id"]}" class="ev ev--{r["precision"]} {cls}" {attrs}>{fig}<div class="feat__body">'
-                f'<p class="feat__kicker" data-l="{r["line"]}">{dot}{LINES[r["line"]]} · {PREC.get(r["precision"], r["precision"])}</p>'
-                f'<h3 class="feat__date"><time datetime="{iso(r)}">{when}</time></h3>'
-                f'<p class="ev__text">{inline_md(r["text"])}</p>{extras(f)}'
-                f'<p class="feat__actions">{src_button(r["source"])}{"".join(tags)}</p>'
-                f'<p class="ev__src"><span>Zdroj:</span> {inline_md(r["source"])}</p>{chips(r)}</div></li>')
-    return (f'<li id="{r["id"]}" class="ev ev--{r["precision"]}" {attrs}>'
-            f'<p class="ev__meta">{dot}<time datetime="{iso(r)}">{when}</time>{when_note}</p>'
-            f'<div class="ev__main"><p class="ev__text">{inline_md(r["text"])}</p>'
-            f'<p class="ev__tags">{"".join(tags)}</p>{chips(r)}</div>'
-            f'<p class="ev__src">{inline_md(r["source"])}</p></li>')
+def pct(y, y1):
+    return (y - Y0) / (y1 - Y0 + 1) * 100
 
 
-def build(data, out, robots, production, base="", people_path=None, places_path=None):
-    rows = parse(data)
-    people = parse_cards(people_path or ROOT / "data" / "osobnosti.md")
-    places = parse_cards(places_path or ROOT / "data" / "mista.md")
-    link_cards(rows, people, places)
-    fe = json.loads((ROOT / "src" / "featured.json").read_text(encoding="utf-8"))
-    chapters = fe["chapters"]
-    years = {}
-    for r in rows:
-        years.setdefault(r["date"][:4], []).append(r)
+def plural(n, one, few, many):
+    return one if n == 1 else few if 1 < n < 5 else many
 
-    year_nav = "".join(f'<li data-y="{y}"><a href="#r{y}">{y}</a></li>' for y in years)
-    periods = fe.get("periods", [])
-    def prange(p):
-        return p.get("start", str(p["from"])), p.get("end", str(p["to"] + 1))
-    def prows(p):
-        a, b = prange(p)
-        return [r for r in rows if a <= r["date"] < b]
-    def pyears(p):
-        return sorted({r["date"][:4] for r in prows(p)})
-    def bubble(p, href):
-        dark = " bubble--dark" if p.get("dark") else ""
-        lab = str(p["from"]) if p["from"] == p["to"] else f'{p["from"]}–{str(p["to"])[2:]}'
-        return (f'<li data-p="{p["from"]}"><a class="bubble{dark}" href="{href}">'
-                f'<span class="bubble__y">{lab}</span><span class="bubble__l">{html.escape(p["label"])}</span></a></li>')
-    period_nav_osa = "".join(bubble(p, f'#r{pyears(p)[0]}') for p in periods if pyears(p))
-    by_date = {}
-    for r in rows:
-        by_date.setdefault(r["date"], r)
 
-    def period_blocks(eraps):
-        blocks = []
-        for i, p in enumerate(eraps):
-            pool_all = prows(p)
-            if not pool_all:
+def is_ban(y):
+    return any(a <= y < b for a, b in BANS)
+
+
+# ---------- stavba ----------
+
+class Site:
+    def __init__(self, data, people_path, places_path, production):
+        self.rows = parse(data)
+        self.people = parse_cards(people_path)
+        self.places = parse_cards(places_path)
+        link_cards(self.rows, self.people, self.places)
+        self.fe = json.loads((ROOT / "src" / "featured.json").read_text(encoding="utf-8"))
+        self.production = production
+        self.today = datetime.date.today()
+        self.y1 = max(self.today.year, self.rows[-1]["y"])
+        self.by_date = {}
+        for r in self.rows:
+            self.by_date.setdefault(r["date"], r)
+        self.counts = {}
+        for r in self.rows:
+            self.counts[r["y"]] = self.counts.get(r["y"], 0) + 1
+        self.periods = self.fe.get("periods", [])
+        self.eras = []
+        for i, er in enumerate(self.fe["eras"], 1):
+            eps = [p for p in self.periods if p.get("era", 1) == i]
+            erows = [x for p in eps for x in self.prows(p)]
+            to = self.y1 if er["to"] == "dnes" else int(er["to"])
+            self.eras.append(dict(er, n=i, periods=eps, rows=erows, y_from=int(er["from"]), y_to=to,
+                                  label=f'{er["from"]} – {er["to"]}'))
+        self.era_of = {}
+        for e in self.eras:
+            for r in e["rows"]:
+                self.era_of[r["id"]] = e
+        self.features = {}
+        for d, f in self.fe.get("features", {}).items():
+            r = self.find(d, f.get("match"))
+            if r:
+                self.features[r["id"]] = f
+
+    def find(self, date, match=None):
+        for r in self.rows:
+            if r["date"] == date and (not match or match in r["text"]):
+                return r
+        return None
+
+    def prows(self, p):
+        a = p.get("start", str(p["from"]))
+        b = p.get("end", str(p["to"] + 1))
+        return [r for r in self.rows if a <= r["date"] < b]
+
+    # ----- obrázky -----
+    def img(self, name, sizes, cls="", lazy=True, alt=None):
+        im = self.fe["images"][name]
+        load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+        return (f'<img class="{cls}" src="img/{name}-1400.webp" srcset="img/{name}-700.webp 700w, img/{name}-1400.webp 1400w" '
+                f'sizes="{sizes}" width="{im["w"]}" height="{im["h"]}" alt="{esc(alt if alt is not None else im["alt"])}"{load}>')
+
+    def credit(self, name):
+        return self.fe["images"][name].get("credit", self.fe["credit"])
+
+    # ----- společné kousky -----
+    def badge(self, r):
+        return f'<span class="badge badge--{r["vkey"]}" title="{esc(r["vnote"])}">{r["vlabel"]}</span>'
+
+    def upr(self, r):
+        return f'<a class="upr" href="doplnit.html?z={r["id"]}" aria-label="Upřesnit záznam {esc(date_short(r))}">{PEN}Upřesnit</a>'
+
+    def extras(self, f):
+        out = ""
+        if f.get("program"):
+            out += (f'<div class="prog"><p>{esc(f.get("program_title", "Program"))}</p><ol>'
+                    + "".join(f"<li>{esc(i)}</li>" for i in f["program"]) + "</ol></div>")
+        if f.get("quote"):
+            out += f'<blockquote class="quote"><p>„{esc(f["quote"])}“</p><footer>{esc(f.get("quote_src", ""))}</footer></blockquote>'
+        return out
+
+    def rec_more(self, r, with_img=True, full=False):
+        """Rozbalený detail záznamu: zdroj, ověření, vazby, akce."""
+        parts = [f'<p class="rec__full">{inline_md(r["text"])}</p>'] if full else []
+        parts += [f'<p><strong>Zdroj:</strong> {inline_md(r["source"])}</p>',
+                 f'<p><strong>Ověření:</strong> {r["vlabel"]} – {esc(r["vnote"])}'
+                 + (f' · <span class="tag-dp">{DP[r["dp"]]}</span>' if r["dp"] in DP else "") + "</p>"]
+        if r["precision"] == "tisk":
+            parts.append('<p class="muted">Datum je datum zprávy v tisku, událost mohla proběhnout o něco dřív.</p>')
+        elif r["precision"] == "rok":
+            parts.append('<p class="muted">Přesné datum neznáme.</p>')
+        rel = []
+        if r["people"]:
+            rel.append("<strong>Osoby:</strong> " + ", ".join(
+                f'<a href="osobnost-{c["id"]}.html">{esc(c["name"])}</a>' for c in r["people"]))
+        if r["places"]:
+            rel.append("<strong>Místa:</strong> " + ", ".join(
+                f'<a href="mapa.html#{c["id"]}">{esc(c["name"])}</a>' for c in r["places"]))
+        if rel:
+            parts.append("<p>" + " · ".join(rel) + "</p>")
+        f = self.features.get(r["id"])
+        if f and with_img:
+            if f.get("img"):
+                parts.append(f'<figure>{self.img(f["img"], "(min-width: 900px) 540px, 100vw")}'
+                             f'<figcaption class="fig-cap" style="color:#625d4f">{esc(self.credit(f["img"]))}</figcaption></figure>')
+            parts.append(self.extras(f))
+        url, label = src_url(r["source"])
+        acts = (f'<a class="pri" href="{esc(url)}" rel="noopener" target="_blank">{label}</a>' if url else "")
+        acts += f'<a href="doplnit.html?z={r["id"]}">Doplnit / opravit</a>'
+        acts += f'<a class="plain copy" href="osa.html#{r["id"]}" data-copy="{SITE_URL}osa.html#{r["id"]}">Kopírovat odkaz</a>'
+        e = self.era_of.get(r["id"])
+        if e:
+            acts += f'<a class="plain" href="{e["href"]}#{r["id"]}">V epoše {e["label"]}</a>'
+        parts.append(f'<div class="rec__acts">{acts}</div>')
+        return f'<div class="rec__more">{"".join(parts)}</div>'
+
+    def search_attr(self, r):
+        plain = strip_links(f'{date_short(r)} {r["text"]} {r["source"]}')
+        return esc(EMOJI.sub("", plain).lower())
+
+    def data_attrs(self, r):
+        return (f'data-l="{r["line"]}" data-v="{r["vkey"]}" data-y="{r["y"]}" '
+                f'data-p="{r["precision"]}"')
+
+    def mini(self, lo=None, hi=None, h=34, cls="mini__bars", href="index.html#osa"):
+        mx = max(self.counts.values())
+        spans = []
+        for y in range(Y0, self.y1 + 1):
+            c = self.counts.get(y, 0)
+            on = lo is not None and lo <= y <= hi
+            spans.append(f'<span{" class=on" if on else ""} style="height:{max(2, round(c / mx * h)) if c else 0}px"></span>')
+        return f'<a class="{cls}" href="{href}" aria-label="Celá osa {Y0}–{self.y1}">{"".join(spans)}</a>'
+
+    def bans(self, cls="ban"):
+        return "".join(f'<span class="{cls} bars__ban" style="left:{pct(a, self.y1):.2f}%;width:{pct(b, self.y1) - pct(a, self.y1):.2f}%"></span>'
+                       for a, b in BANS)
+
+    def ticks(self, years=(1911, 1920, 1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010)):
+        ys = list(years) + [self.y1]
+        return '<div class="ticks" aria-hidden="true">' + "".join(
+            f'<span{" class=tm" if y in (1911, 1940, 1970, 2000, self.y1) else ""} style="left:{pct(y, self.y1):.2f}%">{y}</span>' for y in ys) + "</div>"
+
+    # ----- stránka -----
+    def page(self, name, title, desc, body, cur="", script="", head=""):
+        robots = "" if self.production else '<meta name="robots" content="noindex, nofollow">\n'
+        full = title if title.startswith("Historie skautingu") else f"{title} – Ve jménu lilie"
+        doc = f"""<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{robots}<title>{esc(full)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="{esc(full)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/memoriae-loci.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="stylesheet" href="styles.css?v={self.ver}">
+{head}<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+{self.header(cur)}
+<main id="obsah">
+{body}
+</main>
+{self.footer()}
+<script src="app.js?v={self.ver}"></script>
+{script}</body>
+</html>
+"""
+        if "{{" in doc:
+            raise SystemExit(f"{name}: zůstal nenahrazený zástupný text.")
+        (self.out / name).write_text(doc, encoding="utf-8")
+        self.pages.append(name)
+
+    def header(self, cur):
+        items = [("osa", "Časová osa", "osa.html"), ("epochy", "Epochy", "epochy.html"), ("pribehy", "Příběhy", "pribehy.html"),
+                 ("osobnosti", "Osobnosti", "osobnosti.html"), ("mapa", "Mapa míst", "mapa.html"), ("zdroje", "Zdroje", "zdroje.html")]
+        nav = "".join(f'<a href="{h}"{" aria-current=page" if k == cur else ""}>{t}</a>' for k, t, h in items)
+        return f"""<header class="sh">
+<div class="sh__in">
+<a class="brand" href="index.html"><img src="img/memoriae-loci.svg" alt="Memoriae Loci" width="40" height="42"><span class="brand__t"><span class="brand__n">Ve jménu lilie</span><span class="brand__s">Skauting v Liberci od roku {Y0} do roku {self.y1}</span></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1d1b" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav class="nav" id="nav" aria-label="Hlavní menu">{nav}<a class="nav__cta" href="doplnit.html"{" aria-current=page" if cur == "doplnit" else ""}>Doplnit</a></nav>
+</div>
+</header>"""
+
+    def footer(self):
+        eps = "".join(f'<li><a href="{e["href"]}"><b>{e["from"]}–{e["to"]}</b><span>{esc(e.get("short", e["title"]))}</span></a></li>' for e in self.eras)
+        mx = max(self.counts.values())
+        band = "".join(f'<span style="height:{max(2, round(self.counts.get(y, 0) / mx * 40)) if self.counts.get(y) else 0}px"></span>'
+                       for y in range(Y0, self.y1 + 1))
+        bans = "".join(f'<span class="ban" style="left:{pct(a, self.y1):.2f}%;width:{pct(b, self.y1) - pct(a, self.y1):.2f}%"></span>' for a, b in BANS)
+        return f"""<footer class="sf">
+<section class="sf__cta"><div class="sf__cta-in">
+<div><h2>Víte víc?</h2><p>Máte fotky, kroniku oddílu, výtisk Neptun Times nebo vzpomínky na liberecký skauting? Každé doplnění projde ověřením a dostane zdroj.</p></div>
+<div class="sf__cta-b"><a class="btn" href="doplnit.html">Doplnit nebo upřesnit</a><div class="sf__mail"><a class="btn btn--o" href="mailto:{EMAIL}">Napsat e-mail</a><span>{EMAIL}</span></div></div>
+</div></section>
+<section class="sf__main"><div class="sf__in">
+<div class="sf__grid">
+<div class="sf__about">
+<a class="brand" href="index.html"><img src="img/memoriae-loci.svg" alt="Memoriae Loci" width="44" height="46"><span class="brand__t"><span class="brand__n">Ve jménu lilie</span><span class="brand__s">Skauting v Liberci od roku {Y0} do roku {self.y1}</span></span></a>
+<p>Časová osa vzniká za podpory Krajské rady Junáka Libereckého kraje a Memoriae Loci, z. ú.</p>
+<p>Autor: Mgr. Lukáš Koula – Soník, skaut střediska Mustang Liberec od roku 1996 a člen Krajské rady Junáka.</p>
+</div>
+<nav aria-label="Epochy"><h3>Epochy</h3><ul class="sf__ep">{eps}</ul></nav>
+<nav aria-label="Procházet"><h3>Procházet</h3><ul>
+<li><a href="osa.html">Celá časová osa</a></li><li><a href="pribehy.html">Příběhy</a></li><li><a href="osobnosti.html">Osobnosti</a></li>
+<li><a href="mapa.html">Mapa míst</a></li><li><a href="zdroje.html#metodika">Jak osu tvoříme</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+<div><h3>Značky ověření</h3><ul class="sf__marks">
+<li><span class="badge badge--overeno">ověřeno</span><span>přečteno v originále</span></li>
+<li><span class="badge badge--dp">odborná práce</span><span>převzato z diplomové či odborné práce</span></li>
+<li><span class="badge badge--neovereno">k ověření</span><span>čeká na kontrolu ve zdroji</span></li></ul></div>
+</div>
+<div class="sf__band" aria-hidden="true">{bans}<div class="sf__band-row">{band}</div></div>
+<div class="sf__bottom">
+<div><span style="color:#e3dfd4"><strong>Provozovatel:</strong> Memoriae Loci, z. ú. · Mlýnská 602/31, 460 01 Liberec · IČO 21168415</span>
+<span>Zapsáno v rejstříku ústavů u Krajského soudu v Ústí nad Labem, sp. zn. U 257</span>
+<span>© {self.today.year} Memoriae Loci, z. ú. · Web vytvořil Lukáš Koula · {len(self.rows)} událostí · sestaveno {self.today.day}. {self.today.month}. {self.today.year}</span></div>
+<span class="sf__links"><a href="kontakt.html">Kontakt</a><a href="kontakt.html#osobni-udaje">Ochrana osobních údajů</a><a href="#obsah">Nahoru ↑</a></span>
+</div>
+</div></section>
+</footer>"""
+
+    # ===== Úvod =====
+    def build_home(self):
+        fe, y1 = self.fe, self.y1
+        h = fe["home"]
+        stats = (f'<dl class="stats"><div><dt>událostí</dt><dd>{len(self.rows)}</dd></div><div><dt>epoch</dt><dd>{len(self.eras)}</dd></div>'
+                 f'<div><dt>zákazy</dt><dd>{len(BANS)}</dd></div><div><dt>proudy skautingu</dt><dd>4</dd></div></dl>')
+        hero = f"""<div class="wrap wrap--n"><section class="hero">
+<div><p class="kicker">{Y0} – dnes</p><h1>Historie skautingu<br>v Liberci</h1>
+<p class="hero__lead">{y1 - Y0 + 1 - 1} let libereckého skautingu – od Pfadfinderů barona Liebiega přes tři zákazy až po dnešní střediska. Každý záznam má dohledatelný zdroj.</p>{stats}</div>
+<div class="hero__pics"><figure class="hero__main">{self.img(h["hero"], "(min-width: 900px) 560px, 100vw", lazy=False)}</figure>
+{self.img(h["small"][0], "200px", "hero__s1")}{self.img(h["small"][1], "200px", "hero__s2")}
+<span class="hero__tag">{esc(h["hero_tag"])}</span></div>
+</section></div>"""
+        # přehled
+        mx = max(self.counts.values())
+        bars = []
+        for y in range(Y0, y1 + 1):
+            c = self.counts.get(y, 0)
+            hh = max(3, round(c / mx * 130)) if c else 0
+            lab = f"{y}: {c} {plural(c, 'záznam', 'záznamy', 'záznamů')}"
+            if c:
+                bars.append(f'<a href="osa.html#r{y}" title="{lab}" aria-label="{lab}" style="height:{hh}px"></a>')
+            else:
+                bars.append(f'<span class="z" style="height:0"></span>')
+        flags = ""
+        for (a, b), ob in zip(BANS, RENEW):
+            flags += f'<span class="flag flag--ban" style="left:{pct(a, y1):.2f}%">▼ zákaz {a}</span>'
+            flags += f'<span class="obl" style="left:{pct(ob, y1):.2f}%"></span><span class="flag flag--ob" style="left:{pct(ob, y1):.2f}%">▲ obnova {ob}</span>'
+        strip = ""
+        for e in self.eras:
+            span = e["y_to"] - e["y_from"] + (1 if e["n"] == len(self.eras) else 0)
+            lab = e["label"] if span > 9 else f'{str(e["from"])[2:]}–{str(e["to"])[2:]}'
+            sub = f'{esc(e.get("short", ""))} · {len(e["rows"])}' if span > 9 else str(len(e["rows"]))
+            strip += f'<a href="{e["href"]}" style="flex:{max(span, 6)} 1 0"><b>{lab}</b><span>{sub}</span></a>'
+        lanes = ""
+        for k, nm in LANE_NAMES.items():
+            ys = [r["y"] for r in self.rows if r["line"] == k]
+            if not ys:
                 continue
-            ys = pyears(p)
-            r = by_date.get(p["date"])
+            a, b = min(ys), (y1 + 1 if k == "cz-svaz" else max(ys) + 1)
+            segs = ""
+            if k == "cz-svaz":
+                cur = a
+                for ba, bb in BANS:
+                    if ba > cur:
+                        segs += f'<span style="left:{pct(cur, y1):.2f}%;width:{pct(ba, y1) - pct(cur, y1):.2f}%;background:#2f6b3f"></span>'
+                    segs += f'<span class="banl" style="left:{pct(ba, y1):.2f}%;width:{pct(bb, y1) - pct(ba, y1):.2f}%"></span>'
+                    cur = bb
+                segs += f'<span style="left:{pct(cur, y1):.2f}%;width:{pct(b, y1) - pct(cur, y1):.2f}%;background:#2f6b3f"></span>'
+            else:
+                segs = f'<span style="left:{pct(a, y1):.2f}%;width:{pct(b, y1) - pct(a, y1):.2f}%;background:var(--l-{k})"></span>'
+            lanes += f'<div class="lane"><span>{nm}</span><div class="lane__t" style="height:{12 if k == "cz-svaz" else 10}px">{segs}</div></div>'
+        overview = f"""<section class="overview" id="osa"><div class="wrap wrap--n">
+<div class="sec-head" style="margin-bottom:28px"><div><p class="kicker">Celá osa na jeden pohled</p><h2 class="h2">{y1 - Y0} let v jednom pruhu</h2></div>
+<div class="legend"><span><span style="width:10px;height:22px;background:#1d1d1b"></span>počet záznamů v roce</span><span><span class="ban" style="width:28px;height:22px;border:1px solid #8a8270"></span>Junák zakázán</span><span><span style="width:4px;height:22px;background:#f2c94c"></span>obnova Junáka</span></div></div>
+<div class="overview__box">
+<div class="bars" style="height:196px">{self.bans()}{flags}<div class="bars__row" style="height:140px">{"".join(bars)}</div></div>
+{self.ticks()}
+<div class="eras-strip">{strip}</div>
+<div class="lanes"><p class="lanes__h">Proudy skautingu</p>{lanes}
+<p class="lanes__note">Šrafovaně: Junák je zakázán, oddíly ale fungují dál – pod hlavičkou Pionýra, TOM a TJ nebo ilegálně. Klik na sloupec otevře rok, klik na pruh epochu.</p></div>
+</div></div></section>"""
+        cards = ""
+        for e in self.eras:
+            im = e.get("card_img") or e.get("img")
+            cards += (f'<a class="era-card" href="{e["href"]}"><div class="era-card__img">{self.img(im, "(min-width: 900px) 380px, 100vw")}'
+                      f'<span class="era-card__y">{e["from"]}–{e["to"]}</span></div><div><h3>{esc(e["title"])}</h3><p>{esc(e["lead"])}</p>'
+                      f'<span class="era-card__n">{len(e["rows"])} záznamů · {len(e["periods"])} {plural(len(e["periods"]), "kapitola", "kapitoly", "kapitol")}</span>'
+                      f'<span class="link-arrow">Otevřít epochu →</span></div></a>')
+        epochs = f"""<div class="wrap wrap--n"><section style="padding:80px 0" class="era-sec">
+<div class="sec-head"><h2 class="h2">{len(self.eras)} epoch</h2><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><p class="muted" style="margin:0;max-width:440px">Každá epocha má vlastní stránku s kapitolami, rokovou navigací a kontextem doby.</p><a class="btn" href="epochy.html">Prohlédnout epochy <span class="arr">→</span></a></div></div>
+<div class="era-cards">{cards}</div></section></div>"""
+        st = self.fe["stories"]
+        pin = next(s for s in st if s.get("pinned"))
+        side = [s for s in st if s.get("home")][:2]
+        prow = self.find(pin["date"], pin.get("match"))
+        big = (f'<a class="st-big" href="osa.html#{prow["id"]}">{self.img(pin["img"], "(min-width: 900px) 560px, 100vw")}'
+               f'<span class="st-k">Vybrali jsme · {pin["years"]} · {esc(pin["meta"])}</span><h3>{esc(pin["title"])}</h3><p>{esc(pin["text"])}</p>'
+               f'<span><span class="prep">Příběh připravujeme</span></span><span class="st-go">Záznam na ose →</span></a>')
+        smalls = ""
+        for s in side:
+            r = self.find(s["date"], s.get("match"))
+            smalls += (f'<a class="st-small" href="osa.html#{r["id"]}"><span class="st-small__y">{s["date"][:4]}</span><span class="st-small__b">'
+                       f'<span class="st-small__m"><b>Připravujeme</b> · {esc(s["meta"])}</span><span class="st-small__t">{esc(s["title"])}</span>'
+                       f'<span class="st-small__p">{esc(s["text"])}</span><span class="st-go">Záznam na ose →</span></span></a>')
+        stories = f"""<section class="stories-home"><div class="wrap wrap--n">
+<div class="sec-head"><h2 class="h2">Příběhy</h2><a class="btn btn--y" href="pribehy.html">Projít všechny příběhy →</a></div>
+<div class="sh-grid">{big}<div class="st-side">{smalls}</div></div></div></section>"""
+        self.page("index.html", "Historie skautingu v Liberci – Ve jménu lilie",
+                  f"Historie skautingu v Liberci od roku {Y0}: časová osa s {len(self.rows)} záznamy, šest epoch, osobnosti, mapa míst a zdroje.",
+                  hero + overview + epochs + stories)
+
+    # ===== Epochy – rozcestník =====
+    def build_eras(self):
+        strip = "".join(f'<a href="#ep{e["n"]}" style="flex:{max(e["y_to"] - e["y_from"], 6)} 1 0">{e["from"]}–{e["to"]}</a>' for e in self.eras)
+        arts = ""
+        for e in self.eras:
+            slice_ = [self.counts.get(y, 0) for y in range(e["y_from"], e["y_to"] + 1)]
+            mx = max(slice_ + [1])
+            bars = "".join(f'<span style="height:{max(3, round(c / mx * 60)) if c else 0}px"></span>' for c in slice_)
+            rng = lambda p: str(p["from"]) if p["from"] == p["to"] else f'{p["from"]} – {p["to"]}'
+            ch = "".join(f'<li><a href="{e["href"]}#p{p["from"]}"><span>{rng(p)}</span><span>{esc(p["title"])}</span></a></li>'
+                         for p in e["periods"])
+            arts += f"""<article class="ep" id="ep{e["n"]}">
+<div class="ep__img"><a href="{e["href"]}">{self.img(e["img"], "(min-width: 900px) 360px, 100vw")}</a></div>
+<div><div class="ep__y">{e["label"]}</div><h2><a href="{e["href"]}">{esc(e["title"])}</a></h2><p class="ep__t">{esc(e["lead"])}</p><ol class="ep__ch">{ch}</ol></div>
+<div class="ep__box"><div><div class="ep__bars" aria-hidden="true">{bars}</div><div class="ep__yy"><span>{e["from"]}</span><span>{e["to"]}</span></div></div>
+<div class="ep__n"><b>{len(e["rows"])}</b><span>záznamů · {len(e["periods"])} {plural(len(e["periods"]), "kapitola", "kapitoly", "kapitol")}</span></div>
+<div class="ep__btns"><a class="btn" href="{e["href"]}">Projít epochu <span class="arr">→</span></a><a class="btn btn--o btn--sm" href="doplnit.html?ep={e["n"]}">Doplnit k epoše</a></div></div>
+</article>"""
+        body = f"""<div class="wrap"><section class="page-head"><p class="kicker">{Y0} – dnes</p><h1 class="h1">Šest epoch</h1>
+<p class="lead" style="margin-bottom:32px">Hranice epoch dělají zákazy a obnovy. Každá epocha má kapitoly – kratší úseky, ve kterých se dá číst jako v knize.</p>
+<nav class="ep-strip" aria-label="Epochy">{strip}</nav></section>
+<div style="padding-bottom:80px">{arts}</div></div>"""
+        self.page("epochy.html", "Epochy", "Šest epoch libereckého skautingu od roku 1911: hranice dělají zákazy a obnovy Junáka.", body, "epochy")
+
+    # ===== Epocha – detail =====
+    def row_html(self, r, extra=False):
+        cls = "rec fi" + (" is-extra" if extra else "")
+        note = '<small>zpráva v tisku</small>' if r["precision"] == "tisk" else ""
+        t, cut = summary_text(r["text"])
+        return (f'<details class="{cls}" id="{r["id"]}" {self.data_attrs(r)}><summary class="rec__row">'
+                f'<span class="rec__d">{date_short(r)}{note}</span><span class="dot" data-l="{r["line"]}"></span>'
+                f'<p class="rec__t">{t} <span class="tw" aria-hidden="true">{"celý text a zdroj" if cut else "zdroj"}</span></p>'
+                f'{self.badge(r)}{self.upr(r)}</summary>{self.rec_more(r, full=cut)}</details>')
+
+    def key_html(self, r, p=None):
+        f = self.features.get(r["id"], {})
+        dark = bool(p and p.get("dark"))
+        title = f.get("title") or ((p or {}).get("title") if dark else "")
+        text = r["text"]
+        imname = (p or {}).get("img") or f.get("img")
+        url, label = src_url(r["source"])
+        acts = (f'{self.badge(r)}'
+                + (f'<a href="{esc(url)}" rel="noopener" target="_blank">{label}</a>' if url else f'<span class="muted">{short_src(r["source"], 50)}</span>')
+                + f'<a href="osa.html#{r["id"]}">Na časové ose</a>{self.upr(r)}')
+        more = (f'<details class="rec" style="border:0;margin-top:8px"><summary class="muted" style="font-size:14px;font-weight:600">Zdroj a podrobnosti</summary>'
+                f'{self.rec_more(r, with_img=False)}</details>')
+        ex = self.extras(f) if (f and (not p or p.get("extras") or f.get("program") or f.get("quote"))) else ""
+        if dark:
+            img = ""
+            if imname:
+                img = f'<figure style="margin:0">{self.img(imname, "200px")}</figure>'
+            lead = img or '<div class="bancard__sq"></div>'
+            return (f'<div class="bancard{" bancard--img" if img else ""} fi" id="{r["id"]}" {self.data_attrs(r)}>{lead}'
+                    f'<div><p class="bancard__k">{date_short(r)} · zlom</p><h3>{esc(title)}</h3><p>{inline_md(text)}</p>'
+                    f'<div class="bancard__act">{self.badge(r)}<a href="osa.html#{r["id"]}">Na časové ose</a>'
+                    + (f'<a href="{esc(url)}" rel="noopener" target="_blank">{label}</a>' if url else "")
+                    + f'<a href="doplnit.html?z={r["id"]}">Upřesnit</a></div>'
+                    + (f'<p class="fig-cap">{esc(self.credit(imname))}</p>' if imname else "") + '</div></div>')
+        fig = ""
+        if imname:
+            fig = f'<figure class="key__img" style="margin:0">{self.img(imname, "(min-width: 900px) 220px, 100vw")}<figcaption>{esc(self.credit(imname))}</figcaption></figure>'
+        return (f'<div class="key{"" if fig else " key--noimg"} fi" id="{r["id"]}" {self.data_attrs(r)}>{fig}<div>'
+                f'<p class="key__k"><span class="dot" data-l="{r["line"]}"></span><span style="color:var(--l-{r["line"]})">{date_short(r)}</span>'
+                f'<span class="muted">{PREC.get(r["precision"], r["precision"])}</span></p>'
+                f'{"<h3>" + esc(title) + "</h3>" if title else ""}<p class="key__t{"" if title else " key__t--big"}">{inline_md(text)}</p>{ex}<div class="key__act">{acts}</div>{more}</div></div>')
+
+    def build_era(self, e, prev, nxt):
+        eps = e["periods"]
+        # kapitola podle roku: první rok kapitoly
+        chap_start, keys = {}, {}
+        for i, p in enumerate(eps):
+            pr = self.prows(p)
+            if not pr:
+                continue
+            chap_start.setdefault(pr[0]["y"], []).append((i, p))
+            r = self.by_date.get(p["date"])
             if not r:
                 raise SystemExit(f"Období {p['from']}: řádek s datem {p['date']} v ose není.")
-            n = len(pool_all)
-            yl = str(p["from"]) if p["from"] == p["to"] else f'{p["from"]}–{p["to"]}'
-            fig = ""
-            if p.get("img"):
-                im = fe["images"][p["img"]]
-                fig = (f'<figure class="period__fig">{picture(fe, p["img"], "(min-width: 900px) 540px, 100vw", base=base)}'
-                       f'<figcaption>{html.escape(im.get("credit", fe["credit"]))}</figcaption></figure>')
-            f = feature_for(r, fe) or {}
-            cls = "period" + (" period--dark" if p.get("dark") else "") + (" period--rev" if i % 2 else "") + ("" if fig else " period--text") + (" period--portrait" if p.get("portrait") else "")
-            pool = [x for x in pool_all if x is not r]
-            def score(x):
-                v = VERIFY.get(x["verify"], ("neovereno",))[0]
-                return ((3 if feature_for(x, fe) else 0) + (2 if v == "overeno" else 0)
-                        + (1 if x["precision"] == "událost" else 0) + (1 if x["line"] != "kontext" else 0))
-            if p.get("more"):
-                picks = [by_date[d] for d in p["more"] if d in by_date]
-            else:
-                ranked = sorted(pool, key=lambda x: (-score(x), x["date"]))
-                picks = []
-                while len(picks) < 4 and len(picks) < len(ranked):
-                    used = {x["line"] for x in picks}
-                    nxt = next((x for x in ranked if x not in picks and x["line"] not in used), None) \
-                        or next(x for x in ranked if x not in picks)
-                    picks.append(nxt)
-                    if len({x["line"] for x in picks}) == len({x["line"] for x in ranked}):
-                        used = set()
-                picks.sort(key=lambda x: x["date"])
-            rows_html = "".join(
-                f'<li class="prow" data-l="{x["line"]}"><a class="prow__d" href="osa.html#{x["id"]}">'
-                f'<span class="dot" data-l="{x["line"]}" aria-hidden="true"></span><time datetime="{iso(x)}">{human_date(x)}</time></a>'
-                f'<span class="prow__t">{html.escape(short_text(x["text"]))}</span><span class="prow__s">{short_src(x["source"])}</span></li>'
-                for x in picks)
-            more_html = (f'<section class="period__list" aria-label="Další záznamy {yl}">'
-                         f'<h3 class="period__list-h">Další záznamy {yl}</h3><ul>{rows_html}</ul>'
-                         f'</section>') if picks else ""
-            blocks.append(
-                f'<div class="period-wrap">'
-                f'<article class="{cls}" id="p{p["from"]}" aria-labelledby="ph{p["from"]}">{fig}<div class="period__body">'
-                f'<p class="period__kicker">{yl} · {html.escape(p["title"])}</p>'
-                f'<h2 class="period__date" id="ph{p["from"]}"><time datetime="{iso(r)}">{human_date(r)}</time></h2>'
-                f'<p class="period__text">{inline_md(p.get("text") or r["text"])}</p>{extras(f) if p.get("extras") else ""}'
-                f'<p class="period__actions">{src_button(r["source"])}'
-                f'<a class="period__more" href="osa.html#r{ys[0]}">Celé období na časové ose ({n} záznamů)</a></p>'
-                f'</div></article>{more_html}</div>')
-        return "\n".join(blocks)
-    chapter_nav = "".join(
-        f'<li data-y="{y}"><a class="bubble{" bubble--dark" if c.get("dark") else ""}" href="#r{y}">'
-        f'<span class="bubble__y">{y}</span><span class="bubble__l">{html.escape(c["label"])}</span></a></li>'
-        for y, c in chapters.items() if y in years)
-    side = [0]
+            keys[r["id"]] = p
+        period_of = {}
+        for i, p in enumerate(eps):
+            for r in self.prows(p):
+                period_of[r["id"]] = i
+        years = {}
+        for r in e["rows"]:
+            years.setdefault(r["y"], []).append(r)
+        body_years = ""
+        for y, rs in years.items():
+            for i, p in chap_start.get(y, []):
+                k, t = CHAP_COLORS[i % len(CHAP_COLORS)]
+                rng = f'{p["from"]}' if p["from"] == p["to"] else f'{p["from"]} – {p["to"]}'
+                n = len(self.prows(p))
+                body_years += (f'<section class="chap ecols" id="p{p["from"]}" style="--k:{k};--kt:{t}"><span class="chap__n">Kapitola {i + 1}</span>'
+                               f'<div><p class="chap__r">{rng} · {n} {plural(n, "záznam", "záznamy", "záznamů")}</p><h2>{esc(p["title"])}</h2><p>{esc(p.get("text", ""))}</p></div><span></span></section>')
+            ci = period_of.get(rs[0]["id"], 0)
+            k, t = CHAP_COLORS[ci % len(CHAP_COLORS)]
+            main, ctx = [], []
+            for r in rs:
+                if r["id"] in keys or r["id"] in self.features:
+                    main.append(("key", r))
+                elif r["line"] == "kontext":
+                    ctx.append(r)
+                else:
+                    main.append(("row", r))
+            # klíčové nahoru
+            main.sort(key=lambda x: 0 if x[0] == "key" else 1)
+            html_rows, n_row = [], 0
+            for kind, r in main:
+                if kind == "key":
+                    html_rows.append(self.key_html(r, keys.get(r["id"])))
+                else:
+                    n_row += 1
+                    html_rows.append(self.row_html(r, extra=n_row > 6))
+            more = ""
+            n_ctx_extra = max(0, len(ctx) - 3)
+            if n_row > 6 or n_ctx_extra:
+                m = max(0, n_row - 6) + n_ctx_extra
+                more = f'<button class="more-btn" type="button" data-more="{m}">Zobrazit {plural(m, "další", "další", "dalších")} {m} {plural(m, "záznam", "záznamy", "záznamů")} z roku {y}</button>'
+            ctx_html = "".join(
+                f'<div class="ctx fi{" is-extra" if j >= 3 else ""}" id="{r["id"]}" {self.data_attrs(r)}><p class="ctx__d">{date_short(r)} · kontext</p><p>{inline_md(r["text"])}</p>'
+                f'<details class="rec" style="border:0"><summary class="muted" style="font-size:13px;font-weight:600;margin-top:6px">Zdroj</summary>{self.rec_more(r)}</details></div>'
+                for j, r in enumerate(ctx))
+            body_years += (f'<article class="eyear ecols fy" id="r{y}" style="--k:{k};--kt:{t}"><div class="eyear__y"><b>{y}</b>'
+                           f'<span>{len(rs)} {plural(len(rs), "záznam", "záznamy", "záznamů")}</span></div>'
+                           f'<div class="eyear__rows">{"".join(html_rows)}{more}</div><aside class="eyear__ctx" aria-label="Mezitím">{ctx_html}</aside></article>')
+        tabs = ""
+        for i, p in enumerate(eps):
+            if not self.prows(p):
+                continue
+            k, t = CHAP_COLORS[i % len(CHAP_COLORS)]
+            rng = f'{p["from"]}' if p["from"] == p["to"] else f'{p["from"]} – {p["to"]}'
+            tabs += f'<a href="#p{p["from"]}" style="--k:{k};--kt:{t}"><span>Kapitola {i + 1} · {rng}</span><span>{esc(p["title"])}</span></a>'
+        rail = ""
+        ymax = max([len(v) for v in years.values()] + [1])
+        for y in range(e["y_from"], e["y_to"] + 1):
+            c = len(years.get(y, []))
+            rail += (f'<a href="#r{y}"{"" if c else " class=empty"}><b>{y}</b><i style="height:{max(3, round(c / ymax * 22)) if c else 1}px"></i><small>{c}</small></a>'
+                     if c else f'<a class="empty" aria-disabled="true"><b>{y}</b><i style="height:1px"></i><small>0</small></a>')
+        lines_here = [k for k in LINES if any(r["line"] == k for r in e["rows"])]
+        chips = "".join(f'<button class="chip" type="button" data-group="l" data-key="{k}" data-l="{k}" aria-pressed="false"><span class="dot" data-l="{k}"></span>{SHORT[k]}</button>' for k in lines_here)
+        hz = e.get("hero") or {}
+        main_img = hz.get("main") or e.get("img")
+        thumbs = "".join(f'<a href="img/{n}-1400.webp" title="{esc(self.credit(n))}">{self.img(n, "160px")}</a>' for n in hz.get("small", []))
+        fig = (f'<figure>{self.img(main_img, "(min-width: 900px) 520px, 100vw", lazy=False)}<figcaption>{esc(self.credit(main_img))}</figcaption>'
+               + (f'<div class="ethumbs">{thumbs}</div>' if thumbs else "") + '</figure>') if main_img else ""
+        ok = sum(r["vkey"] == "overeno" for r in e["rows"])
+        navp = (f'<a href="{prev["href"]}">← {prev["label"]} {esc(prev["title"])}</a>' if prev else "") + \
+               (f'<a href="{nxt["href"]}">{nxt["label"]} {esc(nxt["title"])} →</a>' if nxt else "")
+        status = f'<p class="estatus"><strong>Stav zpracování:</strong> {esc(e["status_note"])}</p>' if e.get("status_note") else ""
+        span = e["y_to"] - e["y_from"] + 1
+        nexta = (f'<a class="next-ep" href="{nxt["href"]}"><span><small>Další epocha</small><b>{nxt["label"]} · {esc(nxt["title"])}</b></span><span>→</span></a>'
+                 if nxt else '<a class="next-ep" href="epochy.html"><span><small>Zpět</small><b>Všechny epochy</b></span><span>→</span></a>')
+        body = f"""<div class="mini"><div class="mini__in"><span class="mini__l">Celá osa<br>{Y0} – dnes</span>{self.mini(e["y_from"], e["y_to"])}</div></div>
+<section class="ehero"><div class="wrap"><div class="ehero__in">
+<div><nav class="ehero__nav" aria-label="Sousední epochy">{navp}</nav>
+<p class="kicker">Epocha {e["n"]} ze {len(self.eras)}</p><h1>{e["from"]} – {e["to"]}</h1><p class="ehero__t">{esc(e["title"])}</p>
+<p class="ehero__lead">{esc(e.get("page_lead", e["lead"]))}</p>
+<dl class="stats"><div><dt>záznamů</dt><dd>{len(e["rows"])}</dd></div><div><dt>{plural(len(eps), "kapitola", "kapitoly", "kapitol")}</dt><dd>{len(eps)}</dd></div><div><dt>let</dt><dd>{span}</dd></div><div><dt>ověřeno v prameni</dt><dd>{ok}</dd></div></dl></div>
+{fig}</div>{status}<div style="height:32px"></div></div></section>
+<nav class="tabs" aria-label="Kapitoly"><div class="wrap tabs__in">{tabs}</div></nav>
+<div class="efilters" data-filter-controls><div class="wrap efilters__in">
+<div class="toolbar"><label class="sr" for="q">Hledat v epoše</label><input id="q" class="search" type="search" placeholder="Hledat v epoše…" autocomplete="off">
+<span class="sep"></span><button class="chip" type="button" data-all aria-pressed="true">Vše</button>{chips}<span class="sep"></span>
+<button class="chip" type="button" data-only="overeno" aria-pressed="false">Jen ověřené</button><span class="grow"></span><span class="count-note" data-count></span></div>
+<nav class="rail" aria-label="Roky">{rail}</nav></div></div>
+<div class="wrap emain" data-filter>
+<div class="ecols ecols--h" aria-hidden="true"><span>Rok</span><span>Liberec</span><span>Mezitím</span></div>
+{body_years}
+<p class="osa-empty" data-empty hidden>Tomu filtru nic neodpovídá. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
+{nexta}
+</div>"""
+        self.page(e["href"], f'{e["label"]} – {e["title"]}', e.get("page_lead", e["lead"]), body, "epochy")
 
-    def ev(r):
-        if feature_for(r, fe):
-            side[0] ^= 1
-        return render_event(r, fe, side[0], base)
+    # ===== Časová osa =====
+    def build_osa(self):
+        y1 = self.y1
+        mx = max(self.counts.values())
+        bars = "".join(
+            f'<span data-y="{y}" class="g" style="height:{max(3, round(self.counts.get(y, 0) / mx * 90)) if self.counts.get(y) else 0}px" title="{y}: {self.counts.get(y, 0)}"></span>'
+            for y in range(Y0, y1 + 1))
+        chips = "".join(f'<button class="chip" type="button" data-group="l" data-key="{k}" data-l="{k}" aria-pressed="false"><span class="dot" data-l="{k}"></span>{SHORT[k]}</button>' for k in LINES)
+        vchips = "".join(f'<button class="chip" type="button" data-group="v" data-key="{k}" aria-pressed="false">{lab}</button>'
+                         for k, lab in (("overeno", "Ověřeno"), ("dp", "Odborná práce"), ("neovereno", "K ověření")))
+        years = {}
+        for r in self.rows:
+            years.setdefault(r["y"], []).append(r)
+        chapters = self.fe.get("chapters", {})
+        out, prev_y = [], None
+        for y, rs in years.items():
+            if prev_y is not None and y - prev_y > 1:
+                gap = [g for g in range(prev_y + 1, y)]
+                if any(is_ban(g) for g in gap):
+                    out.append(f'<section class="oyear oyear--ban"><div class="oyear__h"><h2>{gap[0]}{" – " + str(gap[-1]) if len(gap) > 1 else ""}</h2><span>skauting zakázán · bez záznamů</span></div></section>')
+            prev_y = y
+            ch = chapters.get(str(y))
+            ban = is_ban(y)
+            note = f'{len(rs)} {plural(len(rs), "záznam", "záznamy", "záznamů")}' + (" · Junák zakázán" if ban else "")
+            rows_html = []
+            for r in rs:
+                t, cut = summary_text(r["text"])
+                rows_html.append(
+                    f'<details class="rec fi" id="{r["id"]}" {self.data_attrs(r)}><summary class="orow">'
+                    f'<span class="orow__d">{date_short(r)}{"<small>zpráva v tisku</small>" if r["precision"] == "tisk" else ""}</span>'
+                    f'<span class="orow__l" data-l="{r["line"]}"><span class="dot" data-l="{r["line"]}"></span>{SHORT[r["line"]]}</span>'
+                    f'<p class="orow__t rec__t">{t}{" <span class=tw aria-hidden=true>celý text</span>" if cut else ""}</p><span class="orow__s">{short_src(r["source"])}</span>'
+                    f'{self.badge(r)}{self.upr(r)}</summary>{self.rec_more(r, full=cut)}</details>')
+            out.append(f'<section class="oyear fy{" oyear--ban" if ban else ""}" id="r{y}"><div class="oyear__h"><h2>{y}</h2><span>{note}</span>'
+                       + (f'<span class="oyear__ch">{esc(ch["title"])}</span>' if ch else "") + f'</div>{"".join(rows_html)}</section>')
+        body = f"""<div class="wrap">
+<section class="osa-top"><div><p class="kicker">{Y0} – dnes · {len(self.rows)} záznamů</p><h1 class="h1" style="margin:0">Časová osa</h1></div>
+<a class="btn btn--o btn--sm" href="epochy.html">Číst po epochách →</a></section>
+<section class="osa-ov" aria-label="Přehled podle let">
+<div class="bars" data-range>{self.bans()}<div class="bars__row">{bars}</div></div>{self.ticks()}
+<p class="osa-ov__note"><span data-range-note>Kliknutím nebo táhnutím přes sloupce vyberete období · šrafovaně zákaz skautingu</span><button type="button" data-range-reset hidden>Zrušit výběr období</button></p>
+</section>
+<div class="osa-tools" data-filter-controls><div class="toolbar">
+<label class="sr" for="q">Hledat v ose</label><input id="q" class="search" type="search" placeholder="Hledat v {len(self.rows)} záznamech…" autocomplete="off">
+<button class="chip" type="button" data-all aria-pressed="true">Vše</button>{chips}
+<span class="sep"></span>{vchips}<span class="grow"></span><span class="count-note" data-count>Zobrazeny všechny záznamy ({len(self.rows)})</span>
+</div></div>
+<div data-filter style="padding-bottom:72px">
+<div class="otable__h" aria-hidden="true"><span>Datum</span><span>Proud</span><span>Záznam</span><span>Zdroj</span><span>Ověření</span><span></span></div>
+{"".join(out)}
+<p class="osa-empty" data-empty hidden>Tomu filtru nic neodpovídá. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
+<div class="osa-foot"><span>Kliknutím na záznam zobrazíte celý zdroj, ověření a souvislosti.</span><a href="zdroje.html#citace">Jak citovat záznam</a></div>
+</div></div>"""
+        self.page("osa.html", "Časová osa", f"Časová osa skautingu v Liberci od roku {Y0}: {len(self.rows)} záznamů se zdrojem a stavem ověření.", body, "osa")
 
-    def head(y):
-        c = chapters.get(y)
-        if not c:
-            return f'<header class="year__head"><h2 id="h{y}" class="year__num">{y}</h2></header>'
-        dark = " year__head--dark" if c.get("dark") else ""
-        return (f'<header class="year__head year__head--chapter{dark}"><h2 id="h{y}" class="year__num">{y}</h2>'
-                f'<p class="year__title">{html.escape(c["title"])}</p></header>')
+    # ===== Příběhy =====
+    def build_stories(self):
+        st = self.fe["stories"]
+        pin = next(s for s in st if s.get("pinned"))
+        pr = self.find(pin["date"], pin.get("match"))
+        feat = (f'<a class="st-feat" href="osa.html#{pr["id"]}">{self.img(pin["img"], "(min-width: 900px) 760px, 100vw")}<div class="st-feat__b">'
+                f'<span class="st-k">Vybrali jsme · {pin["years"]} · {esc(pin["meta"])}</span><h2>{esc(pin["title"])}</h2><p>{esc(pin["text"])}</p>'
+                f'<span><span class="prep">Příběh připravujeme</span></span><span class="st-go">Záznam na ose →</span></div></a>')
+        cards = ""
+        for s in st:
+            if s is pin:
+                continue
+            r = self.find(s["date"], s.get("match"))
+            e = self.era_of.get(r["id"]) if r else None
+            cards += (f'<a class="st-card fi" href="osa.html#{r["id"]}" data-era="{e["n"] if e else ""}" data-cat="{s.get("cat", "")}">'
+                      f'<span class="st-card__y">{s["date"][:4]}</span><span class="st-card__m">{s["years"]} · {esc(s["meta"])} <span class="prep">připravujeme</span></span>'
+                      f'<h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p><span class="go">Záznam na ose →</span></a>')
+        body = f"""<div class="wrap">
+<section class="page-head"><p class="kicker">Za záznamy z osy</p><h1 class="h1">Příběhy</h1>
+<p class="lead">Delší čtení o lidech, výpravách a věcech, které se do jednoho řádku osy nevejdou. Každý příběh bude odkazovat na své záznamy a zdroje. První příběhy právě píšeme – zatím vedou na záznamy na časové ose.</p></section>
+{feat}
+<div class="st-grid">{cards}</div>
+<div class="st-note"><div><h2>Znáte příběh, který by sem patřil?</h2><p>Výprava, oddíl, kronika nebo člověk, o kterém se v osе píše jen jedním řádkem – napište nám.</p></div><a class="btn" href="doplnit.html">Navrhnout příběh</a></div>
+<div style="height:80px"></div></div>"""
+        self.page("pribehy.html", "Příběhy", "Příběhy z historie libereckého skautingu – delší čtení za záznamy časové osy.", body, "pribehy")
 
-    sections = "".join(
-        f'<section class="year" id="r{y}" aria-labelledby="h{y}">{head(y)}'
-        f'<ol class="events">{"".join(ev(r) for r in evs)}</ol></section>'
-        for y, evs in years.items()
-    )
-    hero = fe["hero"]
-    hero_html = (picture(fe, hero["main"], "(min-width: 900px) 560px, 100vw", "hero__main", lazy=False, base=base)
-                 + "".join(picture(fe, n, "200px", f"hero__small hero__small--{i}", base=base) for i, n in enumerate(hero["small"])))
+    # ===== Osobnosti =====
+    def person_years(self, c):
+        ys = [int(x) for x in re.findall(r"\d{4}", c.get("období", ""))]
+        if not ys:
+            ys = [r["y"] for r in c["events"]] or [Y0]
+        return min(ys), max(ys)
 
-    counts = {k: 0 for k in ("overeno", "dp", "neovereno")}
-    for r in rows:
-        k = VERIFY.get(r["verify"], ("neovereno",))[0]
-        counts[k] = counts.get(k, 0) + 1
-    new = sum(r["dp"] == "ne" for r in rows)
-    conflict = sum(r["dp"] == "rozpor" for r in rows)
-    first, last = rows[0]["date"][:4], rows[-1]["date"][:4]
+    def nick(self, c):
+        n = c.get("přezdívka", "")
+        return re.sub(r"\s*\(.*\)$", "", n)
 
-    line_buttons = "".join(
-        f'<button type="button" class="fbtn fbtn--org" data-group="l" data-key="{k}" data-l="{k}" aria-pressed="false">'
-        f'<span class="dot" data-l="{k}" aria-hidden="true"></span>{v}</button>'
-        for k, v in SHORT.items())
-    verify_buttons = "".join(
-        f'<button type="button" class="fbtn" data-group="v" data-key="{k}" aria-pressed="true">{v}</button>'
-        for k, v in (("overeno", "Ověřeno"), ("dp", "Z DP 2021"), ("neovereno", "Neověřeno")))
+    def mono(self, c):
+        words = [w for w in re.split(r"[\s–-]+", c["name"]) if w[:1].isupper()]
+        return "".join(w[0] for w in words[:2]) or c["name"][:1]
 
-    tpl = (ROOT / "src" / "osa.html").read_text(encoding="utf-8")
-    logo = (ROOT / "src" / "logo.svg.html").read_text(encoding="utf-8")
-    header_tpl = (ROOT / "src" / "header.html").read_text(encoding="utf-8").replace("{{LOGO}}", logo).replace("{{BASE_PAGE}}", "")
+    def lifeline(self, c, axis_cls="ban--soft"):
+        a, b = self.person_years(c)
+        bans = "".join(f'<span class="{axis_cls}" style="left:{pct(x, self.y1):.2f}%;width:{pct(z, self.y1) - pct(x, self.y1):.2f}%"></span>' for x, z in BANS)
+        return (f'<span class="life" aria-label="Působení {a}–{b}">{bans}<span class="life__axis"></span>'
+                f'<span class="life__bar" data-l="{c.get("proud", "kontext")}" style="left:{pct(a, self.y1):.2f}%;width:{max(0.8, pct(b + 1, self.y1) - pct(a, self.y1)):.2f}%"></span></span>')
 
-    def header(cur):
-        h = header_tpl
-        for k in ("OSA", "OSOBY", "MAPA", "ZDROJE"):
-            h = h.replace("{{CUR_%s}}" % k, ' aria-current="page"' if k == cur else "")
-        return h
-    css = (ROOT / "src" / "styles.css").read_text(encoding="utf-8")
-    js = (ROOT / "src" / "app.js").read_text(encoding="utf-8")
-    robots_meta = "" if production else '<meta name="robots" content="noindex, nofollow">\n'
+    def avatar(self, c, cls="mono"):
+        im = self.fe.get("people_img", {}).get(c["id"])
+        if im:
+            return f'<img class="{cls}" src="img/{im}-700.webp" alt="" width="48" height="48" loading="lazy">'
+        return f'<span class="{cls}" data-l="{c.get("proud", "kontext")}" aria-hidden="true">{esc(self.mono(c))}</span>'
 
-    def fill(t, cur, nav):
-        return (t
-            .replace("{{ROBOTS}}", robots_meta)
-            .replace("{{HEADER}}", header(cur))
-            .replace("{{CSS}}", css)
-            .replace("{{JS}}", js)
-            .replace("{{RANGE}}", f"{first}–{last}")
-            .replace("{{COUNT}}", str(len(rows)))
-            .replace("{{OK}}", str(counts["overeno"]))
-            .replace("{{DP}}", str(counts["dp"]))
-            .replace("{{UNVERIFIED}}", str(counts["neovereno"]))
-            .replace("{{NEW}}", str(new))
-            .replace("{{CONFLICT}}", str(conflict))
-            .replace("{{YEAR_NAV}}", year_nav)
-            .replace("{{CHAPTER_NAV}}", nav)
-            .replace("{{HERO_IMG}}", hero_html)
-            .replace("{{CREDIT}}", html.escape(fe["credit"]))
-            .replace("{{BASE}}", base)
-            .replace("{{YEARS}}", str(int(last) - int(first) + 1))
-            .replace("{{LINE_BUTTONS}}", line_buttons)
-            .replace("{{VERIFY_BUTTONS}}", verify_buttons)
-            .replace("{{SECTIONS}}", sections)
-            .replace("{{DATE}}", datetime.date.today().strftime("%-d. %-m. %Y")))
-    page = fill(tpl, "OSA", period_nav_osa)
-    home_tpl = (ROOT / "src" / "home.html").read_text(encoding="utf-8")
-    era_pages = {}
-    for i, er in enumerate(fe.get("eras", []), 1):
-        if not er.get("href"):
-            continue
-        eps = [p for p in periods if p.get("era", 1) == i]
-        erows = [x for p in eps for x in prows(p)]
-        ok = sum(VERIFY.get(x["verify"], ("neovereno",))[0] == "overeno" for x in erows)
-        hz = er.get("hero")
-        if hz:
-            ehero = picture(fe, hz["main"], "(min-width: 900px) 560px, 100vw", "hero__main", lazy=False, base=base) + "".join(
-                picture(fe, n, "200px", f"hero__small hero__small--{k}", base=base) for k, n in enumerate(hz.get("small", [])))
-        else:
-            ehero = hero_html
-        t = (home_tpl.replace("{{PERIOD_NAV}}", "".join(bubble(p, f'#p{p["from"]}') for p in eps if prows(p)))
-             .replace("{{PERIODS}}", period_blocks(eps))
-             .replace("{{E_STATUS}}", f' <span class="status-tag">{html.escape(er["status"])}</span>' if er.get("status") else " · pracovní verze")
-             .replace("{{E_NOTE}}", f'<p class="status-note">{html.escape(er.get("status_note", ""))}</p>' if er.get("status_note") else "")
-             .replace("{{E_N}}", str(i)).replace("{{E_YEARS}}", f'{er["from"]}–{er["to"]}')
-             .replace("{{E_TITLE}}", html.escape(er["title"])).replace("{{E_LEAD}}", html.escape(er.get("page_lead", er["lead"])))
-             .replace("{{E_COUNT}}", str(len(erows))).replace("{{E_SPAN}}", str((datetime.date.today().year if er["to"] == "dnes" else int(er["to"])) - int(er["from"]) + 1))
-             .replace("{{E_OK}}", str(ok)).replace("{{E_NEW}}", str(sum(x["dp"] == "ne" for x in erows)))
-             .replace("{{E_S4}}", (f'<div><dt>nových proti DP 2021</dt><dd>{sum(x["dp"] == "ne" for x in erows)}</dd></div>'
-                                   if any(x["dp"] == "ne" for x in erows) else
-                                   f'<div><dt>převzato z DP 2021</dt><dd>{sum(VERIFY.get(x["verify"], ("neovereno",))[0] == "dp" for x in erows)}</dd></div>'))
-             .replace("{{E_FIRST}}", erows[0]["date"][:4] if erows else "")
-             .replace("{{HERO_IMG}}", ehero))
-        era_pages[er["href"]] = fill(t, "HOME", "")
-    home = "".join(era_pages.values())
-    era_tiles = []
-    for i, er in enumerate(fe.get("eras", []), 1):
-        yrs = f'{er["from"]}–{er["to"]}'
-        if er.get("href"):
-            img = picture(fe, er["img"], "(min-width: 900px) 360px, 100vw", base=base) if er.get("img") else ""
-            st = f'<span class="era__status">{html.escape(er["status"])}</span>' if er.get("status") else ""
-            era_tiles.append(f'<li class="era era--open"><a href="{er["href"]}">{img}<span class="era__body">'
-                             f'<span class="era__n">{i}. epocha{st}</span><span class="era__y">{yrs}</span>'
-                             f'<span class="era__t">{html.escape(er["title"])}</span><span class="era__l">{html.escape(er["lead"])}</span>'
-                             f'<span class="era__go">Otevřít epochu</span></span></a></li>')
-        else:
-            era_tiles.append(f'<li class="era era--soon"><span class="era__body"><span class="era__n">{i}. epocha</span>'
-                             f'<span class="era__y">{yrs}</span><span class="era__t">{html.escape(er["title"])}</span>'
-                             f'<span class="era__l">{html.escape(er["lead"])}</span><span class="era__tag">Připravujeme</span></span></li>')
-    epochy = fill((ROOT / "src" / "epochy.html").read_text(encoding="utf-8"), "HOME", "").replace("{{ERAS}}", "".join(era_tiles))
-    if "{{" in page or "{{" in home or "{{" in epochy:
-        raise SystemExit("V šabloně zůstal nenahrazený zástupný text.")
+    def build_people(self):
+        groups = [("1911 – 1945 · Od Pfadfinderů po Mnichov", 0, 1945), ("1945 – 1970 · Obnova, zákaz a Pražské jaro", 1945, 1970),
+                  ("1970 – dnes · Pod hlavičkou TOM a po obnově", 1970, 9999)]
+        pf = self.fe.get("person_featured")
+        feat = ""
+        if pf:
+            c = next((p for p in self.people if p["id"] == pf["id"]), None)
+            im = self.fe.get("people_img", {}).get(pf["id"])
+            if c and im:
+                feat = (f'<a class="os-feat" href="osobnost-{c["id"]}.html">{self.img(im, "120px")}<span class="os-feat__b"><span class="os-feat__k">Představujeme</span>'
+                        f'<span class="os-feat__n">{esc(c["name"])}{" – " + esc(self.nick(c)) if self.nick(c) else ""}</span><span class="os-feat__p">{esc(pf["text"])}</span>'
+                        f'<span class="os-feat__go">Celý medailon →</span></span></a>')
+        ticks = "".join(f'<span style="left:{pct(y, self.y1):.2f}%">{"dnes" if y == self.y1 else y}</span>' for y in (Y0, 1940, 1970, 1989, self.y1))
+        rows = ""
+        for t, a, b in groups:
+            ps = [c for c in self.people if a <= self.person_years(c)[0] < b]
+            if not ps:
+                continue
+            ps.sort(key=lambda c: (self.person_years(c), c["name"]))
+            rows += f'<h2 class="pgroup fy-h">{t}</h2>'
+            for c in ps:
+                ya, yb = self.person_years(c)
+                nk = self.nick(c)
+                s = esc(f'{c["name"]} {c.get("přezdívka", "")} {c.get("role", "")}'.lower())
+                rows += (f'<a class="prow fi" id="{c["id"]}" href="osobnost-{c["id"]}.html" data-l="{c.get("proud", "kontext")}" data-s="{s}" data-y="{ya}" data-n="{len(c["events"])}" data-name="{esc(c["name"])}">'
+                         f'<span class="prow__who">{self.avatar(c)}<span class="prow__nm"><span class="prow__n">{esc(c["name"])}</span>'
+                         f'<span class="prow__s">{"„" + esc(nk) + "“ · " if nk else ""}{ya}{" – " + str(yb) if yb != ya else ""}</span></span></span>'
+                         f'<span class="prow__r">{esc(c.get("role", ""))}</span>{self.lifeline(c)}<span class="prow__c" title="záznamů na ose">{len(c["events"])}</span></a>')
+        lines_here = [k for k in LINES if any(c.get("proud") == k for c in self.people)]
+        chips = "".join(f'<button class="chip" type="button" data-group="l" data-key="{k}" data-l="{k}" aria-pressed="false"><span class="dot" data-l="{k}"></span>{SHORT[k]}</button>' for k in lines_here)
+        body = f"""<div class="wrap">
+<section class="os-top"><div><p class="kicker">Rejstřík lidí na ose · dospělí ve veřejných rolích</p><h1 class="h1">Osobnosti</h1>
+<p class="lead">Zakladatelé, vůdci oddílů a kapitáni – {len(self.people)} lidí. U každého vidíte, kdy působil a jak často se objevuje v pramenech. Každý má vlastní stránku s tím, co jsme o něm dohledali.</p></div>{feat}</section>
+<div class="os-tools" data-filter-controls><div class="toolbar"><label class="sr" for="q">Hledat osobnost</label><input id="q" class="search" type="search" placeholder="Jméno, přezdívka nebo role…" autocomplete="off">
+<button class="chip" type="button" data-sort="doba" aria-pressed="true">Podle doby</button><button class="chip" type="button" data-sort="abc" aria-pressed="false">Podle abecedy</button><button class="chip" type="button" data-sort="n" aria-pressed="false">Nejvíc záznamů</button>
+<span class="sep"></span><button class="chip" type="button" data-all aria-pressed="true">Všichni</button>{chips}<span class="grow"></span><span class="count-note" data-count></span></div></div>
+<div data-filter data-people style="padding-bottom:80px">
+<div class="ptable__h" aria-hidden="true"><span>Osobnost</span><span>Role</span><span class="life-ticks">{ticks}</span><span>Záznamů</span></div>
+<div data-list>{rows}</div>
+<p class="osa-empty" data-empty hidden>Nikoho takového v rejstříku nemáme. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
+<p class="muted" style="font-size:14px;margin-top:24px">Popisy osobností vycházejí jen ze záznamů časové osy. Texty označené „ke kontrole“ sepsal Claude z osy a čekají na kontrolu.</p>
+</div></div>"""
+        self.page("osobnosti.html", "Osobnosti", f"Rejstřík {len(self.people)} osobností libereckého skautingu od roku 1911 – kdy působili a co o nich víme.", body, "osobnosti")
+        for c in self.people:
+            self.build_person(c)
 
-    out = Path(out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(epochy, encoding="utf-8")
-    for href, pg in era_pages.items():
-        (out.parent / href).write_text(pg, encoding="utf-8")
-    (out.parent / "osa.html").write_text(page, encoding="utf-8")
-    if not base:
+    def build_person(self, c):
+        ya, yb = self.person_years(c)
+        l = c.get("proud", "kontext")
+        im = self.fe.get("people_img", {}).get(c["id"])
+        popis = c.get("popis", "")
+        ai = "🤖" in popis
+        popis = EMOJI.sub("", popis).strip()
+        era = next((e for e in self.eras if e["y_from"] <= ya <= e["y_to"]), self.eras[0])
+        nk = self.nick(c)
+        fig = (f'<figure>{self.img(im, "300px", lazy=False)}<figcaption>{esc(self.credit(im))}</figcaption></figure>' if im
+               else self.avatar(c, "mono"))
+        ev = c["events"]
+        recs = "".join(f'<li><a href="osa.html#{r["id"]}">{date_short(r)}</a><span>{inline_md(strip_links(r["text"]))}</span>{self.badge(r)}</li>' for r in ev)
+        # místa a lidé ze stejných záznamů
+        pl, pe = {}, {}
+        for r in ev:
+            for p in r["places"]:
+                pl.setdefault(p["id"], [p, 0])[1] += 1
+            for p in r["people"]:
+                if p is not c:
+                    pe.setdefault(p["id"], [p, 0])[1] += 1
+        places = "".join(f'<li><a href="mapa.html#{p["id"]}"><strong>{esc(p["name"])}</strong> · {esc(p.get("typ", ""))}</a></li>'
+                         for p, n in sorted(pl.values(), key=lambda x: -x[1])[:8])
+        rel = "".join(f'<li><a href="osobnost-{p["id"]}.html">{esc(p["name"])}{" – " + esc(self.nick(p)) if self.nick(p) else ""}</a></li>'
+                      for p, n in sorted(pe.values(), key=lambda x: -x[1])[:6])
+        rel += f'<li><a href="{era["href"]}">Epocha {era["label"]} · {esc(era["title"])}</a></li>'
+        srcs = []
+        for r in ev:
+            s = short_src(r["source"], 50)
+            s = re.sub(r"<[^>]+>", "", s)
+            if s not in srcs:
+                srcs.append(s)
+        n = len(ev)
+        body = f"""<section class="ph"><div class="wrap">
+<div class="ph__in{"" if im else " ph__in--noimg"}">{fig}
+<div><p class="crumb"><a href="osobnosti.html">Osobnosti</a> / {era["label"]}</p>
+<p class="ph__k" style="color:var(--l-{l})"><span class="dot" data-l="{l}"></span>{esc(SHORT[l])}{" · " + esc(c.get("role", "")) if c.get("role") else ""}</p>
+<h1>{esc(c["name"])}</h1>{f'<p class="ph__nick">„{esc(nk)}“</p>' if nk else '<div style="height:20px"></div>'}
+<dl><div><dt>Na ose</dt><dd>{ya}{" – " + str(yb) if yb != ya else ""}</dd></div><div><dt>Záznamů</dt><dd>{n}</dd></div><div><dt>Proud</dt><dd>{esc(SHORT[l])}</dd></div></dl></div></div>
+<div class="ph__life">{self.lifeline(c, "ban")}<div class="ph__ticks"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>dnes</span></div></div>
+</div></section>
+<div class="wrap"><div class="pmain">
+<article><h2>Kdo to byl</h2><div class="prose"><p>{inline_md(popis) if popis else "Medailon zatím nemáme."}</p></div>
+{'<p class="ai-note">Text sepsal Claude ze záznamů časové osy, čeká na kontrolu.</p>' if ai else ""}
+<h2 style="margin-top:48px;margin-bottom:8px">Co jsme dohledali</h2><p class="muted" style="margin:0 0 16px">{n} {plural(n, "záznam", "záznamy", "záznamů")} na časové ose, ve kterých se objevuje.</p>
+{f'<ol class="plist">{recs}</ol>' if recs else '<p>V časové ose zatím žádný záznam.</p>'}
+<a class="btn btn--plain" href="osa.html?q={quote(c["name"].split()[-1])}" style="margin-top:16px">Hledat na časové ose →</a></article>
+<aside class="aside">
+{f'<div class="abox"><h2>Místa</h2><ul>{places}</ul></div>' if places else ""}
+<div class="abox"><h2>Souvisí</h2><ul>{rel}</ul></div>
+{f'<div class="sbox"><p style="font-weight:700;color:#111">Zdroje medailonu</p><p>{" · ".join(esc(s) for s in srcs[:8])}</p></div>' if srcs else ""}
+<div class="ybox"><p class="ybox__h">Znali jste {esc(c["name"].split()[0] if len(c["name"].split()) > 1 else c["name"])}?</p><p>Vzpomínky, fotky a dokumenty pomohou medailon doplnit.</p><a class="btn btn--plain" href="doplnit.html?o={c["id"]}">Doplnit medailon</a></div>
+</aside></div></div>"""
+        desc = short_text(popis or c.get("role", ""), 150)
+        self.page(f"osobnost-{c['id']}.html", c["name"] + (f" – {nk}" if nk else ""), desc or c["name"], body, "osobnosti")
+
+    # ===== Mapa =====
+    def build_map(self):
+        mapped = [c for c in self.places if c.get("souřadnice")]
+        unmapped = [c for c in self.places if not c.get("souřadnice")]
+        def first_year(c):
+            return min([r["y"] for r in c["events"]] or [Y0])
+        pts = []
+        for c in mapped:
+            lat, lon = [float(x) for x in c["souřadnice"].split(",")]
+            pts.append(dict(id=c["id"], name=c["name"], l=c.get("proud", "kontext"), typ=c.get("typ", ""), lat=lat, lon=lon,
+                            approx=c.get("přesnost", "").startswith(("přibližně", "neurčeno")), n=len(c["events"]), y=first_year(c),
+                            d=short_text(c.get("popis", ""), 160)))
+        types = {}
+        for c in self.places:
+            types[c.get("typ", "jiné")] = types.get(c.get("typ", "jiné"), 0) + 1
+        tchips = "".join(f'<button class="chip" type="button" data-type="{esc(t)}" aria-pressed="false">{esc(t)} · {n}</button>'
+                         for t, n in sorted(types.items(), key=lambda x: -x[1]))
+        def item(c):
+            approx = c.get("přesnost", "").startswith(("přibližně", "neurčeno"))
+            pin = "pin" + (" pin--none" if not c.get("souřadnice") else " pin--approx" if approx else "")
+            evs = "".join(f'<li><a href="osa.html#{r["id"]}">{date_short(r)}</a> {esc(short_text(r["text"], 110))}</li>' for r in c["events"][:12])
+            more = f'<p><a href="osa.html?q={quote(c["name"])}">všech {len(c["events"])} záznamů na ose</a></p>' if len(c["events"]) > 12 else ""
+            ys = sorted({r["y"] for r in c["events"]})
+            yl = (f"{ys[0]}" if len(ys) == 1 else f"{ys[0]} – {ys[-1]}") if ys else "bez záznamu"
+            popis = EMOJI.sub("", c.get("popis", "")).strip()
+            return (f'<li id="{c["id"]}" class="fi" data-type="{esc(c.get("typ", "jiné"))}" data-y="{first_year(c)}"><details><summary><span class="{pin}" data-l="{c.get("proud", "kontext")}"></span>'
+                    f'<span class="mlist__n"><b>{esc(c["name"])}</b><span>{esc(c.get("typ", ""))} · {yl} · {len(c["events"])} zázn.</span></span></summary>'
+                    f'<div class="mlist__d"><p>{inline_md(popis)}</p>' + (f'<p class="muted">Poloha: {esc(c.get("přesnost", ""))}</p>' if c.get("přesnost") else "")
+                    + (f'<ol>{evs}</ol>{more}' if evs else "<p>V časové ose zatím žádný záznam.</p>")
+                    + (f'<button type="button" data-fly="{c["id"]}">Ukázat na mapě</button>' if c.get("souřadnice") else "") + '</div></details></li>')
+        mapped.sort(key=lambda c: (first_year(c), c["name"]))
+        lst = "".join(item(c) for c in mapped)
+        lst2 = "".join(item(c) for c in unmapped)
+        n_approx = sum(1 for c in self.places if c.get("přesnost", "").startswith(("přibližně", "neurčeno")) or not c.get("souřadnice"))
+        body = f"""<div class="wrap">
+<section class="mtop"><p class="kicker">{len(self.places)} míst · {len(mapped)} na mapě</p><h1 class="h1">Mapa míst</h1><p class="lead">Heimy, klubovny, tábořiště a srazy ze záznamů časové osy.</p></section>
+<div class="mmain" data-filter-controls>
+<div><div class="mrange"><label for="obdobi">Místa do roku<output id="obdobi-v" for="obdobi">{Y0} – {self.y1}</output></label>
+<div><input id="obdobi" type="range" min="{Y0}" max="{self.y1}" value="{self.y1}" step="1"><div class="mrange__t"><span>{Y0}</span><span>1945</span><span>1970</span><span>1989</span><span>{self.y1}</span></div></div></div>
+<div id="map" class="map" role="region" aria-label="Mapa míst"></div>
+<p class="map__note">Mapové podklady © přispěvatelé OpenStreetMap (ODbL). Knihovna Leaflet (BSD-2).</p></div>
+<aside style="display:flex;flex-direction:column;gap:14px">
+<div class="mtypes"><button class="chip" type="button" data-type="" aria-pressed="true">Vše · {len(self.places)}</button>{tchips}</div>
+<p style="margin:0;font-size:13px;color:#625d4f">Plný bod = přesné místo nebo obec · kroužek = přibližná poloha · <span data-count></span></p>
+<ol class="mlist" data-filter>{lst}</ol>
+{f'<h2 class="mlist-h">Zatím bez polohy ({len(unmapped)})</h2><ol class="mlist">{lst2}</ol>' if unmapped else ""}
+<div class="sbox" style="font-size:14px"><p><strong>Neznáte přesné místo?</strong> U {n_approx} míst polohu jen odhadujeme nebo ji neznáme. <a href="doplnit.html" style="font-weight:600">Pomozte nám ji upřesnit.</a></p></div>
+</aside></div></div>"""
+        leaflet_css = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.css").read_text(encoding="utf-8")
+        leaflet_js = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
+        map_js = (ROOT / "src" / "map.js").read_text(encoding="utf-8")
+        script = f"<script>{leaflet_js}</script>\n<script>var PLACES = {json.dumps(pts, ensure_ascii=False)};\n{map_js}</script>\n"
+        self.page("mapa.html", "Mapa míst", f"Mapa {len(self.places)} míst libereckého skautingu od roku {Y0}: heimy, klubovny, tábořiště, srazy a výlety.",
+                  body, "mapa", script, f"<style>{leaflet_css}</style>\n")
+
+    # ===== Zdroje =====
+    def build_sources(self):
+        c = {"overeno": 0, "dp": 0, "neovereno": 0}
+        for r in self.rows:
+            k = r["vkey"] if r["vkey"] in c else "neovereno"
+            c[k] += 1
+        plain_src = [strip_links(r["source"]) for r in self.rows]
+        groups, mx = [], 1
+        for sec in self.fe.get("sources", []):
+            items = []
+            for it in sec["items"]:
+                n = sum(1 for ps in plain_src if re.search(it["key"], ps))
+                mx = max(mx, n)
+                items.append((it, n))
+            groups.append((sec, items))
+        html_g = ""
+        for sec, items in groups:
+            html_g += f'<h3 class="zgroup">{esc(sec["h"])}</h3>' + (f'<p class="zgroup__l">{esc(sec["lead"])}</p>' if sec.get("lead") else "")
+            for it, n in items:
+                q = it.get("q") or re.sub(r"[\\^$()]", "", it["key"].split("|")[0]).strip()
+                where = esc(it.get("where", ""))
+                name = (f'<a href="{esc(it["url"])}" rel="noopener" target="_blank">{esc(it["n"])}</a>' if it.get("url") else esc(it["n"]))
+                cnt = (f'<a class="zrow__c" href="osa.html?q={quote(q)}" title="Zobrazit záznamy na ose"><i style="width:{max(4, round(n / mx * 60))}px"></i><b>{n}</b></a>'
+                       if n else '<span class="zrow__c"><b class="muted">–</b></span>')
+                html_g += (f'<div class="zrow"><span class="zrow__n">{name}<small>{where}</small></span>'
+                           f'<span class="zrow__d">{esc(it.get("d", ""))}</span>{cnt}</div>')
+        tot = len(self.rows)
+        ex = self.find("1974-02-26") or self.rows[0]
+        link = f"{SITE_URL}osa.html#{ex['id']}"
+        cite = (f'Ve jménu lilie. Skauting v Liberci {Y0} – dnes [online]. Memoriae Loci, z. ú. Záznam {date_short(ex)}. '
+                f'Dostupné z: {link} [cit.&nbsp;{self.today.day}.&nbsp;{self.today.month}.&nbsp;{self.today.year}].')
+        body = f"""<div class="wrap">
+<section class="zhead"><div><p class="kicker">Odkud to víme</p><h1 class="h1">Zdroje a metodika</h1>
+<p class="lead">Každý záznam na ose má zdroj, který si můžete otevřít. U každého také poctivě říkáme, jestli jsme ho četli v originále, nebo zatím jen strojově vytěžili.</p></div>
+<div class="vstat"><p class="vstat__h">Stav ověření · {tot} záznamů</p>
+<div class="vstat__bar"><span style="flex:{c["overeno"]} 1 0;background:#2f6b3f"></span><span style="flex:{c["dp"]} 1 0;background:#2a5a85"></span><span style="flex:{c["neovereno"]} 1 0;background:repeating-linear-gradient(135deg,#9c3b26 0 3px,#c97d68 3px 7px)"></span></div>
+<div class="vstat__g"><div><b style="color:#2f6b3f">{c["overeno"]}</b><span class="badge badge--overeno">ověřeno</span></div><div><b style="color:#2a5a85">{c["dp"]}</b><span class="badge badge--dp">odborná práce</span></div><div><b style="color:#9c3b26">{c["neovereno"]}</b><span class="badge badge--neovereno">k ověření</span></div></div></div></section></div>
+<section class="metod" id="metodika"><div class="wrap"><h2>Jak osa vzniká</h2><ol>
+<li><span>1</span><h3>Hledání</h3><p>Dobový tisk v digitálních knihovnách, kroniky oddílů, archivy, odborné práce a vzpomínky pamětníků.</p></li>
+<li><span>2</span><h3>Jeden řádek, jedna událost</h3><p>Datum s přesností, proud skautingu, stručný popis a zdroj s odkazem na konkrétní stranu.</p></li>
+<li><span>3</span><h3>Ověření</h3><p>Strojově vytěžené záznamy čekají na kontrolu v originále. Rozpory mezi prameny necháváme viditelné.</p></li>
+<li><span>4</span><h3>Ochrana osob</h3><p>Jména uvádíme jen u dospělých ve veřejných rolích. Děti z kronik a seznamů na webu nejmenujeme.</p></li></ol></div></section>
+<div class="wrap"><div class="zmain">
+<div><div class="sec-head" style="margin-bottom:16px"><h2 class="h2" style="font-size:44px">Prameny a literatura</h2><span class="count-note">Číslo = počet záznamů na ose · jeden záznam může mít víc zdrojů.</span></div>{html_g}</div>
+<aside class="aside"><div class="sbox"><h3>Našli jste chybu? Chcete spolupracovat?</h3><p style="font-size:15px">Opravy a doplnění vítáme – včetně odkazu na pramen. Rádi přivítáme i pomoc s ověřováním.</p>
+<a class="btn btn--plain" href="doplnit.html">Doplnit nebo upřesnit</a><a class="btn btn--o btn--plain" href="kontakt.html">Kontaktovat autora</a></div></aside>
+</div>
+<section class="cite" id="citace"><div><h2>Jak citovat</h2><p>Každý záznam má vlastní trvalý odkaz – najdete ho po rozkliknutí záznamu.</p></div>
+<p class="cite__t" data-cite>{cite}</p>
+<div class="cite__b"><button type="button" data-copy-from="[data-cite]">Kopírovat citaci</button><button type="button" data-copy="{link}">Kopírovat odkaz</button></div></section>
+</div>"""
+        self.page("zdroje.html", "Zdroje a metodika", "Prameny a literatura k časové ose skautingu v Liberci: dobový tisk, kroniky, archivy a odborné práce. Jak osa vzniká a jak ji citovat.", body, "zdroje")
+
+    # ===== Doplnit =====
+    def build_add(self):
+        wip = (f'<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Odesílání spustíme v nejbližších dnech – do té doby prosím pošlete podnět e-mailem na '
+               f'<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+        body = f"""<div class="wrap"><div class="fmain">
+<div><p class="kicker">Víte víc?</p><h1 class="h1">Doplnit nebo upřesnit</h1>
+<p class="lead" style="margin-bottom:36px">Oprava data, chybějící událost, fotka z tábora nebo kronika na půdě – všechno pomůže. Ozveme se, než cokoli zveřejníme.</p>
+<form class="form" method="post" action="{FORM_ACTION}" data-wip>
+<fieldset><legend>Co chcete poslat?</legend><div class="form__types">
+<label><input type="radio" name="typ" value="oprava" checked>Opravu záznamu na ose</label><label><input type="radio" name="typ" value="udalost">Novou událost</label>
+<label><input type="radio" name="typ" value="fotky">Fotky nebo dokumenty</label><label><input type="radio" name="typ" value="vzpominka">Vzpomínku pamětníka</label></div></fieldset>
+<div class="fref" data-ref hidden><span style="font-weight:600">Opravujete:</span><span data-ref-t></span></div>
+<input type="hidden" name="zaznam" value="">
+<div class="fgrid fgrid--w"><label class="fld">Kdy (rok nebo datum)<input name="kdy" type="text" placeholder="např. léto 1974"></label>
+<label class="fld">Oddíl, středisko nebo místo<input name="kde" type="text" placeholder="např. Flotila, Harcovská přehrada"></label></div>
+<label class="fld">Co víte<textarea name="text" rows="6" required placeholder="Popište, co se stalo nebo co je v záznamu špatně."></textarea></label>
+<label class="fld">Odkud to víte (nepovinné)<input name="zdroj" type="text" placeholder="kronika, výstřižek, vlastní vzpomínka…"></label>
+<div class="flink"><label class="fld">Odkaz na fotky nebo skeny<input name="odkaz" type="url" placeholder="https://… (Google Disk, Úschovna, WeTransfer, OneDrive)"></label>
+<p class="finfo">{INFO}<span>Soubory sem nenahrávejte – skeny bývají velké. Nahrajte je na úložiště a vložte odkaz, odkud si je můžeme stáhnout. Ideálně skenujte v 300 dpi a odkaz nechte platný aspoň 14 dní.</span></p></div>
+<div class="fgrid"><label class="fld">Vaše jméno<input name="jmeno" type="text" autocomplete="name"></label><label class="fld">E-mail pro odpověď<input name="email" type="email" autocomplete="email" required></label></div>
+<label class="hp" aria-hidden="true">Nevyplňujte<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
+<label class="fcheck"><input type="checkbox" name="uvest" value="ano">Chci být uveden/a jako zdroj u záznamu (jinak zůstanete anonymní).</label>
+<label class="fcheck"><input type="checkbox" name="souhlas" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na tento podnět. <a href="kontakt.html#osobni-udaje">Ochrana osobních údajů</a></label>
+{wip}
+<div class="fsubmit"><button class="btn btn--y" type="submit">Odeslat</button></div>
+<div class="fmsg" data-msg hidden></div>
+</form></div>
+<aside class="fside">
+<div class="dbox"><h2>Co se stane potom</h2><ol><li>Podnět si přečteme a případně se doptáme.</li><li>Údaj ověříme v pramenech, které máme k dispozici.</li><li>Záznam na ose doplníme nebo opravíme a uvedeme zdroj.</li></ol></div>
+<div class="sbox" style="font-size:15px;padding:24px"><h2 style="font-size:22px">Fotky s dětmi</h2><p>Děti na fotkách a v kronikách na webu nejmenujeme. Pokud fotku zveřejníme, bude bez jmen.</p></div>
+<div class="obox"><p class="cd" style="font-size:26px;line-height:1.1;color:#111">Raději e-mailem?</p><a class="btn btn--y btn--sm" href="mailto:{EMAIL}?subject={quote('Ve jménu lilie – doplnění')}">Napsat e-mail</a></div>
+</aside></div></div>"""
+        self.page("doplnit.html", "Doplnit nebo upřesnit", "Pošlete opravu, novou událost, fotky nebo vzpomínku k historii skautingu v Liberci.", body, "doplnit")
+
+    # ===== Kontakt =====
+    def build_contact(self):
+        body = f"""<div class="wrap">
+<section class="page-head" style="padding-bottom:40px"><p class="kicker">Ozvěte se</p><h1 class="h1">Kontakt</h1>
+<p class="lead">Máte dotaz, opravu nebo materiály? Napište přímo autorovi. Údaje o provozovateli najdete níže.</p></section>
+<div class="kgrid">
+<div class="kcard kcard--author span2"><p class="ksmall">Autor časové osy</p><h2>Mgr. Lukáš Koula – Soník</h2>
+<p style="max-width:560px">Skaut střediska Mustang Liberec od roku 1996 a člen Krajské rady Junáka Libereckého kraje.</p>
+<div class="kbtns"><a class="btn" href="mailto:{EMAIL}">Napsat e-mail</a><a class="btn btn--o" href="doplnit.html">Doplnit nebo upřesnit</a></div></div>
+<div class="kcard"><p class="ksmall">Provozovatel webu</p><div style="display:flex;gap:14px;align-items:center"><img src="img/memoriae-loci.svg" alt="" width="44" height="46"><h2>Memoriae Loci, z. ú.</h2></div>
+<dl><dt>Sídlo</dt><dd>Mlýnská 602/31<br>460 01 Liberec</dd><dt>IČO</dt><dd>21168415</dd><dt>Forma</dt><dd>zapsaný ústav</dd><dt>Rejstřík</dt><dd>Krajský soud v Ústí nad Labem, sp. zn. U 257</dd><dt>Vznik</dt><dd>25. 1. 2024</dd></dl></div>
+<form class="kcard form span2" method="post" action="{FORM_ACTION}" data-wip style="gap:16px">
+<div><p class="ksmall" style="margin-bottom:4px">Kontaktní formulář</p><h2 style="font-size:36px">Napište nám</h2></div>
+<div class="fgrid"><label class="fld">Jméno<input name="jmeno" type="text" autocomplete="name" required></label><label class="fld">E-mail<input name="email" type="email" autocomplete="email" required></label></div>
+<label class="fld">Téma<select name="tema"><option>Dotaz k časové ose</option><option>Oprava nebo doplnění</option><option>Spolupráce (archiv, muzeum, oddíl)</option><option>Média</option><option>Jiné</option></select></label>
+<label class="fld">Zpráva<textarea name="zprava" rows="6" required></textarea></label>
+<label class="hp" aria-hidden="true">Nevyplňujte<input name="web" type="text" tabindex="-1" autocomplete="off"></label>
+<label class="fcheck"><input name="souhlas" type="checkbox" value="ano" required>Souhlasím se zpracováním údajů pro odpověď na zprávu. <a href="#osobni-udaje">Ochrana osobních údajů</a></label>
+<p class="fwip"><strong>Formulář právě zprovozňujeme.</strong> Do té doby prosím napište e-mail na <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<div class="fsubmit"><button class="btn" type="submit">Odeslat zprávu</button></div>
+<div class="fmsg" data-msg hidden></div>
+</form>
+<div class="kfill"><p class="ksmall">Za podpory</p><h2>Krajská rada Junáka Libereckého kraje</h2><p>Časová osa vzniká ve spolupráci s krajskou radou Junáka – českého skauta.</p></div>
+<div class="kfill"><p class="ksmall">Archivy a muzea</p><h2>Spolupráce na pramenech</h2><p>Máte ve sbírce skautské kroniky nebo fotografie z Liberecka? Rádi je zpracujeme a uvedeme zdroj.</p></div>
+<div class="kfill kdark span2" id="osobni-udaje"><p class="ksmall">Osobní údaje</p><h2>Ochrana osobních údajů</h2>
+<p>Jména v časové ose uvádíme jen u dospělých ve veřejných rolích, děti z kronik a seznamů nejmenujeme. Údaje z formulářů použijeme jen k odpovědi na vaši zprávu. Úplné zásady zpracování osobních údajů připravujeme spolu se spuštěním formulářů.</p></div>
+</div></div>"""
+        self.page("kontakt.html", "Kontakt", "Kontakt na autora časové osy skautingu v Liberci a údaje o provozovateli Memoriae Loci, z. ú.", body)
+
+    def build(self, out_dir):
+        self.out = Path(out_dir)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.pages = []
+        self.ver = self.today.strftime("%Y%m%d")
+        self.build_home()
+        self.build_eras()
+        for i, e in enumerate(self.eras):
+            self.build_era(e, self.eras[i - 1] if i else None, self.eras[i + 1] if i + 1 < len(self.eras) else None)
+        self.build_osa()
+        self.build_stories()
+        self.build_people()
+        self.build_map()
+        self.build_sources()
+        self.build_add()
+        self.build_contact()
+        shutil.copy(ROOT / "src" / "styles.css", self.out / "styles.css")
+        shutil.copy(ROOT / "src" / "app.js", self.out / "app.js")
         for d in ("img", "fonts"):
-            shutil.copytree(ROOT / "src" / d, out.parent / d, dirs_exist_ok=True)
-        shutil.copy(ROOT / "src" / "favicon.ico", out.parent / "favicon.ico")
-    page_tpl = (ROOT / "src" / "page.html").read_text(encoding="utf-8")
-    groups = [(k, v) for k, v in LINES.items() if any(c.get("proud") == k for c in people)]
-    people_main = "".join(
-        f'<section class="cards-sec"><h2 class="cards-sec__h">{v}</h2><div class="cards">'
-        + "".join(card_html(c, "person") for c in people if c.get("proud") == k) + '</div></section>'
-        for k, v in groups)
-    (out.parent / "osobnosti.html").write_text(render_page(
-        page_tpl, header("OSOBY"), css, robots_meta, base, "Osobnosti",
-        "Karty lidí, kteří vedli skauting v Liberci od roku 1911: Pfadfinder, junáci, skautky a židovští skauti.",
-        f"{len(people)} lidí, kteří liberecký skauting zakládali a vedli. U každého je přehled záznamů z časové osy, ve kterých se objevuje. Popisy vycházejí jen z osy a průběžně se doplňují.",
-        people_main, "Popisy označené 🤖 sepsal Claude z časové osy, čekají na kontrolu."), encoding="utf-8")
-
-    mapped = [c for c in places if c.get("souřadnice")]
-    unmapped = [c for c in places if not c.get("souřadnice")]
-    pts = [dict(id=c["id"], name=c["name"], l=c.get("proud", "kontext"), typ=c.get("typ", ""),
-                lat=float(c["souřadnice"].split(",")[0]), lon=float(c["souřadnice"].split(",")[1]),
-                approx=c.get("přesnost", "").startswith(("přibližně", "neurčeno")), n=len(c["events"])) for c in mapped]
-    places_main = ('<div id="map" class="map" role="region" aria-label="Mapa míst"></div>'
-                   '<p class="map__note">Plný bod = místo známe přesně nebo aspoň obec; kroužek = poloha je přibližná. Kliknutím na bod se dostanete na kartu místa.</p>'
-                   f'<section class="cards-sec"><h2 class="cards-sec__h">Místa na mapě ({len(mapped)})</h2><div class="cards">'
-                   + "".join(card_html(c, "place") for c in mapped) + '</div></section>'
-                   + (f'<section class="cards-sec"><h2 class="cards-sec__h">Zatím bez polohy ({len(unmapped)})</h2><div class="cards">'
-                      + "".join(card_html(c, "place") for c in unmapped) + '</div></section>' if unmapped else ""))
-    leaflet_css = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.css").read_text(encoding="utf-8")
-    leaflet_js = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
-    map_js = (ROOT / "src" / "map.js").read_text(encoding="utf-8")
-    script = (f"<script>{leaflet_js}</script>\n<script>var PLACES = {json.dumps(pts, ensure_ascii=False)};\n{map_js}</script>")
-    (out.parent / "mapa.html").write_text(render_page(
-        page_tpl, header("MAPA"), css, robots_meta, base, "Mapa míst",
-        "Mapa míst libereckého skautingu od roku 1911: heimy, klubovny, tábořiště, srazy a výlety.",
-        f"Heimy, klubovny, tábořiště, srazy a výlety ze záznamů časové osy – {len(places)} míst, {len(mapped)} z nich na mapě.",
-        places_main, "Mapové podklady © přispěvatelé OpenStreetMap (ODbL). Knihovna Leaflet (BSD-2).",
-        script, f"<style>{leaflet_css}</style>\n"), encoding="utf-8")
-
-    plain_src = [re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", r["source"]) for r in rows]
-    src_secs = []
-    for sec in fe.get("sources", []):
-        items = []
-        for it in sec["items"]:
-            n = sum(1 for ps in plain_src if re.search(it["key"], ps))
-            q = it.get("q") or re.sub(r"[\\^$()]", "", it["key"].split("|")[0]).strip()
-            where = it.get("where", "")
-            if it.get("url"):
-                where = f'<a href="{html.escape(it["url"])}" rel="noopener" target="_blank">{html.escape(where or "otevřít")}</a>'
-            else:
-                where = html.escape(where)
-            cnt = (f'<a class="src__n" href="osa.html?q={html.escape(q)}">{n}&times; v ose</a>' if n else "")
-            items.append(f'<li class="src"><p class="src__name">{html.escape(it["n"])}</p>'
-                         + (f'<p class="src__d">{html.escape(it["d"])}</p>' if it.get("d") else "")
-                         + f'<p class="src__meta">{where}{" · " if where and cnt else ""}{cnt}</p></li>')
-        src_secs.append(f'<section class="cards-sec"><h2 class="cards-sec__h">{html.escape(sec["h"])}</h2>'
-                        + (f'<p class="src__lead">{html.escape(sec["lead"])}</p>' if sec.get("lead") else "")
-                        + f'<ul class="srcs">{"".join(items)}</ul></section>')
-    (out.parent / "zdroje.html").write_text(render_page(
-        page_tpl, header("ZDROJE"), css, robots_meta, base, "Zdroje",
-        "Prameny a literatura k časové ose skautingu v Liberci 1912–1970: dobový tisk, skautské časopisy, almanachy, kroniky a odborné práce.",
-        "Z čeho časová osa vychází. U každého pramene je, kde se dá najít, a kolikrát se v ose objevuje – kliknutím se zobrazí příslušné záznamy.",
-        "".join(src_secs), "Seznam se doplňuje s každým novým pramenem."), encoding="utf-8")
-
-    if robots:
-        (out.parent / "robots.txt").write_text(
-            "User-agent: *\nAllow: /\n" if production else "User-agent: *\nDisallow: /\n",
-            encoding="utf-8")
-    mode = "produkce" if production else "staging (noindex)"
-    print(f"OK – {len(rows)} událostí, {len(years)} let, {mode} -> {out}")
+            shutil.copytree(ROOT / "src" / d, self.out / d, dirs_exist_ok=True)
+        shutil.copy(ROOT / "src" / "favicon.ico", self.out / "favicon.ico")
+        (self.out / "robots.txt").write_text("User-agent: *\nAllow: /\n" if self.production else "User-agent: *\nDisallow: /\n", encoding="utf-8")
+        mode = "produkce" if self.production else "staging (noindex)"
+        print(f"OK – {len(self.rows)} událostí, {len(self.pages)} stránek, {mode} -> {self.out}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data" / "casova-osa.md"))
-    ap.add_argument("--out", default=str(ROOT / "dist" / "index.html"))
-    ap.add_argument("--no-robots", action="store_true", help="nezapisovat robots.txt (lokální náhled)")
-    ap.add_argument("--asset-base", default="", help="URL webu, odkud brát obrázky a písma (náhled v trezoru)")
-    ap.add_argument("--people", default=None, help="soubor s kartami osobností (výchozí data/osobnosti.md)")
-    ap.add_argument("--places", default=None, help="soubor s místy (výchozí data/mista.md)")
+    ap.add_argument("--out", default=str(ROOT / "dist"))
+    ap.add_argument("--people", default=str(ROOT / "data" / "osobnosti.md"))
+    ap.add_argument("--places", default=str(ROOT / "data" / "mista.md"))
     a = ap.parse_args()
-    build(a.data, a.out, not a.no_robots, os.environ.get("PRODUCTION") == "1", a.asset_base, a.people, a.places)
+    out = a.out[:-11] if a.out.endswith("/index.html") else a.out
+    Site(a.data, a.people, a.places, os.environ.get("PRODUCTION") == "1").build(out)

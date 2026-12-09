@@ -149,6 +149,12 @@
       "w": 729,
       "h": 526,
       "credit": "Tábor 1. dívčího oddílu v Drhlenech, léto 1969 – jedna z družin. Foto: kronika 1. dívčího oddílu, archiv Severočeského muzea v Liberci (DP L. Kouly 2021, příloha 15)"
+    },
+    "vesela-stavba-1946": {
+      "alt": "Junáci stavějí stanový tábor s podsadami na louce u lesa",
+      "w": 1030,
+      "h": 705,
+      "credit": "Budování tábora ve Veselé u Rovenska pod Troskami, léto 1946. Foto: album ve sbírce Severočeského muzea v Liberci (přefoceno, archiv L. Kouly, DSC_2201)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -870,9 +876,13 @@
         "main": "zavody-1924",
         "small": [
           "svojsik-portret",
-          "rz-1913"
+          "rz-1913",
+          "tabor-1932",
+          "lilie-1936",
+          "racci-1937"
         ]
-      }
+      },
+      "short": "Pfadfinder až válka"
     },
     {
       "from": 1945,
@@ -888,7 +898,9 @@
         ]
       },
       "page_lead": "Obnova Junáka v Liberci po válce, oddíly, smečky a kluby oldskautů, vrchol v roce 1947, přechod pod Svaz mládeže a proces s libereckými vedoucími.",
-      "status_note": "Epocha je ověřená v pramenech: Stráž severu 1945–1951, SOČ Jana Mareše (2007), Drbohlavovy Drobečky, sborník 50 let 1. oddílu, diplomová práce Ivy Krupauerové o procesu 1952 a almanach oblastního srazu 1947. Další doplnění už jen z archivů."
+      "status_note": "Epocha je ověřená v pramenech: Stráž severu 1945–1951, SOČ Jana Mareše (2007), Drbohlavovy Drobečky, sborník 50 let 1. oddílu, diplomová práce Ivy Krupauerové o procesu 1952 a almanach oblastního srazu 1947. Další doplnění už jen z archivů.",
+      "short": "Obnova",
+      "card_img": "vesela-stavba-1946"
     },
     {
       "from": 1952,
@@ -904,7 +916,8 @@
         "small": [
           "drhleny-1969"
         ]
-      }
+      },
+      "short": "Mezi zákazy"
     },
     {
       "from": 1970,
@@ -920,7 +933,8 @@
         ]
       },
       "page_lead": "Po zákazu v roce 1970 přežívá skautská práce v turistických oddílech mládeže pod TJ Dynamo, Lokomotiva a Ještěd a ve vodácké Flotile. Navenek tomíci, uvnitř skauti – až do prosince 1989, kdy se oddíly hlásí zpátky k Junáku.",
-      "status_note": "Epocha je zpracovaná ze všech pramenů dostupných online: diplomové práce, kroniky TOM Mustang (1972–1990), článek o 12. oddílu (1971–2008), kniha Náčelník, weby středisek a Paměť národa (Dománek, Nevrlý, Eliáš, Ševčík, Cvrček). Záznamy z okresních novin Vpřed stojí na úryvcích fulltextu, celé texty jsou jen ve studovně KVK. Na ověření čekají fondy SOkA Liberec (TJ Dynamo, Lokomotiva, Ještěd, OV ČSTV, ODPM) a kroniky Dvojky, Stopy, Flotily a katolického oddílu."
+      "status_note": "Epocha je zpracovaná ze všech pramenů dostupných online: diplomové práce, kroniky TOM Mustang (1972–1990), článek o 12. oddílu (1971–2008), kniha Náčelník, weby středisek a Paměť národa (Dománek, Nevrlý, Eliáš, Ševčík, Cvrček). Záznamy z okresních novin Vpřed stojí na úryvcích fulltextu, celé texty jsou jen ve studovně KVK. Na ověření čekají fondy SOkA Liberec (TJ Dynamo, Lokomotiva, Ještěd, OV ČSTV, ODPM) a kroniky Dvojky, Stopy, Flotily a katolického oddílu.",
+      "short": "Druhý zákaz"
     },
     {
       "from": 1989,
@@ -937,7 +951,8 @@
           "mustang-zapis-1990",
           "vapno-1994"
         ]
-      }
+      },
+      "short": "Obnova Junáka"
     },
     {
       "from": 2000,
@@ -952,7 +967,86 @@
       "hero": {
         "main": "viska-2012",
         "small": []
-      }
+      },
+      "short": "Současnost"
+    }
+  ],
+  "home": {
+    "hero": "vesela-stavba-1946",
+    "hero_tag": "1946 · stavba tábora ve Veselé",
+    "small": [
+      "charlie-90-leta",
+      "majak-nalodeni"
+    ]
+  },
+  "people_img": {
+    "karel-svehla": "charlie-90-leta"
+  },
+  "person_featured": {
+    "id": "karel-svehla",
+    "text": "Zakladatel Mustangů, kteří přežili normalizaci jako turistický oddíl."
+  },
+  "stories": [
+    {
+      "date": "1970-07-21",
+      "years": "1970 – 2002",
+      "meta": "vodní skauti",
+      "title": "Půlnočník, který přežil normalizaci",
+      "text": "Táborové noviny Neptun Times vycházely každou noc po poradě kapitanátu – za Majáku, Flotily i Svazarmu.",
+      "img": "majak-nalodeni",
+      "pinned": true,
+      "cat": "vodni"
+    },
+    {
+      "date": "1977-11-16",
+      "years": "1976 – 1977",
+      "meta": "Flotila",
+      "title": "Heyerdahl píše libereckým klukům",
+      "text": "Dva světoví mořeplavci posílají pozdravy oddílu, který se navenek jmenoval pionýrský.",
+      "home": true,
+      "cat": "vodni"
+    },
+    {
+      "date": "1984",
+      "years": "1984",
+      "meta": "expedice",
+      "title": "Expedice Delta",
+      "text": "Trasa měla vést do SSSR, pak k Černému moři. Skončila v deltě Dunaje – s šedesáti účastníky.",
+      "home": true,
+      "cat": "vodni",
+      "match": "Expedice Delta"
+    },
+    {
+      "date": "1974-02-26",
+      "years": "1974",
+      "meta": "Flotila",
+      "title": "Pionýrský slib vodních skautů",
+      "text": "Nováčci Flotily skládají pionýrský slib na besedě s milicionáři – paradox normalizace.",
+      "cat": "vodni"
+    },
+    {
+      "date": "1996",
+      "years": "1990 – 1996",
+      "meta": "expedice",
+      "title": "Z Liberce až do moře",
+      "text": "Flotila doplula po Nise a Odře až do Baltu – necelých 400 km za tři týdny.",
+      "cat": "vodni",
+      "match": "Expedice Nisa"
+    },
+    {
+      "date": "1938-09-23",
+      "years": "1938",
+      "meta": "mobilizace",
+      "title": "„Nenechte nikdy zaniknout skautskou myšlenku!“",
+      "text": "Vzkaz vůdce 1. oddílu Jana Poštolky na útržku z notesu, když rukoval."
+    },
+    {
+      "date": "1992-07-16",
+      "years": "1992",
+      "meta": "expedice",
+      "title": "Vodní skauti v Nizozemsku",
+      "text": "Expedice Overijssel: 44 vodních skautů Flotily pluje pramicemi po nizozemských řekách a kanálech.",
+      "cat": "vodni"
     }
   ]
 }
