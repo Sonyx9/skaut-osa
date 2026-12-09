@@ -21,16 +21,5 @@ a.btn:hover{background:#fff}
 <p>Historie skautingu v Liberci „Ve jménu lilie“ je nově na webu Memoriae Loci.</p>
 <a class="btn" id="go" href="https://memoriaeloci.cz/ve-jmenu-lilie/">Navštívit web</a>
 </main>
-<script>
-/* Tlačítko vede na odpovídající stránku: osa.html#e1911 → memoriaeloci.cz/ve-jmenu-lilie/osa/#e1911 */
-(function () {
-  var p = location.pathname.replace(/^\/skaut-osa\/?/, "");
-  if (p === "index.html") p = "";
-  else if (/^[\w-]+\.html$/.test(p)) p = p.slice(0, -5) + "/";
-  else if (p && !/\/$/.test(p)) p = "";
-  var url = "https://memoriaeloci.cz/ve-jmenu-lilie/" + p + location.search + location.hash;
-  document.getElementById("go").href = url;
-})();
-</script>
 </body>
 </html>
