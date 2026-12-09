@@ -923,3 +923,15 @@ img { height: auto; }
 /* fix: karty příběhů se na mobilu nesmí smrštit pod obsah */
 .st-small { flex: 1 0 auto; }
 @media (max-width: 900px) { .eras-strip a { min-width: 0; } .st-small__img { min-height: 140px; } }
+
+/* osobnosti: filtr na mobilu sbalený */
+.os-tog { display: none; }
+.os-opts { display: contents; }
+@media (max-width: 900px) {
+  .os-tog { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); background: transparent; font-family: inherit; font-weight: 700; font-size: 15px; color: var(--ink); cursor: pointer; }
+  .os-tog::after { content: "▾"; transition: transform .15s; }
+  .os-tog[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .os-opts { display: none; }
+  .os-opts.open { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+  .os-opts .sep { display: none; }
+}

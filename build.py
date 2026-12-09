@@ -956,8 +956,9 @@ class Site:
 <section class="os-top"><div><p class="kicker">Rejstřík lidí na ose · dospělí ve veřejných rolích</p><h1 class="h1">Osobnosti</h1>
 <p class="lead">Zakladatelé, vůdci oddílů a kapitáni – {len(self.people)} lidí. U každého vidíte, kdy působil a jak často se objevuje v pramenech. Každý má vlastní stránku s tím, co jsme o něm dohledali.</p></div>{feat}</section>
 <div class="os-tools" data-filter-controls><div class="toolbar"><label class="sr" for="q">Hledat osobnost</label><input id="q" class="search" type="search" placeholder="Jméno, přezdívka nebo role…" autocomplete="off">
+<button class="os-tog" type="button" aria-expanded="false" aria-controls="os-opts" data-os-tog>Filtrovat a řadit</button><div class="os-opts" id="os-opts">
 <button class="chip" type="button" data-sort="doba" aria-pressed="true">Podle doby</button><button class="chip" type="button" data-sort="abc" aria-pressed="false">Podle abecedy</button><button class="chip" type="button" data-sort="n" aria-pressed="false">Nejvíc záznamů</button>
-<span class="sep"></span><button class="chip" type="button" data-all aria-pressed="true">Všichni</button>{chips}<span class="grow"></span><span class="count-note" data-count></span></div></div>
+<span class="sep"></span><button class="chip" type="button" data-all aria-pressed="true">Všichni</button>{chips}</div><span class="grow"></span><span class="count-note" data-count></span></div></div>
 <div data-filter data-people style="padding-bottom:80px">
 <div class="ptable__h" aria-hidden="true"><span>Osobnost</span><span>Role</span><span class="life-ticks">{ticks}</span><span>Záznamů</span></div>
 <div data-list>{rows}</div>

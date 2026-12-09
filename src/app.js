@@ -316,3 +316,11 @@
 
   openTarget();
 })();
+
+document.querySelectorAll('[data-os-tog]').forEach(b => {
+  const box = document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click', () => {
+    const o = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', o); box.classList.toggle('open', o);
+  });
+});
