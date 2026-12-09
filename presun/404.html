@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex, follow">
 <title>Ve jménu lilie se přestěhovala na memoriaeloci.cz</title>
 <link rel="canonical" href="https://memoriaeloci.cz/ve-jmenu-lilie/">
-<meta http-equiv="refresh" content="3;url=https://memoriaeloci.cz/ve-jmenu-lilie/">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f1ea;color:#1d1d1b;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px;box-sizing:border-box}
 main{max-width:560px;text-align:center}
@@ -20,10 +19,10 @@ a.btn:hover{background:#fff}
 <main>
 <h1>Časová osa se přestěhovala</h1>
 <p>Historie skautingu v Liberci „Ve jménu lilie“ je nově na webu Memoriae Loci.</p>
-<a class="btn" id="go" href="https://memoriaeloci.cz/ve-jmenu-lilie/">Přejít na memoriaeloci.cz/ve-jmenu-lilie</a>
+<a class="btn" id="go" href="https://memoriaeloci.cz/ve-jmenu-lilie/">Navštívit web</a>
 </main>
 <script>
-/* Stará adresa (sonyx9.github.io/skaut-osa/osa.html#e1911) → nová (memoriaeloci.cz/ve-jmenu-lilie/osa/#e1911) */
+/* Tlačítko vede na odpovídající stránku: osa.html#e1911 → memoriaeloci.cz/ve-jmenu-lilie/osa/#e1911 */
 (function () {
   var p = location.pathname.replace(/^\/skaut-osa\/?/, "");
   if (p === "index.html") p = "";
@@ -31,7 +30,6 @@ a.btn:hover{background:#fff}
   else if (p && !/\/$/.test(p)) p = "";
   var url = "https://memoriaeloci.cz/ve-jmenu-lilie/" + p + location.search + location.hash;
   document.getElementById("go").href = url;
-  setTimeout(function () { location.replace(url); }, 1500);
 })();
 </script>
 </body>

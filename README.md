@@ -22,7 +22,7 @@ Formuláře (Doplnit, Kontakt) posílají na `FORM_ACTION` v `build.py` – zat�
 
 ## Nasazení
 
-Push do `main` spustí GitHub Actions (`.github/workflows/pages.yml`), který na sonyx9.github.io/skaut-osa nasadí jen stránku o přestěhování (`presun/`) s přesměrováním starých odkazů na memoriaeloci.cz. Lokální náhled: `python3 build.py` (staging s noindex) do `dist/`.
+Push do `main` spustí GitHub Actions (`.github/workflows/pages.yml`), který na sonyx9.github.io/skaut-osa nasadí jen stránku o přestěhování (`presun/`) s tlačítkem na odpovídající stránku memoriaeloci.cz (nasazuje ji `pages.yml` i `static.yml` – stačí jeden z nich). Lokální náhled: `python3 build.py` (staging s noindex) do `dist/`.
 
 **Ostrý web je na memoriaeloci.cz/ve-jmenu-lilie/.** Sestavuje ho workflow repa `memoriae-loci`: stáhne toto repo a spustí
 

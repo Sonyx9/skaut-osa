@@ -37,7 +37,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           # Upload entire repository
-          path: '.'
+          # stejný obsah jako pages.yml – jen stránka o přestěhování (celý web je na memoriaeloci.cz/ve-jmenu-lilie/)
+          path: 'presun'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
