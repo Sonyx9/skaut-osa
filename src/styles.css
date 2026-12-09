@@ -185,7 +185,7 @@ a:hover { color: #000; }
 .overview { background: var(--sand); padding: 64px 0 72px; }
 .overview__box { background: #fff; padding: 28px 28px 20px; border: 1px solid var(--line); }
 .eras-strip { display: flex; gap: 4px; margin-top: 10px; }
-.eras-strip a { min-width: 0; min-height: 64px; padding: 10px 12px; background: var(--sand-2); text-decoration: none; color: #111; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.eras-strip a { min-width: 132px; min-height: 64px; padding: 10px 12px; background: var(--sand-2); text-decoration: none; color: #111; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .eras-strip a:hover { background: var(--ink); color: #fff; }
 .eras-strip a:hover b { color: var(--accent); }
 .eras-strip b { font-family: var(--cd); font-weight: 800; font-size: 20px; line-height: 1; white-space: nowrap; }
@@ -919,3 +919,7 @@ img { height: auto; }
   .tabs a span:last-child { font-size: 18px; }
   .ep__img img, .era-card__img img, .ehero figure img, .st-feat img { width: 100%; max-width: 100%; }
 }
+
+/* fix: karty příběhů se na mobilu nesmí smrštit pod obsah */
+.st-small { flex: 1 0 auto; }
+@media (max-width: 900px) { .eras-strip a { min-width: 0; } .st-small__img { min-height: 140px; } }

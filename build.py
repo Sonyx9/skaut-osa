@@ -560,8 +560,8 @@ class Site:
         strip = ""
         for e in self.eras:
             span = e["y_to"] - e["y_from"] + (1 if e["n"] == len(self.eras) else 0)
-            lab = e["label"] if span > 9 else f'{str(e["from"])[2:]}–{str(e["to"])[2:]}'
-            sub = f'{esc(e.get("short", ""))} · {len(e["rows"])}' if span > 9 else str(len(e["rows"]))
+            lab = e["label"]
+            sub = f'{esc(e.get("short", ""))} · {len(e["rows"])}' if e.get("short") else str(len(e["rows"]))
             strip += f'<a href="{e["href"]}" style="flex:{max(span, 6)} 1 0"><b>{lab}</b><span>{sub}</span></a>'
         lanes = ""
         for k, nm in LANE_NAMES.items():
