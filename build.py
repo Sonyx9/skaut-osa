@@ -401,7 +401,7 @@ class Site:
 <div class="sf__bottom">
 <div><span style="color:#e3dfd4"><strong>Provozovatel:</strong> Memoriae Loci, z. ú. · Mlýnská 602/31, 460 01 Liberec · IČO 21168415</span>
 <span>Zapsáno v rejstříku ústavů u Krajského soudu v Ústí nad Labem, sp. zn. U 257</span>
-<span>© {self.today.year} Memoriae Loci, z. ú. · Web vytvořil Lukáš Koula · {len(self.rows)} událostí · sestaveno {self.today.day}. {self.today.month}. {self.today.year}</span></div>
+<span>© {self.today.year} Memoriae Loci, z. ú. · Web vytvořil <a href="https://lukaskoula.com/liberec/" rel="noopener">Lukáš Koula</a> · {len(self.rows)} událostí · sestaveno {self.today.day}. {self.today.month}. {self.today.year}</span></div>
 <span class="sf__links"><a href="kontakt.html">Kontakt</a><a href="kontakt.html#osobni-udaje">Ochrana osobních údajů</a><a href="#obsah">Nahoru ↑</a></span>
 </div>
 </div></section>
