@@ -191,6 +191,12 @@
       "w": 1400,
       "h": 2026,
       "credit": "Neptunův křtěcí list Flotily. Archiv Flotily"
+    },
+    "vezir-2009": {
+      "alt": "Vladimír Cvrček – Vezír, vousatý muž ve svetru, klubovna Flotily",
+      "w": 1360,
+      "h": 1700,
+      "credit": "Vladimír Cvrček – Vezír v klubovně Flotily, 2009. Foto: soubor Vezíroviny, archiv Flotily"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -1016,7 +1022,9 @@
     ]
   },
   "people_img": {
-    "karel-svehla": "charlie-90-leta"
+    "karel-svehla": "charlie-90-leta",
+    "vladimir-cvrcek": "vezir-2009",
+    "ab-svojsik": "svojsik-portret"
   },
   "person_featured": {
     "id": "karel-svehla",
