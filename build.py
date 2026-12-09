@@ -329,7 +329,8 @@ class Site:
                 f'sizes="{sizes}" width="{im["w"]}" height="{im["h"]}" alt="{esc(alt if alt is not None else im["alt"])}"{load}>')
 
     def credit(self, name):
-        return self.fe["images"][name].get("credit", self.fe["credit"])
+        c = self.fe["images"][name].get("credit", self.fe["credit"])
+        return re.sub(r"[;,]?\s*❓.*$", "", c).strip().rstrip(";,") + ("" if c.rstrip().endswith((")", ".")) or "❓" in c else "")
 
     # ----- společné kousky -----
     def badge(self, r):
@@ -774,7 +775,7 @@ class Site:
         span = e["y_to"] - e["y_from"] + 1
         nexta = (f'<a class="next-ep" href="{nxt["href"]}"><span><small>Další epocha</small><b>{nxt["label"]} · {esc(nxt["title"])}</b></span><span>→</span></a>'
                  if nxt else '<a class="next-ep" href="epochy.html"><span><small>Zpět</small><b>Všechny epochy</b></span><span>→</span></a>')
-        body = f"""<div class="mini"><div class="mini__in"><span class="mini__l">Celá osa<br>{Y0} – dnes</span>{self.mini(e["y_from"], e["y_to"])}</div></div>
+        body = f"""<div class="mini"><div class="mini__in"><span class="mini__l">Celá osa <br>{Y0} – dnes</span>{self.mini(e["y_from"], e["y_to"])}</div></div>
 <section class="ehero"><div class="wrap"><div class="ehero__in">
 <div><nav class="ehero__nav" aria-label="Sousední epochy">{navp}</nav>
 <p class="kicker">Epocha {e["n"]} ze {len(self.eras)}</p><h1>{e["from"]} – {e["to"]}</h1><p class="ehero__t">{esc(e["title"])}</p>
@@ -1226,7 +1227,8 @@ class Site:
         self.out.mkdir(parents=True, exist_ok=True)
         self.pages = []
         self.sitemap = []
-        self.ver = self.today.strftime("%Y%m%d")
+        import hashlib
+        self.ver = hashlib.md5((ROOT / "src" / "styles.css").read_bytes() + (ROOT / "src" / "app.js").read_bytes()).hexdigest()[:8]
         self.build_home()
         self.build_eras()
         for i, e in enumerate(self.eras):

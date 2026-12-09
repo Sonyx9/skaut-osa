@@ -693,7 +693,7 @@ a.zrow__c:hover b { text-decoration: underline; }
   .ep__img img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .ep__y { font-size: 44px; }
   .ep h2 { font-size: 26px; }
-  .ep__box { display: flex; }
+  .ep__box { display: flex; flex-direction: column; align-items: stretch; }
   /* epocha */
   .ehero__in { grid-template-columns: 1fr; gap: 24px; padding: 24px 0 32px; }
   .ehero figure { order: -1; }
@@ -906,3 +906,16 @@ html { scroll-padding-top: 90px; }
   .rec__row, .orow { padding-bottom: 8px; }
 }
 .orow__s a { display: inline-block; padding: 4px 0; }
+
+/* mobil: nic nesmí stránku roztáhnout do strany */
+html, body { overflow-x: clip; max-width: 100%; }
+main, .wrap, section, article, figure { min-width: 0; }
+img { height: auto; }
+@media (max-width: 900px) {
+  .ep-strip { flex-wrap: wrap; overflow: visible; }
+  .ep-strip a { flex: 1 1 30% !important; justify-content: center; }
+  .tabs__in { flex-wrap: wrap; overflow: visible; }
+  .tabs a { min-width: 0; flex: 1 1 100%; padding: 10px 16px; border-bottom-width: 4px; }
+  .tabs a span:last-child { font-size: 18px; }
+  .ep__img img, .era-card__img img, .ehero figure img, .st-feat img { width: 100%; max-width: 100%; }
+}
