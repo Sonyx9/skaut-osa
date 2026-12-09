@@ -593,3 +593,83 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - role: zakladatel a vůdce TOM Mustang při TJ Dynamo Liberec (1972–1989), zakladatel střediska Mustang (1989/1990)
 - hledat: Švehl|Charlie\b
 - popis: 🤖 Předtím vedl oddíly v pražském 12. středisku Mustangů; po zákazu skautingu se přestěhoval do Liberce. 16. 10. 1972 založil pod TJ Dynamo Liberec oddíl TOM Mustang (3. TOM TJ Dynamo), který do roku 1989 vyrostl na čtyři registrované oddíly TOM se zhruba stovkou členů; oddíly vedl záměrně skautsky („celou dobu jsem pevně věřil, že přijde doba, kdy tyto oddíly obléknou skautský kroj“). V roce 1979 v TJ Dynamo zároveň specialista na orientační závody (Kultura a sport Liberecka 9/1979). V dopise Mustangům 4. 1. 1990 otevřeně přiznal, že oddíl od roku 1972 vedl jako skautský. V prosinci 1989 přivezl z Prahy sedmibodové prohlášení obnoveného Junáka a 19. 12. 1989 stál u rozhodnutí založit středisko Junáka Mustang; v lednu 1990 školil jeho vedení; vůdce střediska 405.05 Mustang (1990: 144–151 členů). Podle M. Dománka (PN 2025) byl v letech 1968–70 skautským vedoucím v Praze a dokonce v náčelnictvu Junáka (potvrzuje sám Švehla na mustang-lbc.cz: Tomsa „kolega z náčelnictva“; do Liberce v prosinci 1970); po infarktu (asi 1988) předal asi na rok vedení Mickymu. Psal paměti (❓ dohledat). Zemřel (podle L. Kouly; datum dohledat). (DP 2021; Kronika TOM Mustang, díly 01–34; Paměť národa – M. Dománek 2025)
+
+## Michael Dománek
+- id: michael-domanek
+- přezdívka: Micky
+- proud: cz-svaz
+- období: 1972–2008
+- role: vedoucí Mustangů za nemoci K. Švehly (1988–1989), předseda Okresní rady Junáka Liberec (2008)
+- hledat: Dománek|Dománk|\bMicky\b|\bMickym\b|\bMickyho\b
+- popis: 🤖 * 1963 (Paměť národa). K Mustangům Karla Švehly se dostal přes souseda z domu Miloše Zapletala a patřil k první skupině, která 16. 10. 1972 přišla na první schůzku před libereckou radnici. Po Švehlově infarktu vedl asi rok (1988–1989) celé „středisko“ Mustangů; zhruba 16. 11. 1989 mu vedení předal zpět a odjel na půlroční stáž do Londýna se vzkazem, ať Mustangy přihlásí, kdyby vznikl skaut – za dva týdny dostal od Charlieho pohled „Úkol splněn“. V létě 1990 jel jako člen delegace Junáka na jamboree do Japonska. V roce 2008 stál v čele Okresní rady Junáka v Liberci (osm středisek, asi třicet oddílů). Jeho vzpomínky (Paměť národa 2025) jsou na ose zatím z automatického přepisu a čekají na ověření poslechem.
+
+## Bohuslav Eliáš
+- id: bohuslav-elias
+- přezdívka: Ron
+- proud: cz-svaz
+- období: 1969–1991
+- role: zakladatel katolického skautského oddílu v Liberci (1969), vedoucí oddílu mládeže TJ Ještěd (1970–1989), vůdce střediska Ichtys (1991)
+- hledat: Bohuslav Eliáš|Eliáš(?!e?k)|Eliášov
+- popis: 🤖 * 1937 (Paměť národa), ředitel chrámového sboru, stavař, později učitel; jako vlče začínal u salesiánů v Pardubicích. Po vůdcovských zkouškách v roce 1969 založil v Liberci katolický skautský oddíl z ministrantů (asi 25 členů ve čtyřech družinách), ke kterému se přidali i nevěřící kamarádi. V létě 1970 na táboře v Černousech odmítl obvinění funkcionářů SSM, že nutí kluky k náboženským úkonům. Po zákazu Junáka převedl oddíl jednotlivými přihláškami pod TJ Ještěd Liberec a do roku 1989 s ním uspořádal 11 stálých a 5 putovních táborů. V roce 1991 vedl středisko Ichtys s křesťanským zaměřením (75 členů); jeho oddíly Ichthys dnes pracují ve středisku Šurean. Vzpomínky z Paměti národa jsou na ose zatím z automatického přepisu.
+
+## Eva Sluková
+- id: eva-slukova
+- přezdívka: Fous
+- proud: cz-svaz
+- období: 1968–1979
+- role: vůdkyně dívčích oddílů (1968–1970 Úplněk, od 1972 dívčí oddíl TJ Dynamo)
+- hledat: Eva Sluková|Evou Slukovou|\bFous\b|\bFousem\b
+- popis: 🤖 Knihovnice. V dubnu 1968 zapisovala do kroniky obnovu dívčích oddílů – zájem dětí byl velký, chyběly ale vůdkyně a rádkyně. V letech 1968–1970 vedla oddíl Úplněk. Od roku 1972 formálně vedla dívčí 1. oddíl turistického odboru TJ Dynamo Liberec, pokračování 1. oddílu skautek. Se staršími z oddílů Zeta a Náčelníka tvořila od roku 1975 skupinu SPERHO (puťáky po rumunských Karpatech). V roce 1979 ji Kultura a sport Liberecka uvádí jako vedoucí dívčích oddílů Dynama.
+
+## Zbyněk Janeček
+- id: zbynek-janecek
+- přezdívka: Smeták
+- proud: cz-svaz
+- období: 1990
+- role: předseda obnovené Okresní rady Junáka Liberec
+- hledat: Janeček|Smeták
+- popis: 🤖 Na počátku roku 1990 předseda obnovené okresní rady Junáka v Liberci. Rada v krátké době připravila kurzy pro asi sto nových vůdců oddílů a besedy o historii skautingu, na které přijel i náčelník Junáka Václav Břicháček; jen v Liberci tehdy vzniklo dvanáct středisek.
+
+## René Bělohradský
+- id: rene-belohradsky
+- přezdívka: Renda
+- proud: cz-svaz
+- období: 1990–1995
+- role: obnovitel skautingu v Hejnicích, vůdce střediska Iserín
+- hledat: René Bělohradský|\bRenda\b
+- popis: 🤖 Učitel angličtiny na ZDŠ v Hejnicích. Od 1. 4. 1990 obnovoval skauting v Hejnicích; v roce 1991 vzniklo samostatné středisko č. 19 Iserín. Tábořilo se na Vrbové louce u Raspenavy, v roce 1994 v Nizozemsku; v únoru 1995 získal oddíl vlastní klubovnu. Od roku 1995 už jen oddíl, po roce 2005 se jako 19. oddíl Iserín vrátil pod středisko Stopa Liberec.
+
+## Václav Hartman
+- id: vaclav-hartman
+- přezdívka: Kobra
+- proud: cz-svaz
+- období: 1991
+- role: vůdce střediska Ještěd
+- hledat: Hartman
+- popis: 🤖 V roce 1991 vůdce střediska Ještěd (95 členů a 24 oldskautů), které navazuje na 1. a 11. oddíl skautů a 3. oddíl oldskautů. Jeho heslo: „Je lépe začínat s málem a vše si zasloužit poctivou prací.“ Na tábor brali oddíly i chlapce z rodin volyňských Čechů.
+
+## Jiří Janáček
+- id: jiri-janacek-leos
+- přezdívka: Leoš
+- proud: cz-svaz
+- období: 1990–1992
+- role: okresní tiskový zpravodaj Junáka, redaktor rubriky Junácká hlídka
+- hledat: Janáček – Leoš|\bLeoš\b
+- popis: 🤖 V letech 1991–1992 vedl jako okresní tiskový zpravodaj rubriku Junácká hlídka v libereckém obdeníku Region a stěžoval si, že střediska o sobě píšou čím dál méně. ❓ Zda jde o téhož J. Janáčka, který s R. Andělem sepsal životopis Jaroslava Tomsy, není ověřeno.
+
+## Vladimír Procházka
+- id: vladimir-prochazka
+- přezdívka: Chroust
+- proud: cz-svaz
+- období: 1971–1972
+- role: ředitel Okresního domu pionýrů a mládeže, kryl Dvanáctku
+- hledat: Vladimír Procházka|Procházka – Chroust
+- popis: 🤖 Ve školním roce 1971/72 jako ředitel ODPM poskytl „střechu“ Dvanáctce (oddíl Miloše Zapletala), která tehdy pracovala pod sportovním oddílem Slávie (33 členů, tábor ve Starých Hutích 1972).
+
+## Jaroslav Bečka
+- id: jaroslav-becka
+- proud: cz-svaz
+- období: 1975
+- role: instruktor Flotily, autor oplachtění pramic
+- hledat: Bečk
+- popis: 🤖 V roce 1975 vedl instruktory Flotily, kteří během roku přestavěli pramice na plachetnice (kýl z kotlového plechu, stěžně ze smrčků, plachty ze stanoviny). Vznikla turistická třída „LF“ a první regata o „Modrou stuhu Orlíku“; Flotila pak nabízela technické náčrty oplachtění i ostatním oddílům.
