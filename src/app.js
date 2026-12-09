@@ -55,7 +55,7 @@
     if (y) { y.classList.add("show-all"); var b = $(".more-btn", y); if (b) b.hidden = true; }
     if (el.tagName === "DETAILS") el.open = true;
     var d = $("details", el);
-    if (el.tagName === "LI" && d) d.open = true;
+    if (el.tagName !== "DETAILS" && d) d.open = true;
     $$(".hit").forEach(function (x) { x.classList.remove("hit"); });
     el.classList.add("hit");
     setTimeout(function () { el.scrollIntoView({ block: "center" }); }, 30);

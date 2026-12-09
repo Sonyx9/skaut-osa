@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-SITE_URL = "https://sonyx9.github.io/skaut-osa/"
+SITE_URL = os.environ.get("SITE_URL", "https://sonyx9.github.io/skaut-osa/").rstrip("/") + "/"
 EMAIL = "lukas.koula@skaut.cz"
 FORM_ACTION = "https://script.google.com/macros/s/[APPS_SCRIPT_ID]/exec"
 
@@ -47,7 +47,7 @@ EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]️?")
 Y0 = 1911
 BANS = [(1940, 1945), (1950, 1968), (1970, 1989)]  # [od, do) – Junák zakázán
 RENEW = [1945, 1968, 1989]
-CHAP_COLORS = [("#7a5230", "#f1e6d9"), ("#2a5a85", "#e1e9f2"), ("#8a6a10", "#f8eecd"),
+CHAP_COLORS = [("#7a5230", "#f1e6d9"), ("#2a5a85", "#e1e9f2"), ("#73580c", "#f8eecd"),
                ("#2f6b3f", "#e3efe6"), ("#765a14", "#f3ead2"), ("#9c3b26", "#f6e3dd")]
 PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>'
 INFO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#625d4f" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'
@@ -124,12 +124,12 @@ def inline_md(s):
 def summary_text(t, n=280):
     """Text do řádku: bez otevřených otázek, zkrácený. Vrací (html, zkráceno?)."""
     main = t.split("❓")[0].strip().rstrip("(").strip()
-    cut = main != t.strip()
+    cut = main != t.strip() or "](" in main
     plain = strip_links(main)
     if len(plain) > n:
         plain = plain[:n].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
-        return html.escape(EMOJI.sub("", plain).strip(), quote=False), True
-    return inline_md(main), cut
+        cut = True
+    return html.escape(EMOJI.sub("", plain).strip(), quote=False), cut
 
 
 CITE = re.compile(r"\b(DP|BP|SOČ|PN|Mareš|Zachariáš|Marečková|Krupauerová|Vít,|Vpřed|Stráž severu|Severák|[Kk]ronika|Drobečky|Paměť národa|web|archiv|DSC_|Muzeum|E-knihovna|Kultura a sport|nekrolog|rozhovor|Publikace|sborník|deník 20|protokol|Náčelník –|Náčelník, chronologie|OCR|KVK)|\.cz\b|\b(19|20)\d\d, s\. \d")
@@ -172,6 +172,48 @@ def bio(text):
         else:
             paras.append(cur)
     return paras, cites
+
+
+def _acc_word(w, fem):
+    if not w or w[0].islower() or w.endswith(".") or len(w) < 2:
+        return w
+    if fem:
+        if w.endswith("á"):
+            return w[:-1] + "ou"
+        if w.endswith("a"):
+            return w[:-1] + "u"
+        if w.endswith("ie"):
+            return w[:-1] + "i"
+        return w
+    if w.endswith("ý"):
+        return w[:-1] + "ého"
+    if w.endswith("í"):
+        return w + "ho"
+    if w.endswith("a"):
+        return w[:-1] + "u"
+    if w.endswith("o"):
+        return w[:-1] + "a"
+    if w.endswith("e"):
+        return w + "ho"
+    if w.endswith("ěk"):
+        soft = {"n": "ň", "d": "ď", "t": "ť"}
+        return w[:-3] + soft.get(w[-3], w[-3]) + "ka"
+    if w.endswith("ek") and w[-3] not in "aeiouyáéíóúůý":
+        return w[:-2] + "ka"
+    if w.endswith("el") and w[-3] not in "aeiouyáéíóúůý":
+        return w[:-2] + "la"
+    if w[-1] in "ňťď":
+        return w[:-1] + {"ň": "n", "ť": "t", "ď": "d"}[w[-1]] + "ě"
+    if w[-1] in "šžčřcjz":
+        return w + "e"
+    return w + "a"
+
+
+def accusative(name):
+    """4. pád jména pro věty typu „Znali jste Karla Švehlu?“ (pravidla pro česká a německá jména v rejstříku)."""
+    words = name.split()
+    fem = any(re.search(r"(á|ová)$", x) for x in words[1:]) or (len(words) == 1 and name.endswith(("ová", "á")))
+    return " ".join(_acc_word(x, fem) for x in words)
 
 
 def date_short(r):
@@ -363,9 +405,32 @@ class Site:
             f'<span{" class=tm" if y in (1911, 1940, 1970, 2000, self.y1) else ""} style="left:{pct(y, self.y1):.2f}%">{y}</span>' for y in ys) + "</div>"
 
     # ----- stránka -----
-    def page(self, name, title, desc, body, cur="", script="", head=""):
+    def page(self, name, title, desc, body, cur="", script="", head="", img=None, ld=None, crumbs=None, ptype="WebPage"):
         robots = "" if self.production else '<meta name="robots" content="noindex, nofollow">\n'
-        full = title if title.startswith("Historie skautingu") else f"{title} – Ve jménu lilie"
+        full = title if "Ve jménu lilie" in title or len(title) > 48 else f"{title} – Ve jménu lilie"
+        url = SITE_URL + ("" if name == "index.html" else name)
+        im = img or self.fe["home"]["hero"]
+        imurl = f"{SITE_URL}img/{im}-1400.webp"
+        meta = self.fe["images"][im]
+        graph = [
+            {"@type": "Organization", "@id": SITE_URL + "#org", "name": "Memoriae Loci, z. ú.", "legalName": "Memoriae Loci, z. ú.",
+             "url": SITE_URL, "logo": SITE_URL + "img/memoriae-loci.svg", "taxID": "21168415",
+             "address": {"@type": "PostalAddress", "streetAddress": "Mlýnská 602/31", "postalCode": "460 01", "addressLocality": "Liberec", "addressCountry": "CZ"}},
+            {"@type": "WebSite", "@id": SITE_URL + "#web", "url": SITE_URL, "name": "Ve jménu lilie",
+             "alternateName": "Historie skautingu v Liberci", "inLanguage": "cs", "publisher": {"@id": SITE_URL + "#org"}},
+            {"@type": ptype, "@id": url + "#page", "url": url, "name": full, "description": desc, "inLanguage": "cs",
+             "isPartOf": {"@id": SITE_URL + "#web"}, "primaryImageOfPage": {"@type": "ImageObject", "url": imurl}}]
+        if crumbs:
+            items = [("Úvod", SITE_URL)] + [(n, SITE_URL + u) for n, u in crumbs]
+            graph.append({"@type": "BreadcrumbList", "@id": url + "#crumbs", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]})
+            graph[2]["breadcrumb"] = {"@id": url + "#crumbs"}
+        for node in ld or []:
+            graph.append(node)
+            if node.get("@id", "").endswith("#main"):
+                graph[2]["mainEntity"] = {"@id": node["@id"]}
+        jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+        self.sitemap.append(url)
         doc = f"""<!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -373,10 +438,20 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {robots}<title>{esc(full)}</title>
 <meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
 <meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ve jménu lilie">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:image" content="{imurl}">
+<meta property="og:image:width" content="{meta["w"]}">
+<meta property="og:image:height" content="{meta["h"]}">
+<meta property="og:image:alt" content="{esc(meta["alt"])}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{jsonld}</script>
 <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/memoriae-loci.svg" type="image/svg+xml">
@@ -538,7 +613,7 @@ class Site:
         stories = f"""<section class="stories-home"><div class="wrap wrap--n">
 <div class="sec-head"><h2 class="h2">Příběhy</h2><a class="btn btn--y" href="pribehy.html">Projít všechny příběhy →</a></div>
 <div class="sh-grid">{big}<div class="st-side">{smalls}</div></div></div></section>"""
-        self.page("index.html", "Historie skautingu v Liberci – Ve jménu lilie",
+        self.page("index.html", f"Historie skautingu v Liberci od roku {Y0} – Ve jménu lilie",
                   f"Historie skautingu v Liberci od roku {Y0}: časová osa s {len(self.rows)} záznamy, šest epoch, osobnosti, mapa míst a zdroje.",
                   hero + overview + epochs + stories)
 
@@ -562,19 +637,20 @@ class Site:
 </article>"""
         body = f"""<div class="wrap"><section class="page-head"><p class="kicker">{Y0} – dnes</p><h1 class="h1">Šest epoch</h1>
 <p class="lead" style="margin-bottom:32px">Hranice epoch dělají zákazy a obnovy. Každá epocha má kapitoly – kratší úseky, ve kterých se dá číst jako v knize.</p>
-<nav class="ep-strip" aria-label="Epochy">{strip}</nav></section>
+<nav class="ep-strip" aria-label="Skok na epochu">{strip}</nav></section>
 <div style="padding-bottom:80px">{arts}</div></div>"""
-        self.page("epochy.html", "Epochy", "Šest epoch libereckého skautingu od roku 1911: hranice dělají zákazy a obnovy Junáka.", body, "epochy")
+        self.page("epochy.html", f"Epochy libereckého skautingu {Y0}–{self.y1}", "Šest epoch libereckého skautingu od roku 1911: hranice dělají zákazy a obnovy Junáka.", body, "epochy", img=self.eras[1].get("img"), crumbs=[("Epochy", "epochy.html")], ptype="CollectionPage")
 
     # ===== Epocha – detail =====
     def row_html(self, r, extra=False):
         cls = "rec fi" + (" is-extra" if extra else "")
         note = '<small>zpráva v tisku</small>' if r["precision"] == "tisk" else ""
         t, cut = summary_text(r["text"])
-        return (f'<details class="{cls}" id="{r["id"]}" {self.data_attrs(r)}><summary class="rec__row">'
+        return (f'<div class="{cls}" id="{r["id"]}" {self.data_attrs(r)}><details><summary class="rec__row">'
                 f'<span class="rec__d">{date_short(r)}{note}</span><span class="dot" data-l="{r["line"]}"></span>'
                 f'<p class="rec__t">{t} <span class="tw" aria-hidden="true">{"celý text a zdroj" if cut else "zdroj"}</span></p>'
-                f'{self.badge(r)}{self.upr(r)}</summary>{self.rec_more(r, full=cut)}</details>')
+                f'<span class="slot"></span><span class="slot"></span></summary>{self.rec_more(r, full=cut)}</details>'
+                f'<div class="rec__side rec__row">{self.badge(r)}{self.upr(r)}</div></div>')
 
     def key_html(self, r, p=None):
         f = self.features.get(r["id"], {})
@@ -666,7 +742,7 @@ class Site:
                 for j, r in enumerate(ctx))
             body_years += (f'<article class="eyear ecols fy" id="r{y}" style="--k:{k};--kt:{t}"><div class="eyear__y"><b>{y}</b>'
                            f'<span>{len(rs)} {plural(len(rs), "záznam", "záznamy", "záznamů")}</span></div>'
-                           f'<div class="eyear__rows">{"".join(html_rows)}{more}</div><aside class="eyear__ctx" aria-label="Mezitím">{ctx_html}</aside></article>')
+                           f'<div class="eyear__rows">{"".join(html_rows)}{more}</div><aside class="eyear__ctx" aria-label="Mezitím v roce {y}">{ctx_html}</aside></article>')
         tabs = ""
         for i, p in enumerate(eps):
             if not self.prows(p):
@@ -713,7 +789,9 @@ class Site:
 <p class="osa-empty" data-empty hidden>Tomu filtru nic neodpovídá. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
 {nexta}
 </div>"""
-        self.page(e["href"], f'{e["label"]} – {e["title"]}', e.get("page_lead", e["lead"]), body, "epochy")
+        et = f'Skauting v Liberci {e["from"]}–{e["to"]}: {e["title"]}'
+        self.page(e["href"], et if len(et) <= 62 else f'Skauting v Liberci {e["from"]}–{e["to"]}', short_text(e.get("page_lead", e["lead"]), 158), body, "epochy",
+                  img=main_img, crumbs=[("Epochy", "epochy.html"), (e["label"], e["href"])], ptype="CollectionPage")
 
     # ===== Časová osa =====
     def build_osa(self):
@@ -752,11 +830,12 @@ class Site:
             for r in rs:
                 t, cut = summary_text(r["text"])
                 rows_html.append(
-                    f'<details class="rec fi" id="{r["id"]}" {self.data_attrs(r)}><summary class="orow">'
+                    f'<div class="rec fi" id="{r["id"]}" {self.data_attrs(r)}><details><summary class="orow">'
                     f'<span class="orow__d">{date_short(r)}{"<small>zpráva v tisku</small>" if r["precision"] == "tisk" else ""}</span>'
                     f'<span class="orow__l" data-l="{r["line"]}"><span class="dot" data-l="{r["line"]}"></span>{SHORT[r["line"]]}</span>'
-                    f'<p class="orow__t rec__t">{t}{" <span class=tw aria-hidden=true>celý text</span>" if cut else ""}</p><span class="orow__s">{short_src(r["source"])}</span>'
-                    f'{self.badge(r)}{self.upr(r)}</summary>{self.rec_more(r, full=cut)}</details>')
+                    f'<p class="orow__t rec__t">{t}{" <span class=tw aria-hidden=true>celý text</span>" if cut else ""}</p><span class="slot"></span>'
+                    f'<span class="slot"></span><span class="slot"></span></summary>{self.rec_more(r, full=cut)}</details>'
+                    f'<div class="rec__side orow"><span class="orow__s">{short_src(r["source"])}</span>{self.badge(r)}{self.upr(r)}</div></div>')
             out.append(f'<section class="oyear fy{" oyear--ban" if ban else ""}" id="r{y}"><div class="oyear__h"><h2>{y}</h2><span>{note}</span>'
                        + (f'<span class="oyear__ch">{esc(ch["title"])}</span>' if ch else "") + f'</div>{"".join(rows_html)}</section>')
         body = f"""<div class="wrap">
@@ -778,7 +857,7 @@ class Site:
 <p class="osa-empty" data-empty hidden>Tomu filtru nic neodpovídá. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
 <div class="osa-foot"><span>Kliknutím na záznam zobrazíte celý zdroj, ověření a souvislosti.</span><a href="zdroje.html#citace">Jak citovat záznam</a></div>
 </div></div>"""
-        self.page("osa.html", "Časová osa", f"Časová osa skautingu v Liberci od roku {Y0}: {len(self.rows)} záznamů se zdrojem a stavem ověření.", body, "osa")
+        self.page("osa.html", f"Časová osa skautingu v Liberci {Y0}–{self.y1}", f"Časová osa skautingu v Liberci od roku {Y0}: {len(self.rows)} záznamů se zdrojem a stavem ověření.", body, "osa", crumbs=[("Časová osa", "osa.html")], ptype="CollectionPage")
 
     # ===== Příběhy =====
     def build_stories(self):
@@ -808,7 +887,8 @@ class Site:
 {f'<div style="text-align:center;margin-top:32px"><button class="btn btn--o" type="button" data-more-stories>Načíst další příběhy ({len(cards_l) - 9})</button></div>' if len(cards_l) > 9 else ""}
 <div class="st-note"><div><h2>Znáte příběh, který by sem patřil?</h2><p>Výprava, oddíl, kronika nebo člověk, o kterém se v osе píše jen jedním řádkem – napište nám.</p></div><a class="btn" href="doplnit.html">Navrhnout příběh</a></div>
 <div style="height:80px"></div></div>"""
-        self.page("pribehy.html", "Příběhy", "Příběhy z historie libereckého skautingu – delší čtení za záznamy časové osy.", body, "pribehy")
+        self.page("pribehy.html", "Příběhy libereckého skautingu", "Příběhy z historie libereckého skautingu – vodní skauti, výpravy, zákazy i obnovy. Delší čtení za záznamy časové osy.", body, "pribehy",
+                  img=pin["img"], crumbs=[("Příběhy", "pribehy.html")], ptype="CollectionPage")
 
     # ===== Osobnosti =====
     def person_years(self, c):
@@ -828,7 +908,7 @@ class Site:
     def lifeline(self, c, axis_cls="ban--soft"):
         a, b = self.person_years(c)
         bans = "".join(f'<span class="{axis_cls}" style="left:{pct(x, self.y1):.2f}%;width:{pct(z, self.y1) - pct(x, self.y1):.2f}%"></span>' for x, z in BANS)
-        return (f'<span class="life" aria-label="Působení {a}–{b}">{bans}<span class="life__axis"></span>'
+        return (f'<span class="life" role="img" aria-label="Působení {a}–{b}">{bans}<span class="life__axis"></span>'
                 f'<span class="life__bar" data-l="{c.get("proud", "kontext")}" style="left:{pct(a, self.y1):.2f}%;width:{max(0.8, pct(b + 1, self.y1) - pct(a, self.y1)):.2f}%"></span></span>')
 
     def avatar(self, c, cls="mono"):
@@ -879,7 +959,7 @@ class Site:
 <p class="osa-empty" data-empty hidden>Nikoho takového v rejstříku nemáme. <button class="more-btn" type="button" data-reset>Zrušit filtr</button></p>
 <p class="muted" style="font-size:14px;margin-top:24px">Popisy osobností vycházejí jen ze záznamů časové osy. Texty označené „ke kontrole“ sepsal Claude z osy a čekají na kontrolu.</p>
 </div></div>"""
-        self.page("osobnosti.html", "Osobnosti", f"Rejstřík {len(self.people)} osobností libereckého skautingu od roku 1911 – kdy působili a co o nich víme.", body, "osobnosti")
+        self.page("osobnosti.html", "Osobnosti libereckého skautingu", f"Rejstřík {len(self.people)} osobností libereckého skautingu od roku 1911 – kdy působili a co o nich víme.", body, "osobnosti", img="charlie-90-leta", crumbs=[("Osobnosti", "osobnosti.html")], ptype="CollectionPage")
         for c in self.people:
             self.build_person(c)
 
@@ -935,10 +1015,20 @@ class Site:
 {f'<div class="abox"><h2>Místa</h2><ul>{places}</ul></div>' if places else ""}
 <div class="abox"><h2>Souvisí</h2><ul>{rel}</ul></div>
 {f'<div class="sbox"><p style="font-weight:700;color:#111">Zdroje medailonu</p><p>{" · ".join(esc(s) for s in srcs[:10])}</p></div>' if srcs else ""}
-<div class="ybox"><p class="ybox__h">Víte o této osobnosti víc?</p><p>Vzpomínky, fotky a dokumenty pomohou medailon doplnit.</p><a class="btn btn--plain" href="doplnit.html?o={c["id"]}">Doplnit medailon</a></div>
+<div class="ybox"><p class="ybox__h">{f"Znali jste {esc(accusative(c['name']))}?" if ya >= 1945 and len(c["name"].split()) > 1 else "Víte o této osobnosti víc?"}</p><p>Vzpomínky, fotky a dokumenty pomohou medailon doplnit.</p><a class="btn btn--plain" href="doplnit.html?o={c["id"]}">Doplnit medailon</a></div>
 </aside></div></div>"""
-        desc = short_text(popis or c.get("role", ""), 150)
-        self.page(f"osobnost-{c['id']}.html", c["name"] + (f" – {nk}" if nk else ""), desc or c["name"], body, "osobnosti")
+        desc = short_text(f'{c["name"]}{" („" + nk + "“)" if nk else ""}, {c.get("role", "")}. {popis}' if c.get("role") else popis or c["name"], 155)
+        url = f"osobnost-{c['id']}.html"
+        person = {"@type": "Person", "@id": SITE_URL + url + "#main", "name": c["name"], "description": desc or c.get("role", ""),
+                  "url": SITE_URL + url, "mainEntityOfPage": {"@id": SITE_URL + url + "#page"}}
+        if nk:
+            person["alternateName"] = nk
+        if im:
+            person["image"] = f"{SITE_URL}img/{im}-1400.webp"
+        base = c["name"] + (f" – {nk}" if nk else "")
+        title = next(t for t in (f"{base} · skauting v Liberci – Ve jménu lilie", f"{base} · skauting v Liberci", f"{base} – Ve jménu lilie", base) if len(t) <= 62)
+        self.page(url, title, desc or c["name"], body, "osobnosti", img=im, ld=[person],
+                  crumbs=[("Osobnosti", "osobnosti.html"), (c["name"], url)], ptype="ProfilePage")
 
     # ===== Mapa =====
     def build_map(self):
@@ -992,8 +1082,8 @@ class Site:
         leaflet_js = (ROOT / "src" / "vendor" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
         map_js = (ROOT / "src" / "map.js").read_text(encoding="utf-8")
         script = f"<script>{leaflet_js}</script>\n<script>var PLACES = {json.dumps(pts, ensure_ascii=False)};\n{map_js}</script>\n"
-        self.page("mapa.html", "Mapa míst", f"Mapa {len(self.places)} míst libereckého skautingu od roku {Y0}: heimy, klubovny, tábořiště, srazy a výlety.",
-                  body, "mapa", script, f"<style>{leaflet_css}</style>\n")
+        self.page("mapa.html", "Mapa skautských míst na Liberecku", f"Mapa {len(self.places)} míst libereckého skautingu od roku {Y0}: heimy, klubovny, tábořiště, srazy a výlety.",
+                  body, "mapa", script, f"<style>{leaflet_css}</style>\n", img="vapno-1994", crumbs=[("Mapa míst", "mapa.html")])
 
     # ===== Zdroje =====
     def build_sources(self):
@@ -1046,7 +1136,7 @@ class Site:
 <p class="cite__t" data-cite>{cite}</p>
 <div class="cite__b"><button type="button" data-copy-from="[data-cite]">Kopírovat citaci</button><button type="button" data-copy="{link}">Kopírovat odkaz</button></div></section>
 </div>"""
-        self.page("zdroje.html", "Zdroje a metodika", "Prameny a literatura k časové ose skautingu v Liberci: dobový tisk, kroniky, archivy a odborné práce. Jak osa vzniká a jak ji citovat.", body, "zdroje")
+        self.page("zdroje.html", "Zdroje a metodika historie skautingu v Liberci", "Prameny a literatura k časové ose skautingu v Liberci: dobový tisk, kroniky, archivy a odborné práce. Jak osa vzniká a jak ji citovat.", body, "zdroje", crumbs=[("Zdroje", "zdroje.html")])
 
     # ===== Doplnit =====
     def build_add(self):
@@ -1080,7 +1170,7 @@ class Site:
 <div class="sbox" style="font-size:15px;padding:24px"><h2 style="font-size:22px">Fotky s dětmi</h2><p>Děti na fotkách a v kronikách na webu nejmenujeme. Pokud fotku zveřejníme, bude bez jmen.</p></div>
 <div class="obox"><p class="cd" style="font-size:26px;line-height:1.1;color:#111">Raději e-mailem?</p><a class="btn btn--y btn--sm" href="mailto:{EMAIL}?subject={quote('Ve jménu lilie – doplnění')}">Napsat e-mail</a></div>
 </aside></div></div>"""
-        self.page("doplnit.html", "Doplnit nebo upřesnit", "Pošlete opravu, novou událost, fotky nebo vzpomínku k historii skautingu v Liberci.", body, "doplnit")
+        self.page("doplnit.html", "Doplnit historii skautingu v Liberci", "Pošlete opravu, novou událost, fotky nebo vzpomínku k historii skautingu v Liberci.", body, "doplnit", crumbs=[("Doplnit", "doplnit.html")])
 
     # ===== Kontakt =====
     def build_contact(self):
@@ -1109,12 +1199,29 @@ class Site:
 <div class="kfill kdark span2" id="osobni-udaje"><p class="ksmall">Osobní údaje</p><h2>Ochrana osobních údajů</h2>
 <p>Jména v časové ose uvádíme jen u dospělých ve veřejných rolích, děti z kronik a seznamů nejmenujeme. Údaje z formulářů použijeme jen k odpovědi na vaši zprávu. Úplné zásady zpracování osobních údajů připravujeme spolu se spuštěním formulářů.</p></div>
 </div></div>"""
-        self.page("kontakt.html", "Kontakt", "Kontakt na autora časové osy skautingu v Liberci a údaje o provozovateli Memoriae Loci, z. ú.", body)
+        self.page("kontakt.html", "Kontakt – historie skautingu v Liberci", "Kontakt na autora časové osy skautingu v Liberci a údaje o provozovateli Memoriae Loci, z. ú.", body, crumbs=[("Kontakt", "kontakt.html")], ptype="ContactPage")
+
+    def build_404(self):
+        body = f"""<div class="wrap"><section class="page-head" style="padding-bottom:80px"><p class="kicker">Chyba 404</p><h1 class="h1">Tahle stránka tu není</h1>
+<p class="lead" style="margin-bottom:28px">Odkaz je možná starý nebo v něm je překlep. Zkuste časovou osu nebo epochy.</p>
+<div class="kbtns"><a class="btn" href="{SITE_URL}osa.html">Časová osa</a><a class="btn btn--o" href="{SITE_URL}epochy.html">Epochy</a><a class="btn btn--o" href="{SITE_URL}">Úvod</a></div></section></div>"""
+        self.page("404.html", "Stránka nenalezena", "Stránka nenalezena.", body)
+        self.sitemap.remove(SITE_URL + "404.html")
+        p = self.out / "404.html"
+        d = p.read_text(encoding="utf-8")
+        d = d.replace('<link rel="canonical" href="' + SITE_URL + '404.html">\n', "")
+        if self.production:
+            d = d.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+        # 404 se servíruje z libovolné cesty – relativní odkazy přepsat na absolutní
+        d = re.sub(r'(href|src)="(?!https?:|mailto:|#|/)([^"]+)"', lambda m: f'{m.group(1)}="{SITE_URL}{m.group(2)}"', d)
+        d = d.replace('srcset="img/', f'srcset="{SITE_URL}img/').replace(", img/", f", {SITE_URL}img/")
+        p.write_text(d, encoding="utf-8")
 
     def build(self, out_dir):
         self.out = Path(out_dir)
         self.out.mkdir(parents=True, exist_ok=True)
         self.pages = []
+        self.sitemap = []
         self.ver = self.today.strftime("%Y%m%d")
         self.build_home()
         self.build_eras()
@@ -1132,7 +1239,10 @@ class Site:
         for d in ("img", "fonts"):
             shutil.copytree(ROOT / "src" / d, self.out / d, dirs_exist_ok=True)
         shutil.copy(ROOT / "src" / "favicon.ico", self.out / "favicon.ico")
-        (self.out / "robots.txt").write_text("User-agent: *\nAllow: /\n" if self.production else "User-agent: *\nDisallow: /\n", encoding="utf-8")
+        self.build_404()
+        urls = "".join(f"<url><loc>{esc(u)}</loc></url>\n" for u in self.sitemap)
+        (self.out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
+        (self.out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n" if self.production else "User-agent: *\nDisallow: /\n", encoding="utf-8")
         mode = "produkce" if self.production else "staging (noindex)"
         print(f"OK – {len(self.rows)} událostí, {len(self.pages)} stránek, {mode} -> {self.out}")
 
