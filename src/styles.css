@@ -984,3 +984,10 @@ img { height: auto; }
 .totop:hover { background: #fff; color: #000; }
 @media (max-width: 900px) { .totop { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
+
+/* příběhy – připravujeme */
+.st-prep { padding: 40px 44px; background: var(--sand); border-left: 6px solid var(--accent); max-width: 860px; }
+.st-prep__k { display: inline-block; margin-bottom: 12px; padding: 4px 10px; background: var(--ink); color: #fff; font-family: var(--cd); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.st-prep h2 { margin: 0 0 10px; font-family: var(--cd); font-weight: 800; font-size: 36px; line-height: 1.05; color: #111; }
+.st-prep p { color: #1d1d1b; margin: 0 0 22px; max-width: 640px; font-size: 18px; line-height: 1.55; }
+@media (max-width: 900px) { .st-prep { padding: 24px 20px; } .st-prep h2 { font-size: 28px; } .st-prep .btn { width: 100%; justify-content: center; } }

@@ -326,6 +326,10 @@
       t.textContent = "doplnění k epoše č. " + ep;
       hid.value = "epocha:" + ep; ref.hidden = false;
       var r3 = $("input[name=typ][value=udalost]"); if (r3) r3.checked = true;
+    } else if (params.get("typ") === "pribeh") {
+      t.textContent = "článek nebo tip na příběh";
+      hid.value = "pribeh"; ref.hidden = false;
+      var r4 = $("input[name=typ][value=pribeh]"); if (r4) r4.checked = true;
     }
   }
 

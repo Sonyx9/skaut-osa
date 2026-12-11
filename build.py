@@ -60,6 +60,12 @@ PREC = {"událost": "událost", "tisk": "dobový tisk", "rok": "rok"}
 MONTHS_NOM = ["", "leden", "únor", "březen", "duben", "květen", "červen", "červenec",
               "srpen", "září", "říjen", "listopad", "prosinec"]
 EMOJI = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]️?")
+# Příběhy zatím skryté – po napsání prvních článků přepnout na True
+STORIES_LIVE = False
+PREP_PANEL = ('<div class="st-prep"><span class="st-prep__k">Připravujeme</span>'
+              '<h2>Máte článek nebo tip na příběh?</h2>'
+              '<p>Výprava, oddíl, kronika nebo člověk, o kterém se na ose píše jen jedním řádkem. Pošlete nám text, fotky nebo jen tip, o čem psát – příběhy z nich připravujeme.</p>'
+              '<a class="btn" href="doplnit.html?typ=pribeh">Poslat článek nebo tip <span class="arr">→</span></a></div>')
 Y0 = 1911
 BANS = [(1940, 1945), (1950, 1968), (1970, 1989)]  # [od, do) – Junák zakázán
 RENEW = [1945, 1968, 1989]
@@ -686,6 +692,9 @@ class Site:
         stories = f"""<section class="stories-home"><div class="wrap wrap--n">
 <div class="sec-head"><h2 class="h2">Příběhy</h2><a class="btn btn--y" href="pribehy.html">Projít všechny příběhy →</a></div>
 <div class="sh-grid">{big}<div class="st-side">{smalls}</div></div></div></section>"""
+        if not STORIES_LIVE:
+            stories = f"""<section class="stories-home"><div class="wrap wrap--n">
+<div class="sec-head"><h2 class="h2">Příběhy</h2></div>{PREP_PANEL}</div></section>"""
         self.page("index.html", f"Historie skautingu v Liberci od roku {Y0} – Ve jménu lilie",
                   f"Historie skautingu v Liberci od roku {Y0}: časová osa s {len(self.rows)} záznamy, šest epoch, osobnosti, mapa míst a zdroje.",
                   hero + overview + epochs + stories)
@@ -954,6 +963,15 @@ class Site:
             cards_l.append(f'<a class="st-card{" is-more" if k >= 9 else ""}" href="osa.html#{r["id"]}" data-era="{e["n"] if e else ""}">{img}<span class="st-card__b">'
                            f'<span class="st-card__m">{s["years"]} · {esc(s["meta"])} <span class="prep">připravujeme</span></span>'
                            f'<span class="st-card__t">{esc(s["title"])}</span><span class="st-card__p">{esc(s["text"])}</span><span class="go">Záznam na ose →</span></span></a>')
+        if not STORIES_LIVE:
+            body = f"""<div class="wrap">
+<section class="page-head"><p class="kicker">Za záznamy z osy</p><h1 class="h1">Příběhy</h1>
+<p class="lead">Delší čtení o lidech, výpravách a věcech, které se do jednoho řádku osy nevejdou.</p></section>
+{PREP_PANEL}
+<div style="height:80px"></div></div>"""
+            self.page("pribehy.html", "Příběhy libereckého skautingu – připravujeme", "Příběhy z historie libereckého skautingu připravujeme. Máte článek nebo tip na příběh? Pošlete nám ho.", body, "pribehy",
+                      crumbs=[("Příběhy", "pribehy.html")], ptype="CollectionPage")
+            return
         body = f"""<div class="wrap">
 <section class="page-head"><p class="kicker">Za záznamy z osy</p><h1 class="h1">Příběhy</h1>
 <p class="lead">Delší čtení o lidech, výpravách a věcech, které se do jednoho řádku osy nevejdou. Každý příběh bude odkazovat na své záznamy a zdroje. První příběhy právě píšeme – zatím vedou na záznamy na časové ose.</p></section>
@@ -1233,7 +1251,7 @@ class Site:
 <form class="form" method="post" action="{FORM_ACTION}" data-wip>
 <fieldset><legend>Co chcete poslat?</legend><div class="form__types">
 <label><input type="radio" name="typ" value="oprava" checked>Opravu záznamu na ose</label><label><input type="radio" name="typ" value="udalost">Novou událost</label>
-<label><input type="radio" name="typ" value="fotky">Fotky nebo dokumenty</label><label><input type="radio" name="typ" value="vzpominka">Vzpomínku pamětníka</label></div></fieldset>
+<label><input type="radio" name="typ" value="fotky">Fotky nebo dokumenty</label><label><input type="radio" name="typ" value="vzpominka">Vzpomínku pamětníka</label><label><input type="radio" name="typ" value="pribeh">Článek nebo tip na příběh</label></div></fieldset>
 <div class="fref" data-ref hidden><span style="font-weight:600">Opravujete:</span><span data-ref-t></span></div>
 <input type="hidden" name="zaznam" value="">
 <div class="fgrid fgrid--w"><label class="fld">Kdy (rok nebo datum)<input name="kdy" type="text" placeholder="např. léto 1974"></label>
