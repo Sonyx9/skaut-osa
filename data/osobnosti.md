@@ -124,7 +124,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - proud: cz-svaz
 - období: 1930
 - role: vůdce v Horním Růžodole
-- hledat: \bRon\b|Ronem
+- hledat: František Ron|Fr\. Ron|F\. Ron|Poštolka a Ron|Ronem
 - popis: 🤖 Vůdce chlapců v Horním Růžodole. V prosinci 1930 pomáhal zakládat tamní dívčí oddíl a děvčatům na první schůzce vysvětlil, co je skauting.
 
 ## L. Bartošová
@@ -466,7 +466,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - proud: cz-svaz
 - období: 1946–1970
 - role: vůdce ruprechtického oddílu, „Brouk“; obnovitel Skautské studánky
-- hledat: Chroust|Brouk
+- hledat: Josef Chroust|Chrousta|Chroustov|Brouk
 - popis: 🤖 Skautoval od 1930, do Liberce přišel 1946 s manželkou Miroslavou (Majka, učitelka); vedl 9. oddíl při ruprechtické škole, tábor 1947 v Raspenavě. (Mareš 2007) V roce 1968 vede ruprechtický oddíl (DP 2021: 8. oddíl) a s chlapci obnovuje Skautskou studánku, betonovou dlaždici s lilií vymodeloval sám. (DP 2021; Marečková 2012)
 
 ## Miroslav Knytl
@@ -483,7 +483,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1946–1947
 - role: vůdce 7. oddílu roverů, okrskový instruktor
 - hledat: Jarý
-- popis: 🤖 1946 vede 7. oddíl roverů (sraz v Turnově), v dubnu 1947 i II. středisko (?), koncem 1947 okrskový instruktor. (Mareš 2007)
+- popis: 🤖 1946 vede 7. oddíl roverů (sraz v Turnově), v dubnu 1947 i II. středisko (?), koncem 1947 okrskový instruktor. (Mareš 2007) ❓ Podobné jméno zná V. Tomek z turnovské skautské historie – ověřit, zda jde o tutéž osobu (12/2026).
 
 ## Barcalík
 - id: barcalik
