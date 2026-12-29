@@ -541,3 +541,48 @@ Místo = sekce `## Název`. Pole: id, typ (heim, klubovna, tábor, sraz, výlet,
 - přesnost: ulice (Liberec – souřadnice doplnit)
 - hledat: Horákov|klubovně Mustangů v Rochlici
 - popis: 🤖 Nebytový prostor v Rochlici, který Mustangové získali v roce 1985 a drželi do 2001 (nájem přes TJ Dynamo); 19. 12. 1989 se tu rozhodlo o založení střediska Mustang (L. Koula: totéž místo jako „klubovna v Rochlici“ v DP). (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Klubovna v bývalé prodejně elektra (tř. Dr. M. Horákové)
+- id: klubovna-horakova-elektro
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: ulice (Liberec – souřadnice doplnit)
+- hledat: prodejně elektra
+- popis: ✅ Krátká klubovna vlčat (a Čtveráků) 1990–91 nedaleko Horákovy 114. (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Klubovna v Třešňové ulici
+- id: klubovna-tresnova
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: ulice (Liberec – souřadnice doplnit)
+- hledat: Třešňov
+- popis: ✅ Klubovna vlčat 1990–92 v bývalém řeznictví a „agitačním středisku“. (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Klubovna v Tylově ulici
+- id: klubovna-tylova
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: ulice (Liberec – souřadnice doplnit)
+- hledat: Tylov
+- popis: ✅ Přízemní byt, klubovna děvčat a vlčat 1991–93. (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Klubovna v Malodoubské ulici
+- id: klubovna-malodoubska
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: ulice (Liberec – souřadnice doplnit)
+- hledat: Malodoub
+- popis: ✅ Část domu pro 28. a 27. oddíl 1993–94, nájem na dobu určitou. (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Skautská klubovna v Hanychově (bývalé učiliště Plastimatu)
+- id: klubovna-hanychov-plastimat
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: ulice (Liberec – souřadnice doplnit)
+- hledat: Plastimat
+- popis: ✅ Od roku 2001 společná klubovna 26., 27. a 28. oddílu Mustangu, objekt převedený do majetku ORJ Liberec, sdílený s dalšími skautskými jednotkami, s ubytovnou. ❓ Horní, nebo Dolní Hanychov (Zemědělská ul.)? (Klubovny Mustangů, Skaut/Historie/Klubovny)
