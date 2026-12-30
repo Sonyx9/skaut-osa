@@ -215,6 +215,30 @@
       "w": 1300,
       "h": 1490,
       "credit": "Miloslav Nevrlý u rybníka Velký Tisý na jaře 1954. Foto: archiv M. Nevrlého, repro z rozhovoru P. Michala (liberecký časopis 3/2008)"
+    },
+    "aj-mukarov-1921": {
+      "alt": "První tábor libereckých junáků na Mukařově, červenec 1921 – chlapci před stany",
+      "w": 480,
+      "h": 367,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 38/1)"
+    },
+    "aj-turnov-1946": {
+      "alt": "Nástup závodních hlídek na oblastním sjezdu Junáka v Turnově 1946",
+      "w": 480,
+      "h": 326,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 16/13/1)"
+    },
+    "aj-pochod-1947": {
+      "alt": "Junáci s vlajkami při slavnostním pochodu Libercem na oblastním sjezdu 1947, v pozadí dům Melantrich",
+      "w": 440,
+      "h": 286,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 16/65)"
+    },
+    "aj-hrad-1990": {
+      "alt": "Liberečtí skautští veteráni na Pražském hradě 14. 9. 1990, uprostřed prof. Tomsa",
+      "w": 322,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 81/18)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -273,6 +297,24 @@
     },
     "1938-09-23": {
       "title": "„Nenechte nikdy zaniknout skautskou myšlenku!“"
+    },
+    "1921-07": {
+      "title": "První tábor 1. oddílu na Mukařově",
+      "img": "aj-mukarov-1921",
+      "match": "Mukařov na Klokočce"
+    },
+    "1946-06-09": {
+      "title": "Oblastní sjezd v Turnově",
+      "img": "aj-turnov-1946"
+    },
+    "1947-06-01": {
+      "title": "Slavnosti mládí – oblastní sraz v Liberci",
+      "img": "aj-pochod-1947",
+      "match": "slavnosti mládí"
+    },
+    "1990-09-14": {
+      "title": "Liberečtí skauti na Pražském hradě",
+      "img": "aj-hrad-1990"
     }
   },
   "chapters": {
@@ -1205,9 +1247,9 @@
       "lead": "Fotokopie a soubory z archivů, oddílů a krajské rady. Z registrací přebíráme jen souhrnná čísla.",
       "items": [
         {
-          "n": "Archiv Junáka (Praha) – liberecké materiály",
+          "n": "Archiv Junáka (Praha) – osobní archivy B. Řeháka, I. Mikšoviče a J. Tomsy",
           "d": "Kroniky 1. a 2. oddílu Liberec (1920–1933), deník Josky Michla 1934, stav župy 1933, dokumenty oblastního srazu 1947, zprávy okrsku Liberec 1947, korespondence Ivana Mikšoviče 1945–1948 a materiály 1968–1970. Nafoceno při návštěvě archivu 30. 12. 2026.",
-          "key": "Archiv Junáka, liberecké materiály",
+          "key": "Archiv Junáka, osobní archivy",
           "where": "Archiv Junáka, Praha",
           "url": "",
           "iso": [
