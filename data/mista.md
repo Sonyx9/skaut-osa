@@ -586,3 +586,39 @@ Místo = sekce `## Název`. Pole: id, typ (heim, klubovna, tábor, sraz, výlet,
 - přesnost: ulice (Liberec – souřadnice doplnit)
 - hledat: Plastimat
 - popis: ✅ Od roku 2001 společná klubovna 26., 27. a 28. oddílu Mustangu, objekt převedený do majetku ORJ Liberec, sdílený s dalšími skautskými jednotkami, s ubytovnou. ❓ Horní, nebo Dolní Hanychov (Zemědělská ul.)? (Klubovny Mustangů, Skaut/Historie/Klubovny)
+
+## Menšinový dům – klubovna 1. oddílu
+- id: mensinovy-dum
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: obec
+- hledat: Menšinov
+- popis: 🤖 Od konce roku 1929 klubovní místnost 1. oddílu (zásluhou okresního tajemníka Dlouhého), zkoušky hudebního kroužku 1932; předtím oddíl v YMCA a v předsíni české veřejné knihovny v Laufrově ulici. ❓ Adresa a souřadnice. (Kronika 1. oddílu, Archiv Junáka)
+
+## Trávníček v údolí Mohelky
+- id: travnicek-mohelka
+- typ: tábor
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: obec
+- hledat: Trávníč
+- popis: 🤖 Tábořiště 2. oddílu Liberec 1932–1933 (1933 společně s 1. oddílem), oddíl si tu postavil primitivní chatu. ❓ Přesná poloha. (Kroniky 1. a 2. oddílu, Archiv Junáka)
+
+## Junácký domov 11. oddílu, ul. U vody
+- id: domov-u-vody
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: obec
+- hledat: U vody
+- popis: 🤖 Dřevěný barák s dvorkem, najatý od města za uznávací poplatek; slavnostně otevřen 1. 5. 1947. ❓ Souřadnice. (Zpráva okrsku 1947, Archiv Junáka)
+
+## Okrsková kancelář, ul. pplk. Rumjanceva 8
+- id: okrskova-kancelar-rumjanceva
+- typ: klubovna
+- proud: cz-svaz
+- souřadnice: 
+- přesnost: obec
+- hledat: Rumjanc
+- popis: 🤖 Dvě malé místnosti ve starém domě ve středu města, přidělené živnostenským referátem města v roce 1947; sloužily okrskovému velitelství a jako družinová klubovna 2. dívčího oddílu, ve výkladních skříních propagace Junáka. ❓ Dnešní název ulice a souřadnice. (Zpráva okrsku 1947, Archiv Junáka)

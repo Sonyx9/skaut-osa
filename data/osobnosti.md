@@ -100,7 +100,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1921–1938
 - role: vůdce 2. a 1. chlapeckého oddílu
 - hledat: Poštolk
-- popis: 🤖 Jeden z prvních libereckých skautů: slib skládal v únoru 1921 a v létě téhož roku vedl první tábor na Mukařově. V roce 1927 převzal od Válka 2. oddíl, v letech 1931–1938 vedl 1. chlapecký oddíl a tábořil s ním v Krčkovicích. V roce 1937 dostal Čestný odznak skautské lásky. Při mobilizaci v září 1938 poslal oddílu vzkaz: „Nenechte nikdy zaniknout skautskou myšlenku!“
+- popis: 🤖 Jeden z prvních libereckých skautů: slib skládal v únoru 1921 a v létě téhož roku vedl první tábor na Mukařově. V roce 1927 převzal od Válka 2. oddíl, v letech 1931–1938 vedl 1. chlapecký oddíl a tábořil s ním v Krčkovicích. V roce 1937 dostal Čestný odznak skautské lásky. Při mobilizaci v září 1938 poslal oddílu vzkaz: „Nenechte nikdy zaniknout skautskou myšlenku!“ Podle kroniky 1. oddílu vedl oddíl na táborech 1930–1933 se zástupci Hankou a Pecinou a v roce 1931 přijímal sliby na Pláních. (Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy)
 
 ## Ervín Dlouhý
 - id: ervin-dlouhy
@@ -281,7 +281,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1945–1952
 - role: vůdce 1. oddílu, střediskový velitel I. střediska
 - hledat: Čapek|Čapka|Daga?\b
-- popis: 🤖 Původně lomnický skaut; 22. 7. 1945 obnovuje 1. oddíl a je jeho vůdcem, od ledna 1947 střediskový velitel I. střediska (vede i pěvecký soubor). Vyrobil chodský čakan, putovní cenu Svojsíkova závodu. Podle Krupauerové za normalizace zaměstnával v Saurerových dílnách propuštěné skauty.
+- popis: 🤖 Původně lomnický skaut; 22. 7. 1945 obnovuje 1. oddíl a je jeho vůdcem, od ledna 1947 střediskový velitel I. střediska (vede i pěvecký soubor). Vyrobil chodský čakan, putovní cenu Svojsíkova závodu. Podle Krupauerové za normalizace zaměstnával v Saurerových dílnách propuštěné skauty. Okrskový velitel ho ve zprávě za rok 1947 navrhuje na vyznamenání; vede jediné samostatné středisko okrsku (oddíly 1, 2, 4, 10, 11 a dívčí 1–3) a od února 1947 pěvecký sbor v rozhlase. (Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy)
 
 ## Oleg Kovářík
 - id: oleg-kovarik
@@ -308,7 +308,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1946–1968
 - role: okresní (okrskový) velitel Liberec
 - hledat: Havránk
-- popis: 🤖 Architekt, okresní velitel Junáka v Liberci (1947), na rok 1948 okrskový velitel. V září 1948 stojí v čele Junáckého klubu ve skupině SČM Liberec I a je zvolen místopředsedou okresního výboru SČM.
+- popis: 🤖 Architekt, okresní velitel Junáka v Liberci (1947), na rok 1948 okrskový velitel. V září 1948 stojí v čele Junáckého klubu ve skupině SČM Liberec I a je zvolen místopředsedou okresního výboru SČM. Okrskovým velitelem okrsku 17/5 Liberec zvolen na valné volební schůzi 13. 4. 1947 (kandidaturu přijal přes nevoli oblastního velitele); zřídil okrskovou kancelář v ul. pplk. Rumjanceva 8, vydával oběžník „Vpřed“ a za rok 1947 sepsal podrobnou zprávu o činnosti okrsku (28. 12. 1947). (Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy)
 
 ## František Hercík
 - id: frantisek-hercik
@@ -340,7 +340,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1946–1948
 - role: předseda oblastního akčního výboru Junáka
 - hledat: Grus
-- popis: 🤖 Ing., po únoru 1948 v čele oblastního akčního výboru 17. junácké oblasti a místopředseda SČM; mluví na krajském sjezdu ve Varnsdorfu v květnu 1948.
+- popis: 🤖 Ing., po únoru 1948 v čele oblastního akčního výboru 17. junácké oblasti a místopředseda SČM; mluví na krajském sjezdu ve Varnsdorfu v květnu 1948. V březnu 1947 výchovný zpravodaj oblasti (prof. průmyslové školy), na srazu 1947 vedoucí závodu junáků; podle oběžníku Mikšoviče z 1. 3. 1948 zastavil jako předseda akčního výboru činnost celého oblastního velitelství. (Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy)
 
 ## Jaroslav Schnirch
 - id: jaroslav-schnirch
@@ -451,7 +451,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1946–1948
 - role: oblastní činovník, „Bacil“
 - hledat: Černohorsk|Bacil
-- popis: 🤖 Přednáší na čekatelských kurzech, tajemník zkušební komise 1946, o lesních školách mluví 27. 11. 1946; od května 1948 organizační zpravodaj krajské junácké rady. (Mareš 2007)
+- popis: 🤖 Přednáší na čekatelských kurzech, tajemník zkušební komise 1946, o lesních školách mluví 27. 11. 1946; od května 1948 organizační zpravodaj krajské junácké rady. (Mareš 2007) V roce 1947 organizační zpravodaj oblasti a předseda závodní komise oblastního srazu (podepsal výsledkové listiny 9. 6. 1947). (Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy)
 
 ## Karel Marks
 - id: karel-marks
@@ -681,3 +681,35 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - role: člen 1. oddílu Liberec, oldskaut
 - hledat: Michl
 - popis: 🤖 Člen 1. oddílu Liberec, v roce 1933 druhý v oddílové fotosoutěži (za br. Hankou). Z roku 1934 se zachoval jeho deník „majetek Josky Michla“ (podepsaný Pepa Michl) s fotkami z výletů s bratry Studeným, Hankou a Krchem. V dubnu 1946 připravuje u Ervína Dlouhého založení oldskautského klubu, je na ustavující schůzi u br. Krcha a v klubovní radě s Pecinou a Suchardou. (Kronika 1. oddílu a deník 1934 v Archivu Junáka; Drbohlav, Mareš)
+
+## Antonín Hanka
+- id: antonin-hanka
+- proud: cz-svaz
+- období: 1930–1947
+- role: zástupce vůdce 1. oddílu, oldskaut
+- hledat: Hank
+- popis: 🤖 Zástupce vůdce 1. oddílu Liberec: vede VII. tábor v Podnebákově 1930, s hlídkou vyhrává závody v Železném Brodě, v roce 1932 zakládá oddílový hudební kroužek a 1933 vyhrává oddílovou fotosoutěž. Po válce archivář a hospodář 13. klubu oldskautů. (Kronika 1. oddílu, Archiv Junáka; Drbohlav)
+
+## Rudolf Kužel
+- id: rudolf-kuzel
+- proud: cz-svaz
+- období: 1932–1933
+- role: zakladatel a vůdce 2. oddílu
+- hledat: Kužel
+- popis: 🤖 Spoluzakladatel 2. oddílu Liberec (po Novém roce 1932, s Ervou Dlouhým a Pepou Koškem); k 1. 11. 1933 vede oddíl s 24 vlčaty a 11 skauty. Oddíl tábořil na Trávníčku v údolí Mohelky. (Kronika 2. oddílu a Stav župy 1933, Archiv Junáka)
+
+## Oldřich Šilhavý – Dan
+- id: oldrich-silhavy
+- proud: cz-svaz
+- období: 1945–1948
+- role: zástupce okrskového velitele, tajemník oblasti
+- hledat: Šilhav
+- popis: 🤖 Ing., od 13. 4. 1947 zástupce okrskového velitele a organizační zpravodaj okrsku Liberec, člen závodní komise oblastního srazu 1947; od 1. 10. 1948 měl vést okrsek. Po únoru 1948 místopředseda oblastního akčního výboru. (Zpráva okrsku 1947 a oběžník 1. 3. 1948, Archiv Junáka)
+
+## Ladislav Zlatník
+- id: ladislav-zlatnik
+- proud: cz-svaz
+- období: 1947–1948
+- role: vůdce 9. oddílu v Ruprechticích
+- hledat: Zlatník
+- popis: 🤖 Učitel, absolvent SOLŠ; od roku 1947 vůdce nově založeného 9. oddílu v Ruprechticích, s nímž tábořil u Raspenavy. (Zpráva okrsku 1947, Archiv Junáka; Mareš)
