@@ -251,6 +251,12 @@
       "w": 480,
       "h": 472,
       "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/48/1, Liberec 1. máj 1946)"
+    },
+    "aj-1maj-1946-nastup": {
+      "alt": "Nastoupení skauti a skautky v krojích na libereckém náměstí při oslavě 1. máje 1946",
+      "w": 520,
+      "h": 429,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/48/2, Liberec 1. máj 1946 – nástup skautů)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -1455,7 +1461,7 @@
       "title": "Obnova a první zákaz",
       "lead": "Návrat českých skautů do Liberce po válce, desítky nových oddílů a Kámen vítězů – až po zrušení Junáka a proces s vedoucími v roce 1952.",
       "href": "epocha-1945-1952.html",
-      "img": "vesela-1946",
+      "img": "aj-1maj-1946-nastup",
       "hero": {
         "main": "vesela-1946",
         "small": [
