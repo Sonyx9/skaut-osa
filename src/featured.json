@@ -230,8 +230,8 @@
     },
     "aj-pochod-1947": {
       "alt": "Junáci s vlajkami při slavnostním pochodu Libercem na oblastním sjezdu 1947, v pozadí dům Melantrich",
-      "w": 440,
-      "h": 286,
+      "w": 560,
+      "h": 434,
       "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 16/65)"
     },
     "aj-hrad-1990": {
@@ -239,6 +239,18 @@
       "w": 322,
       "h": 480,
       "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 81/18)"
+    },
+    "aj-hrad-1990-vyrez": {
+      "alt": "Tři starší skauti v kloboucích kráčejí po Pražském hradě, uprostřed prof. Tomsa, 14. 9. 1990",
+      "w": 480,
+      "h": 401,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 81/18)"
+    },
+    "aj-1maj-1946": {
+      "alt": "Prvomájová oslava 1946 na libereckém náměstí, skauti nastoupení do oblouku před radnicí",
+      "w": 480,
+      "h": 472,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/48/1, Liberec 1. máj 1946)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -1525,11 +1537,11 @@
     }
   ],
   "home": {
-    "hero": "sobenov-1978-typi",
-    "hero_tag": "1978 · stavba týpí na tábořišti Soběnov",
+    "hero": "aj-pochod-1947",
+    "hero_tag": "Slavnosti mládí, Liberec 1947",
     "small": [
-      "charlie-90-leta",
-      "majak-nalodeni"
+      "aj-hrad-1990-vyrez",
+      "aj-1maj-1946"
     ]
   },
   "people_img": {
