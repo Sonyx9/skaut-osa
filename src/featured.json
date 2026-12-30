@@ -257,6 +257,12 @@
       "w": 520,
       "h": 429,
       "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/48/2, Liberec 1. máj 1946 – nástup skautů)"
+    },
+    "miksovic-1932": {
+      "alt": "Ivan Mikšovič v junáckém kroji a klobouku, portrét z roku 1932",
+      "w": 319,
+      "h": 420,
+      "credit": "Ivan Mikšovič, vůdce sboru skautů v Jilemnici, 1932. Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/99/1)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -1556,7 +1562,8 @@
     "ab-svojsik": "svojsik-portret",
     "jaroslav-tomsa": "tomsa-portret",
     "milos-zapletal": "zapletal-1959",
-    "miloslav-nevrly": "nevrly-1954"
+    "miloslav-nevrly": "nevrly-1954",
+    "ivan-miksovic": "miksovic-1932"
   },
   "person_featured": {
     "id": "karel-svehla",
