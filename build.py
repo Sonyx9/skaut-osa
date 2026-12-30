@@ -373,7 +373,7 @@ class Site:
                 self.era_of[r["id"]] = e
         self.features = {}
         for d, f in self.fe.get("features", {}).items():
-            r = self.find(d, f.get("match"))
+            r = self.find(d.split("#")[0], f.get("match"))
             if r:
                 self.features[r["id"]] = f
 

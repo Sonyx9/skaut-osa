@@ -263,6 +263,54 @@
       "w": 319,
       "h": 420,
       "credit": "Ivan Mikšovič, vůdce sboru skautů v Jilemnici, 1932. Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 15/99/1)"
+    },
+    "aj-divci-oddil-1920": {
+      "alt": "Skupina skautek prvního dívčího oddílu v Liberci v kloboucích, 1920",
+      "w": 480,
+      "h": 320,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (fotoarchiv 39/1: 1. oddíl dívčí v Liberci, vedla sestra Lila Tomsová)"
+    },
+    "aj-kamen-nakres-1947": {
+      "alt": "Ruční nákres umístění Kamene vítězů v Lidových sadech, měřítko 1:250",
+      "w": 480,
+      "h": 360,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (nákres k oblastnímu srazu 1947)"
+    },
+    "aj-plakat-1947": {
+      "alt": "Plakát Slavnosti mládí – oblastní sraz junáků a skautek v Liberci 31. 5. a 1. 6. 1947",
+      "w": 480,
+      "h": 360,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (plakát oblastního srazu 1947)"
+    },
+    "aj-ctyrlistek-1947": {
+      "alt": "Putovní trofej Čtyřlístek úspěchu z oblastního srazu 1947",
+      "w": 364,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (putovní cena závodu světlušek 1947)"
+    },
+    "aj-varnsdorf-1948": {
+      "alt": "Plakát Slavnosti mládí, krajský sjezd junáků a skautek ve Varnsdorfu 15.–17. 5. 1948",
+      "w": 388,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (plakát krajského sjezdu 1948)"
+    },
+    "aj-michl-1934": {
+      "alt": "Stránka deníku Josky Michla z ledna 1934 s nalepenými fotografiemi",
+      "w": 352,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (deník „majetek Josky Michla“, 1934)"
+    },
+    "aj-zpravodaj-1968": {
+      "alt": "Strojopisný Oblastní zpravodaj č. 2 Junáka, oblast Podještědská, 13. 5. 1968",
+      "w": 360,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (Oblastní zpravodaj č. 2, 1968)"
+    },
+    "aj-stav-zupy-1933": {
+      "alt": "Ručně vyplněná tabulka Stav župy k 1. 11. 1933 s počty oddílů",
+      "w": 347,
+      "h": 480,
+      "credit": "Archiv Junáka, osobní archivy Řeháka, Mikšoviče a Tomsy (tabulka „Stav župy 1. XI. 33“)"
     }
   },
   "credit": "Kronika dívčí družiny Racků, Horní Růžodol · Severočeské muzeum v Liberci",
@@ -282,7 +330,8 @@
       "match": "Tomsy"
     },
     "1920-08-24": {
-      "title": "Řádně založen dívčí oddíl"
+      "title": "Řádně založen dívčí oddíl",
+      "img": "aj-divci-oddil-1920"
     },
     "1922-05-20": {
       "title": "Náčelník Svojsík v Liberci",
@@ -339,6 +388,36 @@
     "1990-09-14": {
       "title": "Liberečtí skauti na Pražském hradě",
       "img": "aj-hrad-1990"
+    },
+    "1947-05-22": {
+      "title": "Povolení postavit Kámen vítězů",
+      "img": "aj-kamen-nakres-1947"
+    },
+    "1947-04-05": {
+      "title": "Oblast zve na Slavnosti mládí",
+      "img": "aj-plakat-1947"
+    },
+    "1947-06-01#2": {
+      "title": "Trofeje oblastních závodů",
+      "img": "aj-ctyrlistek-1947",
+      "match": "Výsledky oblastních závodů"
+    },
+    "1948-05-16": {
+      "title": "Krajský sjezd ve Varnsdorfu",
+      "img": "aj-varnsdorf-1948"
+    },
+    "1934": {
+      "title": "Deník Josky Michla",
+      "img": "aj-michl-1934",
+      "match": "Josky Michla"
+    },
+    "1968-05-13": {
+      "title": "Oblastní zpravodaj č. 2",
+      "img": "aj-zpravodaj-1968"
+    },
+    "1933-11-01": {
+      "title": "Stav župy k 1. listopadu 1933",
+      "img": "aj-stav-zupy-1933"
     }
   },
   "chapters": {
