@@ -239,7 +239,7 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - období: 1945–1952
 - role: redaktor Stráže severu, organizátor Junáka v pohraničí, zástupce oblastního velitele
 - hledat: Mikšovi
-- popis: 🤖 Redaktor ze Železného Brodu, v červnu 1945 pověřený velitelstvím Junáka organizovat oddíly v severním pohraničí. Zástupce oblastního velitele Podještědské oblasti, 1947 tiskový referent výpravy na jamboree v Moissonu. V březnu 1951 zkouší vůdce na chatě v Polesí u Rynoltic. V květnu 1952 odsouzen v procesu „Karel Průcha a spol.“ na 10 let (zatčen 27. 9. 1951); 19. 12. 1966 v obnoveném řízení zproštěn, 1968 tiskový mluvčí Junáka a vydavatel zpravodaje „Junák hlásí“, člen Náčelnictva chlapeckého kmene. Celým jménem Ivan Oto Mikšovič (nar. 1909), redaktor severočeské pobočky deníku Práce v Liberci; ve vězení (lágr Vojna) napsal knihu Měděný důl, vydanou 1995. (Zachariáš 2005)
+- popis: 🤖 Redaktor ze Železného Brodu, v červnu 1945 pověřený velitelstvím Junáka organizovat oddíly v severním pohraničí. Zástupce oblastního velitele Podještědské oblasti, 1947 tiskový referent výpravy na jamboree v Moissonu. V březnu 1951 zkouší vůdce na chatě v Polesí u Rynoltic. V květnu 1952 odsouzen v procesu „Karel Průcha a spol.“ na 10 let (zatčen 27. 9. 1951); 19. 12. 1966 v obnoveném řízení zproštěn, 1968 tiskový mluvčí Junáka a vydavatel zpravodaje „Junák hlásí“, člen Náčelnictva chlapeckého kmene. Celým jménem Ivan Oto Mikšovič (nar. 1909), redaktor severočeské pobočky deníku Práce v Liberci; ve vězení (lágr Vojna) napsal knihu Měděný důl, vydanou 1995. V červnu 1945 jednal v Praze o chatách po Hitlerjugend pro Junáka, 1. 3. 1948 rozeslal oběžník o oblastním akčním výboru, v němž sám nebyl. (Zachariáš 2005; Archiv Junáka)
 
 ## Karel Hlaváček st.
 - id: karel-hlavacek-st
@@ -673,3 +673,11 @@ Karta = sekce `## Jméno`. Pole: id (adresa karty), přezdívka, proud (de, cz-s
 - role: instruktor Flotily, autor oplachtění pramic
 - hledat: Bečk
 - popis: 🤖 V roce 1975 vedl instruktory Flotily, kteří během roku přestavěli pramice na plachetnice (kýl z kotlového plechu, stěžně ze smrčků, plachty ze stanoviny). Vznikla turistická třída „LF“ a první regata o „Modrou stuhu Orlíku“; Flotila pak nabízela technické náčrty oplachtění i ostatním oddílům.
+
+## Josef Michl – Joska, Pepa
+- id: josef-michl
+- proud: cz-svaz
+- období: 1933–1946
+- role: člen 1. oddílu Liberec, oldskaut
+- hledat: Michl
+- popis: 🤖 Člen 1. oddílu Liberec, v roce 1933 druhý v oddílové fotosoutěži (za br. Hankou). Z roku 1934 se zachoval jeho deník „majetek Josky Michla“ (podepsaný Pepa Michl) s fotkami z výletů s bratry Studeným, Hankou a Krchem. V dubnu 1946 připravuje u Ervína Dlouhého založení oldskautského klubu, je na ustavující schůzi u br. Krcha a v klubovní radě s Pecinou a Suchardou. (Kronika 1. oddílu a deník 1934 v Archivu Junáka; Drbohlav, Mareš)

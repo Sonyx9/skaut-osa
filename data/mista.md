@@ -261,7 +261,7 @@ Místo = sekce `## Název`. Pole: id, typ (heim, klubovna, tábor, sraz, výlet,
 - souřadnice: 50.7765, 15.0782
 - přesnost: přesně
 - hledat: Kámen vítězů|Kamene vítězů|Junácká stezka|Junáckou stezku
-- popis: 🤖 Žulový pomník (260 × 100 × 60 cm, 1,5 t) postavený k oblastnímu srazu 1947, návrh Svatopluk Technik. Odtud vedla zeleně značená Junácká stezka na Žulový vrch a do Kristiánova. Znovu odhalen 9. 5. 1990.
+- popis: 🤖 Žulový pomník (260 × 100 × 60 cm, 1,5 t) postavený k oblastnímu srazu 1947, návrh Svatopluk Technik. Odtud vedla zeleně značená Junácká stezka na Žulový vrch a do Kristiánova. Základ byl odhalen 1. 6. 1947 na závěr oblastního srazu, po předání trofejí vítězným hlídkám; v Archivu Junáka je ruční nákres umístění v měřítku 1:250. Znovu odhalen 9. 5. 1990.
 
 ## Junácký domov Pod Branou
 - id: junacky-domov-pod-branou

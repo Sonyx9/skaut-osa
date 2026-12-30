@@ -1205,6 +1205,18 @@
       "lead": "Fotokopie a soubory z archivů, oddílů a krajské rady. Z registrací přebíráme jen souhrnná čísla.",
       "items": [
         {
+          "n": "Archiv Junáka (Praha) – liberecké materiály",
+          "d": "Kroniky 1. a 2. oddílu Liberec (1920–1933), deník Josky Michla 1934, stav župy 1933, dokumenty oblastního srazu 1947, zprávy okrsku Liberec 1947, korespondence Ivana Mikšoviče 1945–1948 a materiály 1968–1970. Nafoceno při návštěvě archivu 30. 12. 2026.",
+          "key": "Archiv Junáka, liberecké materiály",
+          "where": "Archiv Junáka, Praha",
+          "url": "",
+          "iso": [
+            "Kronika 1. oddílu skautů Liberec [rukopis], 1920–1933. Archiv Junáka, Praha.",
+            "Zpráva o činnosti okrsku Liberec 17/5 v roce 1947 [strojopis]. Liberec, 28. 12. 1947. Archiv Junáka, Praha.",
+            "Korespondence Ivana Mikšoviče a oblastního velitelství Junáka v Liberci, 1945–1948 [strojopisy]. Archiv Junáka, Praha."
+          ]
+        },
+        {
           "n": "Archiv ORJ Liberec – fotokopie",
           "d": "Junácká hlídka, výsledkové listiny, články o střediscích, historie Flotily v Neptun Times (1992).",
           "key": "Archiv ORJ Liberec",
